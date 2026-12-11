@@ -6,9 +6,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const sb = supabaseServer();
   const { data: { user } } = await sb.auth.getUser();
   const { data: me } = user
-    ? await sb.from('staff_profiles').select('full_name, role, organisations(name)').eq('user_id', user.id).maybeSingle()
+    ? await sb.from('staff_profiles').select('full_name, role, organisations(name)').eq('user_id', user.id).eq('active', true).maybeSingle()
     : { data: null };
   const orgName = (me as any)?.organisations?.name ?? 'WorkForceQuarters';
+  const canManage = me && ['admin', 'manager'].includes(me.role);
 
   return (
     <>
@@ -21,15 +22,14 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <aside className="sidebar" aria-label="Main navigation">
             <p className="nav-heading">WORKSPACE</p>
             <Link href="/dashboard" className="nav-link"><span>⌂</span> Main dashboard</Link>
-            <Link href="/service-users" className="nav-link"><span>◎</span> Service users</Link>
-            <p className="nav-heading nav-heading-spaced">CARE MANAGEMENT</p>
+            {canManage && <Link href="/clinical-suite" className="nav-link"><span>✚</span> Clinical Suite</Link>}
+            <p className="nav-heading nav-heading-spaced">RESOURCES</p>
             <Link href="/clinical/policies" className="nav-link"><span>▤</span> Policies &amp; procedures</Link>
             <span className="nav-link nav-disabled"><span>▦</span> Assessment calendar <small>Planned</small></span>
             <span className="nav-link nav-disabled"><span>▤</span> Reports <small>Planned</small></span>
-            <span className="nav-link nav-disabled"><span>♧</span> Staff management <small>Planned</small></span>
             <p className="nav-heading nav-heading-spaced">ADMINISTRATION</p>
             <span className="nav-link nav-disabled"><span>⚙</span> Organisation settings <small>Planned</small></span>
-            <div className="sidebar-footer"><strong>{orgName}</strong><span>Care management workspace</span></div>
+            <div className="sidebar-footer"><strong>{orgName}</strong><span>Management planning workspace</span></div>
           </aside>
           <div className="main-content">{children}</div>
         </div>
