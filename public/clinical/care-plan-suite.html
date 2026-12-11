@@ -1044,9 +1044,7 @@ function genBio() {
   if (barthel) metrics.push(`a Barthel score of ${barthel}`);
   if (waterl) metrics.push(`a Waterlow score of ${waterl}`);
   if (metrics.length) {
-    let mt = `${she} has been assessed with ${joinAnd(metrics)}`;
-    if (morse && parseInt(morse) >= 45) mt += `. Due to these metrics, ${she.toLowerCase()} presents with a high fall risk profile`;
-    segs.push(mt + '.');
+    segs.push(`${she} has recorded clinical assessment results in the current Health Support Plan: ${joinAnd(metrics)}. Risk interpretation and required actions remain as documented in the Health Support Plan.`);
   }
 
   if (pet === 'none') segs.push('No pet in the house.');
