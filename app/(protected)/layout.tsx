@@ -8,19 +8,31 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const { data: me } = user
     ? await sb.from('staff_profiles').select('full_name, role, organisations(name)').eq('user_id', user.id).maybeSingle()
     : { data: null };
+  const orgName = (me as any)?.organisations?.name ?? 'WorkForceQuarters';
 
   return (
     <>
       <header className="topbar">
-        <Link href="/service-users" className="brand">WorkForceQuarters</Link>
-        <span className="status">{me ? `${me.full_name}, ${(me as any).organisations?.name ?? ''}` : user?.email} <SignOut /></span>
+        <Link href="/dashboard" className="brand"><span className="brand-mark">WQ</span><span>WorkForceQuarters<small>{orgName}</small></span></Link>
+        <div className="topbar-user"><span>{me?.full_name ?? user?.email}<small>{me?.role?.replace('_', ' ') ?? 'Staff account'}</small></span><SignOut /></div>
       </header>
-      {me ? children : (
-        <main className="wrap">
-          <h1>Your account is not linked to an organisation yet</h1>
-          <p>Ask your administrator to add <strong>{user?.email}</strong> as a staff member. You will see your service users once that is done.</p>
-        </main>
-      )}
+      {me ? (
+        <div className="app-frame">
+          <aside className="sidebar" aria-label="Main navigation">
+            <p className="nav-heading">WORKSPACE</p>
+            <Link href="/dashboard" className="nav-link"><span>⌂</span> Main dashboard</Link>
+            <Link href="/service-users" className="nav-link"><span>◎</span> Service users</Link>
+            <p className="nav-heading nav-heading-spaced">CARE MANAGEMENT</p>
+            <span className="nav-link nav-disabled"><span>▦</span> Assessment calendar <small>Planned</small></span>
+            <span className="nav-link nav-disabled"><span>▤</span> Reports <small>Planned</small></span>
+            <span className="nav-link nav-disabled"><span>♧</span> Staff management <small>Planned</small></span>
+            <p className="nav-heading nav-heading-spaced">ADMINISTRATION</p>
+            <span className="nav-link nav-disabled"><span>⚙</span> Organisation settings <small>Planned</small></span>
+            <div className="sidebar-footer"><strong>{orgName}</strong><span>Care management workspace</span></div>
+          </aside>
+          <div className="main-content">{children}</div>
+        </div>
+      ) : <main className="page-shell"><h1>Your account is not linked to an organisation yet</h1><p>Ask your administrator to add <strong>{user?.email}</strong> as a staff member.</p></main>}
     </>
   );
 }

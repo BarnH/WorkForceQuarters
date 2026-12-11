@@ -4,10 +4,11 @@ Online support planning for CareBright home care. Next.js App Router with Supaba
 
 ## Run locally
 
-1. Copy `.env.example` to `.env.local` and set the Supabase URL and anon/publishable key.
-2. Run `npm ci`.
-3. Run `npm test` for the person-centred wording tests.
-4. Run `npm run dev` and open http://localhost:3000.
+1. Copy `.env.example` to `.env.local`.
+2. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` using the project's Supabase API settings.
+3. Run `npm ci`.
+4. Run `npm test` for the person-centred wording tests.
+5. Run `npm run dev` and open http://localhost:3000.
 
 ## Repository structure
 
@@ -20,7 +21,7 @@ Online support planning for CareBright home care. Next.js App Router with Supaba
 
 ## Security and workflow
 
-Supabase Row Level Security remains the access-control boundary. The application must not bypass organisation scoping, assignment restrictions, assessment approval guards, or approved-record locking. No database schema or policy changes are part of this source reorganisation.
+The browser and server Supabase clients use the Supabase publishable key; it is intended for client-side use and does not replace database security. Supabase Row Level Security remains the access-control boundary. The application must not bypass organisation scoping, assignment restrictions, assessment approval guards, or approved-record locking. No database schema or policy changes are part of this configuration fix.
 
 ## Current scope
 
