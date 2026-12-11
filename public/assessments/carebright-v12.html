@@ -1252,7 +1252,7 @@ function refreshPlansFromAssessmentEvent(event){if(!event.target||!event.target.
 document.addEventListener('input',function(event){
  refreshPlansFromAssessmentEvent(event);const name=event.target?.name||'';
  if(['envBedGeneratedSummary','envGeneratedSummary','actionRequiredPlan'].includes(name))return;
- if(name.startsWith('mh')||name==='morseScore'||name==='morseRisk')generateManualHandlingSummary();
+ if((name.startsWith('mh')&&name!=='mhWillsPreferences')||name==='morseScore'||name==='morseRisk')generateManualHandlingSummary();
  if(name.startsWith('envBed'))generateProfileBedSummary();
  if(/^env(?:0[1-9]|1\d|2[0-4])/.test(name)&&!/^env(01Comment|02Comment|06Comment|18|23)$/.test(name))generateEnvironmentalSummary();
  if(name!=='actionRequiredPlan')generateActionRequiredPlan();
@@ -1260,7 +1260,7 @@ document.addEventListener('input',function(event){
 document.addEventListener('change',function(event){
  refreshPlansFromAssessmentEvent(event);const name=event.target?.name||'';
  if(['envBedGeneratedSummary','envGeneratedSummary','actionRequiredPlan'].includes(name))return;
- if(name.startsWith('mh')||name==='morseScore'||name==='morseRisk')generateManualHandlingSummary();
+ if((name.startsWith('mh')&&name!=='mhWillsPreferences')||name==='morseScore'||name==='morseRisk')generateManualHandlingSummary();
  if(name.startsWith('envBed'))generateProfileBedSummary();
  if(/^env(?:0[1-9]|1\d|2[0-4])/.test(name)&&!/^env(01Comment|02Comment|06Comment|18|23)$/.test(name))generateEnvironmentalSummary();
  if(name!=='actionRequiredPlan')generateActionRequiredPlan();
