@@ -16,7 +16,7 @@ function clinicalScores(answers: ClinicalPayload) {
   };
   return {
     morse: value('morseScore'),
-    barthel: value('barthelTotal').match(/\\d+(?:\\.\\d+)?\\s*\\/\\s*100/)?.[0] ?? value('barthelTotal'),
+    barthel: value('barthelTotal').match(/\d+(?:\.\d+)?\s*\/\s*100/)?.[0] ?? value('barthelTotal'),
     waterlow: value('waterlowScore'),
   };
 }
