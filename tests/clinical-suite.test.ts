@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { Script } from 'node:vm';
 
 const suite = readFileSync(resolve(process.cwd(), 'public/clinical/care-plan-suite.html'), 'utf8');
 
@@ -35,7 +36,7 @@ describe('CareBright Clinical Suite integration', () => {
     expect(scripts.length).toBeGreaterThan(0);
     for (const match of scripts) {
       const source = match[1].trim();
-      if (source) expect(() => new Function(source)).not.toThrow();
+      if (source) expect(() => new Script(source)).not.toThrow();
     }
   });
 });
