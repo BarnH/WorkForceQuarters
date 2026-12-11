@@ -1,0 +1,2266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareBright — Care Plan Suite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0f4f8;
+    --surface: #ffffff;
+    --surface2: #f7fafc;
+    --border: #dde3eb;
+    --border-light: #edf2f7;
+    --text: #1a2332;
+    --text-2: #4a5568;
+    --text-3: #8896ab;
+    --accent-bio: #2563eb;
+    --accent-assess: #0891b2;
+    --accent-am: #059669;
+    --accent-lunch: #d97706;
+    --accent-eve: #7c3aed;
+    --accent-bio-light: #dbeafe;
+    --accent-assess-light: #cffafe;
+    --accent-am-light: #d1fae5;
+    --accent-lunch-light: #fef3c7;
+    --accent-eve-light: #ede9fe;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+    --shadow-lg: 0 12px 32px rgba(0,0,0,0.1);
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* ─── Header ─── */
+  .app-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+  }
+  .logo-mark {
+    width: 34px; height: 34px;
+    background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 16px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .app-title { font-size: 17px; font-weight: 700; letter-spacing: -0.3px; }
+  .app-sub { font-size: 12px; color: var(--text-3); font-weight: 400; margin-left: 4px; }
+
+  /* ─── Tab Navigation ─── */
+  .tab-nav {
+    display: flex;
+    gap: 4px;
+    padding: 16px 28px 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tab-nav::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    padding: 9px 16px;
+    border: none;
+    background: none;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-3);
+    white-space: nowrap;
+    position: relative;
+    transition: color 0.15s, background 0.15s;
+    border-bottom: 2px solid transparent;
+  }
+  .tab-btn:hover { color: var(--text-2); background: var(--bg); }
+  .tab-btn.active { color: var(--text); font-weight: 600; }
+  .tab-btn.active[data-tab="bio"]      { color: var(--accent-bio);    border-bottom-color: var(--accent-bio);    }
+  .tab-btn.active[data-tab="assess"]   { color: var(--accent-assess); border-bottom-color: var(--accent-assess); }
+  .tab-btn.active[data-tab="am"]       { color: var(--accent-am);     border-bottom-color: var(--accent-am);     }
+  .tab-btn.active[data-tab="lunch"]    { color: var(--accent-lunch);  border-bottom-color: var(--accent-lunch);  }
+  .tab-btn.active[data-tab="eve"]      { color: var(--accent-eve);    border-bottom-color: var(--accent-eve);    }
+  .tab-btn.active[data-tab="goals"]    { color: var(--accent-bio);    border-bottom-color: var(--accent-bio);    }
+  .tab-dot {
+    display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+    margin-right: 6px; vertical-align: middle;
+  }
+  [data-tab="bio"]    .tab-dot { background: var(--accent-bio);    }
+  [data-tab="assess"] .tab-dot { background: var(--accent-assess); }
+  [data-tab="am"]     .tab-dot { background: var(--accent-am);     }
+  [data-tab="lunch"]  .tab-dot { background: var(--accent-lunch);  }
+  [data-tab="eve"]    .tab-dot { background: var(--accent-eve);    }
+
+  /* ─── Main Layout ─── */
+  .main { padding: 24px 28px; max-width: 1300px; margin: 0 auto; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ─── Two-col grid for bio & checklist tools ─── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ─── Cards ─── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  .card-header {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border-light);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px;
+  }
+  .card-title {
+    font-size: 13px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.6px; color: var(--text-2);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card-title-bar {
+    width: 3px; height: 14px; border-radius: 2px;
+  }
+  .card-body { padding: 18px; }
+
+  /* ─── Section heading inside forms ─── */
+  .section-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.8px; color: var(--text-3);
+    padding: 10px 0 6px;
+    border-bottom: 1px solid var(--border-light);
+    margin-bottom: 12px;
+    margin-top: 18px;
+  }
+  .section-label:first-child { margin-top: 0; }
+
+  /* ─── Form controls ─── */
+  .fg { margin-bottom: 12px; }
+  .fg label { display: block; font-size: 12px; font-weight: 600; color: var(--text-2); margin-bottom: 4px; }
+  .fg-row { display: grid; gap: 10px; }
+  .fg-row.cols-2 { grid-template-columns: 1fr 1fr; }
+  .fg-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .fg-row.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+
+  input[type="text"], input[type="number"], input[type="date"], select, textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    background: var(--surface);
+    transition: border-color 0.15s, box-shadow 0.15s;
+    appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none; border-color: #93c5fd;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+  }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238896ab' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 10px center;
+    padding-right: 28px;
+  }
+  textarea { resize: vertical; min-height: 72px; }
+  .hidden { display: none !important; }
+
+  /* ─── Output pane ─── */
+  .output-pane {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    display: flex; flex-direction: column;
+    position: sticky; top: 80px;
+  }
+  .output-header {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border-light);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px;
+  }
+  .output-label { font-size: 12px; font-weight: 600; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.6px; }
+  .output-body {
+    padding: 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text);
+    white-space: pre-wrap;
+    min-height: 200px;
+    flex: 1;
+  }
+  .output-empty { color: var(--text-3); font-style: italic; font-family: 'DM Sans', sans-serif; }
+
+  /* ─── Buttons ─── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 14px; border: none; border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all 0.15s; white-space: nowrap;
+  }
+  .btn-primary-bio    { background: var(--accent-bio);    color: #fff; }
+  .btn-primary-bio:hover    { background: #1d4ed8; }
+  .btn-primary-assess { background: var(--accent-assess); color: #fff; }
+  .btn-primary-assess:hover { background: #0e7490; }
+  .btn-primary-am     { background: var(--accent-am);     color: #fff; }
+  .btn-primary-am:hover     { background: #047857; }
+  .btn-primary-lunch  { background: var(--accent-lunch);  color: #fff; }
+  .btn-primary-lunch:hover  { background: #b45309; }
+  .btn-primary-eve    { background: var(--accent-eve);    color: #fff; }
+  .btn-primary-eve:hover    { background: #6d28d9; }
+  .btn-copy { background: var(--surface2); border: 1px solid var(--border); color: var(--text-2); }
+  .btn-copy:hover { background: var(--bg); }
+  .btn-generate { width: 100%; justify-content: center; margin-top: 12px; padding: 11px; }
+  .btn svg { flex-shrink: 0; }
+
+  /* ─── Checkbox group ─── */
+  .check-group { margin: 8px 0; }
+  .check-item {
+    display: flex; align-items: flex-start; gap: 9px;
+    padding: 5px 8px; border-radius: 5px;
+    cursor: pointer; transition: background 0.1s;
+  }
+  .check-item:hover { background: var(--bg); }
+  .check-item input[type="checkbox"], .check-item input[type="radio"] {
+    width: 15px; height: 15px; flex-shrink: 0; margin-top: 2px;
+    accent-color: var(--accent-am); cursor: pointer;
+  }
+  .check-item label { cursor: pointer; font-size: 13px; line-height: 1.4; color: var(--text); }
+  .check-item.danger label { color: var(--danger); font-weight: 600; }
+  .sub-checks {
+    margin-left: 24px; padding: 8px 10px;
+    background: var(--bg); border-radius: var(--radius-sm);
+    border-left: 2px solid var(--border); margin-bottom: 6px;
+  }
+  .sub-checks .check-item { padding: 3px 6px; }
+  .inline-checks { display: flex; flex-wrap: wrap; gap: 2px; }
+  .hoist-input {
+    margin: 6px 0 4px 24px;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .hoist-input label { font-size: 12px; color: var(--text-3); white-space: nowrap; }
+  .hoist-input input { max-width: 240px; }
+
+  /* ─── Score badge ─── */
+  .score-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 28px; height: 22px; border-radius: 4px; padding: 0 6px;
+    font-size: 11px; font-weight: 700; font-family: 'DM Mono', monospace;
+  }
+  .score-high { background: var(--danger-light); color: var(--danger); }
+  .score-med  { background: #fef9c3; color: #854d0e; }
+  .score-low  { background: #dcfce7; color: #166534; }
+
+  /* ─── Assessment note card ─── */
+  .assess-form { max-width: 620px; margin: 0 auto; }
+
+  /* ─── Divider ─── */
+  .divider { height: 1px; background: var(--border-light); margin: 14px 0; }
+
+  /* ─── Tooltip chip ─── */
+  .chip {
+    display: inline-block; padding: 2px 7px;
+    background: var(--border-light); border-radius: 20px;
+    font-size: 11px; font-weight: 600; color: var(--text-3);
+    margin-left: 6px; vertical-align: middle;
+  }
+  .chip.preset { background: #dbeafe; color: #1d4ed8; }
+
+  /* Scrollable checklist area */
+  .scroll-area { max-height: 70vh; overflow-y: auto; padding-right: 4px; }
+  .scroll-area::-webkit-scrollbar { width: 4px; }
+  .scroll-area::-webkit-scrollbar-track { background: transparent; }
+  .scroll-area::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+</style>
+  #cgApp{
+    --cg-cream:#FAF7F1;
+    --cg-paper:#FFFFFF;
+    --cg-ink:#26302E;
+    --cg-ink-soft:#5B655F;
+    --cg-teal:#14524F;
+    --cg-teal-deep:#0C3A38;
+    --cg-sage:#7C9C82;
+    --cg-sage-light:#E7EFE6;
+    --cg-clay:#B8714F;
+    --cg-line:#DEDCD2;
+    --cg-focus:#2E7D9A;
+    background:var(--cg-cream);
+    color:var(--cg-ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.5;
+    display:block;
+  }
+  #cgApp *{box-sizing:border-box;}
+  #cgApp a{color:var(--cg-teal);}
+  #cgApp .cg-header{
+    background:var(--cg-teal-deep);
+    color:#F3F1E8;
+    padding:28px 32px 24px;
+  }
+  #cgApp .cg-header .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    font-size:12px;
+    color:var(--cg-sage);
+    font-weight:600;
+    margin:0 0 6px;
+  }
+  #cgApp .cg-header h1{
+    margin:0;
+    font-size:26px;
+    font-weight:700;
+    letter-spacing:-.01em;
+  }
+  #cgApp .cg-header p.sub{
+    margin:8px 0 0;
+    color:#CBD7CE;
+    font-size:14px;
+    max-width:780px;
+  }
+  #cgApp .wrap{
+    max-width:980px;
+    margin:0 auto;
+    padding:28px 20px 80px;
+  }
+  #cgApp .panel{
+    background:var(--cg-paper);
+    border:1px solid var(--cg-line);
+    border-radius:10px;
+    padding:22px 24px;
+    margin-bottom:22px;
+  }
+  #cgApp .panel h2{
+    margin:0 0 14px;
+    font-size:15px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--cg-teal);
+    font-weight:700;
+  }
+  #cgApp .panel h2 .sub-label{
+    text-transform:none;
+    letter-spacing:normal;
+    font-weight:400;
+    color:var(--cg-ink-soft);
+    font-size:12px;
+  }
+  #cgApp label.field-label{
+    display:block;
+    font-size:13px;
+    font-weight:600;
+    color:var(--cg-ink-soft);
+    margin-bottom:6px;
+  }
+  #cgApp input[type="text"], #cgApp select{
+    width:100%;
+    padding:10px 12px;
+    border:1px solid var(--cg-line);
+    border-radius:6px;
+    font-size:15px;
+    font-family:inherit;
+    background:var(--cg-cream);
+    color:var(--cg-ink);
+  }
+  #cgApp input[type="text"]:focus, #cgApp select:focus, #cgApp button:focus{
+    outline:2px solid var(--cg-focus);
+    outline-offset:2px;
+  }
+  #cgApp .field-row{
+    display:grid;
+    grid-template-columns:1fr 220px;
+    gap:16px;
+  }
+  @media (max-width:560px){
+    #cgApp .field-row{grid-template-columns:1fr;}
+  }
+  #cgApp .checkbox-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:14px;
+    color:var(--cg-ink);
+    margin-bottom:14px;
+    cursor:pointer;
+  }
+  #cgApp .checkbox-row input{width:16px;height:16px;accent-color:var(--cg-teal);}
+  #cgApp .condition-row{
+    display:grid;
+    grid-template-columns:1fr 220px 34px;
+    gap:10px;
+    margin-bottom:10px;
+    align-items:center;
+  }
+  @media (max-width:620px){
+    #cgApp .condition-row{grid-template-columns:1fr;}
+  }
+  #cgApp .remove-condition-btn{
+    background:var(--cg-cream);
+    border:1px solid var(--cg-line);
+    border-radius:6px;
+    color:var(--cg-ink-soft);
+    font-size:16px;
+    line-height:1;
+    cursor:pointer;
+    height:38px;
+  }
+  #cgApp .remove-condition-btn:hover{background:#F3E3DC;color:var(--cg-clay);}
+  #cgApp #conditionEntries.disabled{opacity:.45;pointer-events:none;}
+  #cgApp .btn{
+    border:none;
+    border-radius:6px;
+    padding:10px 18px;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    font-family:inherit;
+  }
+  #cgApp .btn-primary{background:var(--cg-teal);color:#fff;}
+  #cgApp .btn-primary:hover{background:var(--cg-teal-deep);}
+  #cgApp .btn-secondary{background:var(--cg-sage-light);color:var(--cg-teal-deep);}
+  #cgApp .btn-secondary:hover{background:#DCE7DA;}
+  #cgApp .btn-ghost{background:transparent;color:var(--cg-teal);border:1px solid var(--cg-teal);}
+  #cgApp .btn-ghost:hover{background:var(--cg-sage-light);}
+  #cgApp .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;}
+  #cgApp #results{margin-top:6px;}
+  #cgApp .plan-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  #cgApp .plan-header h2{
+    margin:0;
+    font-size:19px;
+    color:var(--cg-teal-deep);
+    text-transform:none;
+    letter-spacing:normal;
+  }
+  #cgApp .plan-meta{font-size:13px;color:var(--cg-ink-soft);}
+  #cgApp .goal-card{
+    border:1px solid var(--cg-line);
+    border-left:4px solid var(--cg-sage);
+    border-radius:8px;
+    padding:16px 18px;
+    margin-bottom:14px;
+    background:var(--cg-paper);
+    position:relative;
+  }
+  #cgApp .goal-card h3{
+    margin:0 0 8px;
+    font-size:15px;
+    color:var(--cg-teal-deep);
+    padding-right:150px;
+  }
+  #cgApp .goal-card p.goal-text{
+    margin:0 0 8px;
+    font-size:14.5px;
+    border-radius:5px;
+    padding:4px 6px;
+    margin-left:-6px;
+    cursor:text;
+  }
+  #cgApp .goal-card p.goal-text:hover,
+  #cgApp .goal-card p.goal-text:focus{
+    background:var(--cg-sage-light);
+    outline:1px solid var(--cg-sage);
+  }
+  #cgApp .goal-card p.citation{
+    margin:0;
+    font-size:12px;
+    color:var(--cg-ink-soft);
+    font-style:italic;
+  }
+  #cgApp .copy-btn{
+    position:absolute;
+    top:12px;
+    right:14px;
+    background:var(--cg-cream);
+    border:1px solid var(--cg-line);
+    border-radius:5px;
+    font-size:11px;
+    padding:4px 9px;
+    cursor:pointer;
+    color:var(--cg-ink-soft);
+  }
+  #cgApp .copy-btn:hover{background:var(--cg-sage-light);color:var(--cg-teal-deep);}
+  #cgApp .rephrase-btn{
+    position:absolute;
+    top:12px;
+    right:64px;
+    background:var(--cg-cream);
+    border:1px solid var(--cg-line);
+    border-radius:5px;
+    font-size:11px;
+    padding:4px 9px;
+    cursor:pointer;
+    color:var(--cg-ink-soft);
+    white-space:nowrap;
+  }
+  #cgApp .rephrase-btn:hover{background:var(--cg-sage-light);color:var(--cg-teal-deep);}
+  #cgApp .disclaimer{
+    font-size:12.5px;
+    color:var(--cg-ink-soft);
+    background:var(--cg-sage-light);
+    border-radius:8px;
+    padding:14px 16px;
+    margin-top:22px;
+  }
+  @media print{
+    #cgApp .cg-header, #cgApp .panel:not(.print-plan), #cgApp .actions, #cgApp .copy-btn, #cgApp .rephrase-btn{display:none !important;}
+    #cgApp .goal-card{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="logo-mark">CB</div>
+  <div>
+    <span class="app-title">CareBright</span>
+    <span class="app-sub">Care Documentation Suite</span>
+  </div>
+</header>
+
+<nav class="tab-nav">
+  <button class="tab-btn active" data-tab="bio"    onclick="switchTab('bio')">   <span class="tab-dot"></span>Client Biography</button>
+  <button class="tab-btn"        data-tab="assess" onclick="switchTab('assess')"><span class="tab-dot"></span>Assessment Note</button>
+  <button class="tab-btn"        data-tab="am"     onclick="switchTab('am')">    <span class="tab-dot"></span>AM Call</button>
+  <button class="tab-btn"        data-tab="lunch"  onclick="switchTab('lunch')"> <span class="tab-dot"></span>Lunchtime Call</button>
+  <button class="tab-btn"        data-tab="eve"    onclick="switchTab('eve')">   <span class="tab-dot"></span>Evening Call</button>
+  <button class="tab-btn"        data-tab="goals"  onclick="switchTab('goals')"><span class="tab-dot"></span>Person-Centred Goals</button>
+</nav>
+
+<main class="main">
+
+<!-- ══════════════════════════════════════════
+     TAB 1 — CLIENT BIO
+══════════════════════════════════════════ -->
+<div id="panel-bio" class="tab-panel active">
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="card-title-bar" style="background:var(--accent-bio)"></span>Client Biography Generator</div>
+      </div>
+      <div class="card-body">
+
+        <div class="section-label">Identity & Household</div>
+        <div class="fg-row cols-2">
+          <div class="fg"><label>Full Name</label><input type="text" id="b-name" placeholder="e.g. Margaret Higgins" oninput="genBio()"></div>
+          <div class="fg"><label>Age</label><input type="number" id="b-age" placeholder="84" oninput="genBio()"></div>
+        </div>
+        <div class="fg-row cols-3">
+          <div class="fg"><label>Status</label>
+            <select id="b-status" onchange="genBio()">
+              <option value="person">person (not specified)</option><option value="man">man</option><option value="woman">woman</option>
+              <option value="widow">widow</option><option value="widower">widower</option>
+            </select></div>
+          <div class="fg"><label>Living</label>
+            <select id="b-living" onchange="genBio()">
+              <option value="">Not specified</option>
+              <option value="lives alone">Lives alone</option>
+              <option value="lives with family">Lives with family</option>
+              <option value="lives with a live-in carer">Lives with live-in carer</option>
+            </select></div>
+          <div class="fg"><label>Property</label>
+            <select id="b-property" onchange="genBio()">
+              <option value="">Not specified</option>
+              <option value="a bungalow">Bungalow</option>
+              <option value="a two story building">Two storey</option>
+              <option value="a detached building">Detached</option>
+              <option value="a semi-detached building">Semi-detached</option>
+            </select></div>
+        </div>
+
+        <div class="section-label">Carer & Mobility</div>
+        <div class="fg-row cols-2">
+          <div class="fg"><label>Care Configuration</label>
+            <select id="b-carertype" onchange="bioCarer(); genBio()">
+              <option value="">Not specified</option>
+              <option value="fa">Family/Friend Carer (FA)</option>
+              <option value="live-in">Live-in Carer</option>
+              <option value="none">No regular carer</option>
+            </select></div>
+          <div class="fg" id="b-carer-group"><label id="b-carer-label">Main Carer Name (FA)</label>
+            <input type="text" id="b-carer" placeholder="e.g. Mary (Daughter)" oninput="genBio()"></div>
+        </div>
+        <div class="fg"><label>Mobilisation Method</label>
+          <select id="b-mobility" onchange="genBio()">
+            <option value="">— Not specified —</option>
+            <option value="walking frame">Walking frame</option>
+            <option value="stick">Stick</option>
+            <option value="wheelchair">Wheelchair</option>
+            <option value="hoist">Hoist</option>
+            <option value="steady">Steady transfer aid</option>
+          </select></div>
+
+        <div class="section-label">Medical Profile</div>
+        <div class="fg"><label>Diagnoses</label>
+          <textarea id="b-diagnosis" placeholder="e.g. Type 2 Diabetes, COPD, Osteoporosis" oninput="genBio()"></textarea></div>
+        <div class="section-label">Clinical measures from Health Support Plan</div>
+        <div class="fg" id="clinical-measures"><p id="clinical-measures-output">Scores and interpretations will be populated from the latest Health Support Plan. Do not enter duplicate scores here.</p></div>
+        <div class="section-label">Personal and social context — populated from HSP</div>
+        <div class="fg"><label>Family support network</label><textarea id="b-family" rows="2" oninput="genBio()"></textarea></div>
+        <div class="fg-row cols-2">
+          <div class="fg"><label>Previous occupation</label><textarea id="b-occupation" rows="2" oninput="genBio()"></textarea></div>
+          <div class="fg"><label>Hobbies and interests</label><textarea id="b-hobbies" rows="2" oninput="genBio()"></textarea></div>
+        </div>
+        <div class="fg"><label>Spiritual support / personal beliefs</label><textarea id="b-spiritual" rows="2" oninput="genBio()"></textarea></div>
+        <div class="fg"><label>Usual sleep routine and preferences</label><textarea id="b-sleep" rows="2" oninput="genBio()"></textarea></div>
+        <div class="fg"><label>Movement goal and handling preferences</label><textarea id="b-movement" rows="2" oninput="genBio()"></textarea></div>
+
+        <div class="section-label">Environment & Access</div>
+        <div class="fg-row cols-2">
+          <div class="fg"><label>Pet Status</label>
+            <select id="b-pet" onchange="bioPet(); genBio()">
+              <option value="">Not specified</option>
+              <option value="none">No pet</option>
+              <option value="has-pet">Has a pet</option>
+            </select></div>
+          <div class="fg hidden" id="b-pet-group"><label>Pet Name & Details</label>
+            <input type="text" id="b-petname" placeholder="e.g. Bella (cat)" oninput="genBio()"></div>
+        </div>
+        <div class="fg-row cols-2">
+          <div class="fg"><label>Door Status</label>
+            <select id="b-door" onchange="genBio()">
+              <option value="">Not specified</option>
+              <option value="Door is left opened.">Door left open</option>
+              <option value="">No specified status</option>
+            </select></div>
+          <div class="fg"><label>HSW Entry Door</label>
+            <select id="b-entrydoor" onchange="genBio()">
+              <option value="">Not specified</option>
+              <option value="front door">Front door</option>
+              <option value="back door">Back door</option>
+              <option value="side door">Side door</option>
+            </select></div>
+        </div>
+        <div class="fg"><label>Access Protocol</label>
+          <select id="b-protocol" onchange="bioKeybox(); genBio()">
+            <option value="">Not specified</option>
+            <option value="su-opens">Client opens door on arrival / secures on departure</option>
+            <option value="carer-opens">Live-in carer provides entry and secures property</option>
+            <option value="keybox">Key box code access</option>
+          </select></div>
+        
+        <div class="fg"><label>Staff Deployment</label>
+          <select id="b-agency" onchange="genBio()">
+            <option value="">Not specified</option>
+            <option value="Single agency call.">Single agency call</option>
+            <option value="Two agency call.">Two agency call</option>
+          </select></div>
+      </div>
+    </div>
+
+    <div class="output-pane">
+      <div class="output-header">
+        <span class="output-label">Live Biography Output</span>
+        <button class="btn btn-copy" onclick="copyOut('b-out')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <div class="output-body" id="b-out"><span class="output-empty">Fill in the fields and the biography will appear here automatically.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB 2 — ASSESSMENT NOTE
+══════════════════════════════════════════ -->
+<div id="panel-assess" class="tab-panel">
+  <div class="assess-form">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="card-title-bar" style="background:var(--accent-assess)"></span>Initial Assessment Note Generator</div>
+      </div>
+      <div class="card-body">
+        <div class="fg-row cols-2">
+          <div class="fg"><label>Service User Name</label><input type="text" id="a-su" placeholder="e.g. John Doe"></div>
+          <div class="fg"><label>HSW Name</label><input type="text" id="a-hsw" placeholder="e.g. Jane Smith"></div>
+        </div>
+        <div class="fg"><label>Family Members in Attendance</label><input type="text" id="a-family" placeholder="e.g. Mary (wife) and David (son)"></div>
+        <div class="fg"><label>Date of Service Commencement</label><input type="date" id="a-date"></div>
+        <div class="fg"><label>Notable Concerns <span class="chip">optional</span></label>
+          <textarea id="a-concerns" placeholder="e.g. Minor trip hazard identified in hallway..."></textarea></div>
+        <button class="btn btn-primary-assess btn-generate" onclick="genAssess()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Generate Assessment Note
+        </button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <div class="card-header">
+        <span class="output-label">Generated Note</span>
+        <button class="btn btn-copy" onclick="copyOut('a-out')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <div class="output-body" id="a-out"><span class="output-empty">Click "Generate Assessment Note" to produce the output.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB 3 — AM CALL
+══════════════════════════════════════════ -->
+<div id="panel-am" class="tab-panel">
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="card-title-bar" style="background:var(--accent-am)"></span>AM Call — Task Checklist</div>
+      </div>
+      <div class="card-body">
+        <div class="fg-row cols-2">
+          <div class="fg"><label>Patient Name <span class="chip">replaces "SU"</span></label>
+            <input type="text" id="am-name" placeholder="e.g. Mary"></div>
+        </div>
+        <div class="scroll-area">
+
+        <div class="section-label">Core Tasks</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="am-t1" data-text="Consent gained for task to be completed" checked><label for="am-t1">Consent gained for task to be completed <span class="chip preset">preset</span></label></div>
+          <div class="check-item"><input type="checkbox" id="am-t2" data-text="Ensure all care provided with dignity preserved" checked><label for="am-t2">Ensure all care provided with dignity preserved <span class="chip preset">preset</span></label></div>
+          <div class="check-item"><input type="checkbox" id="am-t3" data-text="Assist SU with showering two times a week"><label for="am-t3">Assist SU with showering — twice a week</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t4" data-text="Assist SU with shower three times a week"><label for="am-t4">Assist SU with showering — three times a week</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t5" data-text="shower-days"><label for="am-t5">Assist SU with shower on specific days:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="am-shower-day" value="Monday"><label>Mon</label></div>
+            <div class="check-item"><input type="checkbox" class="am-shower-day" value="Tuesday"><label>Tue</label></div>
+            <div class="check-item"><input type="checkbox" class="am-shower-day" value="Wednesday"><label>Wed</label></div>
+            <div class="check-item"><input type="checkbox" class="am-shower-day" value="Thursday"><label>Thu</label></div>
+            <div class="check-item"><input type="checkbox" class="am-shower-day" value="Friday"><label>Fri</label></div>
+            <div class="check-item"><input type="checkbox" class="am-shower-day" value="Saturday"><label>Sat</label></div>
+            <div class="check-item"><input type="checkbox" class="am-shower-day" value="Sunday"><label>Sun</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="am-wash-alt" name="am-bath" type="radio" value="Assist SU with sink bed bath wash on alternate days"><label for="am-wash-alt">Sink/bed bath wash — alternate days</label></div>
+          <div class="check-item"><input type="checkbox" id="am-wash-days" name="am-bath2" value="bath-days"><label for="am-wash-days">Sink/bed bath wash on specific days:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="am-bath-day" value="Monday"><label>Mon</label></div>
+            <div class="check-item"><input type="checkbox" class="am-bath-day" value="Tuesday"><label>Tue</label></div>
+            <div class="check-item"><input type="checkbox" class="am-bath-day" value="Wednesday"><label>Wed</label></div>
+            <div class="check-item"><input type="checkbox" class="am-bath-day" value="Thursday"><label>Thu</label></div>
+            <div class="check-item"><input type="checkbox" class="am-bath-day" value="Friday"><label>Fri</label></div>
+            <div class="check-item"><input type="checkbox" class="am-bath-day" value="Saturday"><label>Sat</label></div>
+            <div class="check-item"><input type="checkbox" class="am-bath-day" value="Sunday"><label>Sun</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="am-t8" data-text="Ensure SU is seated on shower chair during shower"><label for="am-t8">Ensure SU seated on shower chair during shower</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t9" data-text="Ensure floor is dry after shower before stepping out"><label for="am-t9">Ensure floor is dry after shower before stepping out</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t10" data-text="Prompt oral care"><label for="am-t10">Prompt oral care</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t11" data-text="Prompt hair care"><label for="am-t11">Prompt hair care</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t12" data-text="Prompt shaving"><label for="am-t12">Prompt shaving</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t13" data-text="Skin care routine"><label for="am-t13">Skin care routine</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t14" data-text="Assist SU with dressing"><label for="am-t14">Assist SU with dressing</label></div>
+        </div>
+
+        <div class="section-label">Nutrition & Hydration</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="am-bfast"><label for="am-bfast">Prepare breakfast consisting of:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="am-bfast-opt" value="toast"><label>Toast</label></div>
+            <div class="check-item"><input type="checkbox" class="am-bfast-opt" value="porridge"><label>Porridge</label></div>
+            <div class="check-item"><input type="checkbox" class="am-bfast-opt" value="cereal"><label>Cereal</label></div>
+            <div class="check-item"><input type="checkbox" class="am-bfast-opt" value="scrambled eggs"><label>Scrambled eggs</label></div>
+            <div class="check-item"><input type="checkbox" class="am-bfast-opt" value="boiled eggs"><label>Boiled eggs</label></div>
+            <div class="check-item"><input type="checkbox" class="am-bfast-opt" value="fruit"><label>Fruit</label></div>
+            <div class="check-item"><input type="checkbox" class="am-bfast-opt" value="yoghurt"><label>Yoghurt</label></div>
+            <div class="check-item"><input type="checkbox" class="am-bfast-opt" value="pastries"><label>Pastries</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="am-t15" data-text="Prepare breakfast as per preference"><label for="am-t15">Prepare breakfast as per preference</label></div>
+          <div class="check-item"><input type="checkbox" id="am-chop" data-text="Chop food into tiny bits to avoid choking risk"><label for="am-chop">Chop food to avoid choking risk</label></div>
+          <div class="check-item"><input type="checkbox" id="am-super" data-text="Provide meal supervision due to choking risk"><label for="am-super">Provide meal supervision — choking risk</label></div>
+          <div class="check-item"><input type="checkbox" id="am-tea"><label for="am-tea">Prepare tea if requested with:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="am-tea-opt" value="no sugar"><label>No sugar</label></div>
+            <div class="check-item"><input type="checkbox" class="am-tea-opt" value="no milk"><label>No milk</label></div>
+            <div class="check-item"><input type="checkbox" class="am-tea-opt" value="1 teaspoon of sugar"><label>1 tsp sugar</label></div>
+            <div class="check-item"><input type="checkbox" class="am-tea-opt" value="2 teaspoons of sugar"><label>2 tsp sugar</label></div>
+            <div class="check-item"><input type="checkbox" class="am-tea-opt" value="drop of milk"><label>Drop of milk</label></div>
+            <div class="check-item danger"><input type="checkbox" id="am-tea-thick" value="thickener added to fluid"><label for="am-tea-thick">+ Thickener</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="am-coffee"><label for="am-coffee">Prepare coffee if requested with:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="am-cof-opt" value="no sugar"><label>No sugar</label></div>
+            <div class="check-item"><input type="checkbox" class="am-cof-opt" value="no milk"><label>No milk</label></div>
+            <div class="check-item"><input type="checkbox" class="am-cof-opt" value="1 teaspoon of sugar"><label>1 tsp sugar</label></div>
+            <div class="check-item"><input type="checkbox" class="am-cof-opt" value="2 teaspoons of sugar"><label>2 tsp sugar</label></div>
+            <div class="check-item"><input type="checkbox" class="am-cof-opt" value="drop of milk"><label>Drop of milk</label></div>
+            <div class="check-item danger"><input type="checkbox" id="am-cof-thick" value="thickener added to fluid"><label for="am-cof-thick">+ Thickener</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="am-drink"><label for="am-drink">Prepare cold drink:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="am-drink-opt" value="glass of water"><label>Water</label></div>
+            <div class="check-item"><input type="checkbox" class="am-drink-opt" value="squash"><label>Squash</label></div>
+            <div class="check-item"><input type="checkbox" class="am-drink-opt" value="fruit juice"><label>Fruit juice</label></div>
+            <div class="check-item danger"><input type="checkbox" id="am-drink-thick" value="thickener added to fluid"><label for="am-drink-thick">+ Thickener</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="am-t16" data-text="Wash up breakfast dishes and clear the kitchen area"><label for="am-t16">Wash up breakfast dishes and clear kitchen</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t17" data-text="Ensure fresh water is left within reach before leaving"><label for="am-t17">Leave fresh water within reach before leaving</label></div>
+        </div>
+
+        <div class="section-label">Health & Medication</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="am-t18" data-text="Prompt morning medication"><label for="am-t18">Prompt morning medication</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t19" data-text="Prompt nebuliser use"><label for="am-t19">Prompt nebuliser use</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t20" data-text="Check and record blood sugar level if requested"><label for="am-t20">Check and record blood sugar level</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t21" data-text="Apply prescribed medical creams patches as directed"><label for="am-t21">Apply prescribed medical creams/patches</label></div>
+        </div>
+
+        <div class="section-label">Mobility & Transfers</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="am-mob"><label for="am-mob">Assist SU with transferring from bed using:</label></div>
+          <div class="sub-checks">
+            <div class="check-item"><input type="checkbox" class="am-mob-opt" value="slide sheet"><label>Slide sheet</label></div>
+            <div class="check-item"><input type="checkbox" class="am-mob-opt" id="am-hoist" value="hoist"><label>Hoist</label></div>
+            <div class="hoist-input"><label>Strap colours:</label><input type="text" id="am-hoist-col" placeholder="e.g. blue loop top, red loop bottom"></div>
+            <div class="check-item"><input type="checkbox" class="am-mob-opt" value="steady"><label>Steady</label></div>
+            <div class="check-item"><input type="checkbox" class="am-mob-opt" value="steady with 1 carer"><label>Steady with 1 carer</label></div>
+            <div class="check-item"><input type="checkbox" class="am-mob-opt" value="steady with 2 carers"><label>Steady with 2 carers</label></div>
+            <div class="check-item"><input type="checkbox" class="am-mob-opt" value="steady with Family as second carer"><label>Steady — family as second carer</label></div>
+            <div class="check-item"><input type="checkbox" class="am-mob-opt" value="wheelchair"><label>Wheelchair</label></div>
+            <div class="check-item"><input type="checkbox" class="am-mob-opt" value="stair lift ensuring SU is able to start and stop the lift themselves"><label>Stair lift (SU able to start/stop)</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="am-t22" data-text="Ensure proper footwear is worn before standing"><label for="am-t22">Ensure proper footwear before standing</label></div>
+          <div class="check-item"><input type="checkbox" id="am-walk"><label for="am-walk">Assist SU with walking using:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="am-walk-opt" value="walking frame"><label>Walking frame</label></div>
+            <div class="check-item"><input type="checkbox" class="am-walk-opt" value="stick"><label>Stick</label></div>
+            <div class="check-item"><input type="checkbox" class="am-walk-opt" value="rollator"><label>Rollator</label></div>
+            <div class="check-item"><input type="checkbox" class="am-walk-opt" value="physical support"><label>Physical support</label></div>
+          </div>
+        </div>
+
+        <div class="section-label">Continence & Toileting</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="am-t23" data-text="Assist SU with morning toileting routine"><label for="am-t23">Assist SU with morning toileting routine</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t24" data-text="Assist SU with changing incontinence pad pull up in the morning"><label for="am-t24">Change morning incontinence pad/pull-up</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t25" data-text="Empty and clean commode urinal catheter bag from overnight"><label for="am-t25">Empty and clean overnight commode/urinal/catheter bag</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t26" data-text="Apply barrier cream if required during morning care"><label for="am-t26">Apply barrier cream if required</label></div>
+        </div>
+
+        <div class="section-label">Grooming & Appearance</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="am-t27" data-text="Assist SU with cleaning and inserting dentures"><label for="am-t27">Clean and insert dentures</label></div>
+          <div class="check-item"><input type="checkbox" id="am-hearing-gen" data-text="Prompt hearing aid use"><label for="am-hearing-gen">Prompt hearing aid use</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t28" data-text="Assist SU with cleaning and fitting spectacles"><label for="am-t28">Clean and fit spectacles</label></div>
+          <div class="check-item"><input type="checkbox" id="am-hear"><label for="am-hear">Insert hearing aid into:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="am-hear-opt" value="left ear"><label>Left ear</label></div>
+            <div class="check-item"><input type="checkbox" class="am-hear-opt" value="right ear"><label>Right ear</label></div>
+            <div class="check-item"><input type="checkbox" class="am-hear-opt" value="both ears"><label>Both ears</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="am-t29" data-text="Assist SU with styling hair brushing hair"><label for="am-t29">Assist with styling / brushing hair</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t30" data-text="Assist SU with makeup application if requested"><label for="am-t30">Assist with makeup application if requested</label></div>
+        </div>
+
+        <div class="section-label">Environment & Safety</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="am-t31" data-text="Assist with making the bed"><label for="am-t31">Make the bed</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t32" data-text="Open curtains blinds in living areas and bedroom"><label for="am-t32">Open curtains/blinds</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t37" data-text="Ensure SU is wearing personal alarm"><label for="am-t37">Ensure SU is wearing personal alarm</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t33" data-text="Empty morning bedroom bathroom waste bins"><label for="am-t33">Empty bedroom/bathroom waste bins</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t34" data-text="Check the property is secure and hazards are cleared before leaving"><label for="am-t34">Check property secure and hazards cleared before leaving</label></div>
+        </div>
+
+        <div class="section-label">Documentation</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="am-t38" data-text="Provide company to SU"><label for="am-t38">Provide company to SU</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t35" data-text="Sign the HSE white folder"><label for="am-t35">Sign the HSE white folder</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t36" data-text="Record tasks completed on OneTouch system" checked><label for="am-t36">Record tasks on OneTouch system <span class="chip preset">preset</span></label></div>
+        </div>
+
+        </div><!-- end scroll-area -->
+        <button class="btn btn-primary-am btn-generate" onclick="genAM()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Generate AM Call Tasks
+        </button>
+      </div>
+    </div>
+
+    <div class="output-pane">
+      <div class="output-header">
+        <span class="output-label">AM Call Output</span>
+        <button class="btn btn-copy" onclick="copyOut('am-out')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <div class="output-body" id="am-out"><span class="output-empty">Select tasks and click Generate to produce the care plan text.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB 4 — LUNCHTIME CALL
+══════════════════════════════════════════ -->
+<div id="panel-lunch" class="tab-panel">
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="card-title-bar" style="background:var(--accent-lunch)"></span>Lunchtime Call — Task Checklist</div>
+      </div>
+      <div class="card-body">
+        <div class="fg-row cols-2">
+          <div class="fg"><label>Patient Name <span class="chip">replaces "SU"</span></label>
+            <input type="text" id="ln-name" placeholder="e.g. Mary"></div>
+        </div>
+        <div class="scroll-area">
+
+        <div class="section-label">Core Tasks</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="ln-t1" data-text="Consent gained for task to be completed" checked><label for="ln-t1">Consent gained <span class="chip preset">preset</span></label></div>
+          <div class="check-item"><input type="checkbox" id="ln-t2" data-text="Ensure all care provided with dignity preserved" checked><label for="ln-t2">Dignity preserved <span class="chip preset">preset</span></label></div>
+          <div class="check-item"><input type="checkbox" id="ln-t3" data-text="Assist SU to wash hands and freshen up before lunch"><label for="ln-t3">Assist SU to wash hands and freshen up before lunch</label></div>
+        </div>
+
+        <div class="section-label">Nutrition & Hydration</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="ln-meal"><label for="ln-meal">Prepare lunch consisting of:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="ln-meal-opt" value="soup"><label>Soup</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-meal-opt" value="sandwich"><label>Sandwich</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-meal-opt" value="light snack"><label>Light snack</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-meal-opt" value="heated meal"><label>Heated meal</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-meal-opt" value="dessert"><label>Dessert</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="ln-t4" data-text="Prepare lunch as per preference"><label for="ln-t4">Prepare lunch as per preference</label></div>
+          <div class="check-item"><input type="checkbox" id="ln-chop" data-text="Chop food into tiny bits to avoid choking risk"><label for="ln-chop">Chop food to avoid choking risk</label></div>
+          <div class="check-item"><input type="checkbox" id="ln-super" data-text="Provide meal supervision due to choking risk"><label for="ln-super">Provide meal supervision — choking risk</label></div>
+          <div class="check-item"><input type="checkbox" id="ln-tea"><label for="ln-tea">Make tea with:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="ln-tea-opt" value="no sugar"><label>No sugar</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-tea-opt" value="no milk"><label>No milk</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-tea-opt" value="1 teaspoon of sugar"><label>1 tsp sugar</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-tea-opt" value="2 teaspoons of sugar"><label>2 tsp sugar</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-tea-opt" value="drop of milk"><label>Drop of milk</label></div>
+            <div class="check-item danger"><input type="checkbox" id="ln-tea-thick"><label for="ln-tea-thick">+ Thickener</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="ln-drink"><label for="ln-drink">Prepare cold drink:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="ln-drink-opt" value="glass of water"><label>Water</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-drink-opt" value="squash"><label>Squash</label></div>
+            <div class="check-item danger"><input type="checkbox" id="ln-drink-thick"><label for="ln-drink-thick">+ Thickener</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="ln-t5" data-text="Wash up lunch dishes and clear the kitchen area"><label for="ln-t5">Wash lunch dishes and clear kitchen</label></div>
+          <div class="check-item"><input type="checkbox" id="ln-t6" data-text="Ensure fresh water is left within reach of the bed or chair before leaving"><label for="ln-t6">Leave fresh water within reach before leaving</label></div>
+        </div>
+
+        <div class="section-label">Health & Medication</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="ln-t7" data-text="Prompt afternoon medication"><label for="ln-t7">Prompt afternoon medication</label></div>
+          <div class="check-item"><input type="checkbox" id="ln-t8" data-text="Apply prescribed midday creams or patches as directed"><label for="ln-t8">Apply prescribed midday creams/patches</label></div>
+        </div>
+
+        <div class="section-label">Mobility & Transfers</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="ln-mob"><label for="ln-mob">Assist SU with transfers using:</label></div>
+          <div class="sub-checks">
+            <div class="check-item"><input type="checkbox" class="ln-mob-opt" value="slide sheet"><label>Slide sheet</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-mob-opt" id="ln-hoist" value="hoist"><label>Hoist</label></div>
+            <div class="hoist-input"><label>Strap colours:</label><input type="text" id="ln-hoist-col" placeholder="e.g. blue loop top, red loop bottom"></div>
+            <div class="check-item"><input type="checkbox" class="ln-mob-opt" value="steady"><label>Steady</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-mob-opt" value="steady with 1 carer"><label>Steady with 1 carer</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-mob-opt" value="steady with 2 carers"><label>Steady with 2 carers</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-mob-opt" value="wheelchair"><label>Wheelchair</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="ln-walk"><label for="ln-walk">Assist SU with walking using:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="ln-walk-opt" value="walking frame"><label>Walking frame</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-walk-opt" value="stick"><label>Stick</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-walk-opt" value="rollator"><label>Rollator</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-walk-opt" value="physical support"><label>Physical support</label></div>
+          </div>
+        </div>
+
+        <div class="section-label">Continence & Toileting</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="ln-t9" data-text="Assist SU with lunchtime toileting routine"><label for="ln-t9">Lunchtime toileting routine</label></div>
+          <div class="check-item"><input type="checkbox" id="ln-t10" data-text="Assist SU with checking and changing day time incontinence pad or pull up if required"><label for="ln-t10">Check/change daytime incontinence pad/pull-up</label></div>
+          <div class="check-item"><input type="checkbox" id="ln-waste"><label for="ln-waste">Empty and clean:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="ln-waste-opt" value="commode"><label>Commode</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-waste-opt" value="urinal"><label>Urinal</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-waste-opt" value="catheter bag"><label>Catheter bag</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="ln-t11" data-text="Apply barrier cream if required during lunchtime care"><label for="ln-t11">Apply barrier cream if required</label></div>
+        </div>
+
+        <div class="section-label">Environment & Safety</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="ln-t12" data-text="Ensure SU is left comfortable with personal alarm or call bell within easy reach"><label for="ln-t12">SU comfortable, alarm/call bell within reach</label></div>
+          <div class="check-item"><input type="checkbox" id="ln-alarm" data-text="Ensure SU is wearing personal alarm"><label for="ln-alarm">Ensure SU wearing personal alarm</label></div>
+          <div class="check-item"><input type="checkbox" id="ln-t13" data-text="Empty lunchtime waste bins"><label for="ln-t13">Empty lunchtime waste bins</label></div>
+        </div>
+
+        <div class="section-label">Documentation</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="ln-t14" data-text="Provide lunchtime company to SU"><label for="ln-t14">Provide lunchtime company</label></div>
+          <div class="check-item"><input type="checkbox" id="ln-t15" data-text="Sign the HSE white folder"><label for="ln-t15">Sign the HSE white folder</label></div>
+          <div class="check-item"><input type="checkbox" id="ln-t16" data-text="Record tasks completed on OneTouch system" checked><label for="ln-t16">Record tasks on OneTouch system <span class="chip preset">preset</span></label></div>
+        </div>
+
+        </div><!-- end scroll-area -->
+        <button class="btn btn-primary-lunch btn-generate" onclick="genLunch()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Generate Lunchtime Call Tasks
+        </button>
+      </div>
+    </div>
+
+    <div class="output-pane">
+      <div class="output-header">
+        <span class="output-label">Lunchtime Call Output</span>
+        <button class="btn btn-copy" onclick="copyOut('ln-out')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <div class="output-body" id="ln-out"><span class="output-empty">Select tasks and click Generate to produce the care plan text.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB 5 — EVENING CALL
+══════════════════════════════════════════ -->
+<div id="panel-eve" class="tab-panel">
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="card-title-bar" style="background:var(--accent-eve)"></span>Evening Call — Task Checklist</div>
+      </div>
+      <div class="card-body">
+        <div class="fg-row cols-2">
+          <div class="fg"><label>Patient Name <span class="chip">replaces "SU"</span></label>
+            <input type="text" id="ev-name" placeholder="e.g. Mary"></div>
+        </div>
+        <div class="scroll-area">
+
+        <div class="section-label">Core Tasks</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="ev-t1" data-text="Consent gained for task to be completed" checked><label for="ev-t1">Consent gained <span class="chip preset">preset</span></label></div>
+          <div class="check-item"><input type="checkbox" id="ev-t2" data-text="Ensure all care provided with dignity preserved" checked><label for="ev-t2">Dignity preserved <span class="chip preset">preset</span></label></div>
+          <div class="check-item"><input type="checkbox" id="ev-t3" data-text="Assist SU with evening wash and refresh"><label for="ev-t3">Evening wash and refresh</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-t4" data-text="Prompt oral care before bed"><label for="ev-t4">Prompt oral care before bed</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-t5" data-text="Assist SU with changing into sleepwear"><label for="ev-t5">Assist with changing into sleepwear</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-t6" data-text="Skin care routine and apply evening creams"><label for="ev-t6">Skin care routine and apply evening creams</label></div>
+        </div>
+
+        <div class="section-label">Nutrition & Hydration</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="ev-dinner"><label for="ev-dinner">Prepare evening meal consisting of:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="ev-dinner-opt" value="soup"><label>Soup</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-dinner-opt" value="sandwich"><label>Sandwich</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-dinner-opt" value="light snack"><label>Light snack</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-dinner-opt" value="heated meal"><label>Heated meal</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-dinner-opt" value="dessert"><label>Dessert</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="ev-t7" data-text="Prepare evening meal as per preference"><label for="ev-t7">Prepare evening meal as per preference</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-chop" data-text="Chop food into tiny bits to avoid choking risk"><label for="ev-chop">Chop food to avoid choking risk</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-super" data-text="Provide meal supervision due to choking risk"><label for="ev-super">Provide meal supervision — choking risk</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-tea"><label for="ev-tea">Make tea with:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="ev-tea-opt" value="no sugar"><label>No sugar</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-tea-opt" value="no milk"><label>No milk</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-tea-opt" value="1 teaspoon of sugar"><label>1 tsp sugar</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-tea-opt" value="2 teaspoons of sugar"><label>2 tsp sugar</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-tea-opt" value="drop of milk"><label>Drop of milk</label></div>
+            <div class="check-item danger"><input type="checkbox" id="ev-tea-thick"><label for="ev-tea-thick">+ Thickener</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="ev-drink"><label for="ev-drink">Prepare overnight cold drink:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="ev-drink-opt" value="glass of water"><label>Water</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-drink-opt" value="squash"><label>Squash</label></div>
+            <div class="check-item danger"><input type="checkbox" id="ev-drink-thick"><label for="ev-drink-thick">+ Thickener</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="ev-t8" data-text="Wash up evening dishes and clear the kitchen area"><label for="ev-t8">Wash evening dishes and clear kitchen</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-t9" data-text="Ensure fresh water is left within reach of the bed or chair before leaving"><label for="ev-t9">Leave fresh water within reach before leaving</label></div>
+        </div>
+
+        <div class="section-label">Health & Medication</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="ev-t10" data-text="Prompt evening medication"><label for="ev-t10">Prompt evening medication</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-t11" data-text="Apply prescribed evening medical creams or patches as directed"><label for="ev-t11">Apply prescribed evening creams/patches</label></div>
+        </div>
+
+        <div class="section-label">Mobility & Transfers</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="ev-mob"><label for="ev-mob">Assist SU with transferring into bed using:</label></div>
+          <div class="sub-checks">
+            <div class="check-item"><input type="checkbox" class="ev-mob-opt" value="slide sheet"><label>Slide sheet</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-mob-opt" id="ev-hoist" value="hoist"><label>Hoist</label></div>
+            <div class="hoist-input"><label>Strap colours:</label><input type="text" id="ev-hoist-col" placeholder="e.g. blue loop top, red loop bottom"></div>
+            <div class="check-item"><input type="checkbox" class="ev-mob-opt" value="steady"><label>Steady</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-mob-opt" value="steady with 1 carer"><label>Steady with 1 carer</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-mob-opt" value="steady with 2 carers"><label>Steady with 2 carers</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-mob-opt" value="steady with Family as second carer"><label>Steady — family as second carer</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-mob-opt" value="wheelchair"><label>Wheelchair</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-mob-opt" value="stair lift ensuring SU is able to start and stop the lift themselves"><label>Stair lift (SU able to start/stop)</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="ev-walk"><label for="ev-walk">Assist SU with walking to bathroom/bedroom using:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="ev-walk-opt" value="walking frame"><label>Walking frame</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-walk-opt" value="stick"><label>Stick</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-walk-opt" value="rollator"><label>Rollator</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-walk-opt" value="physical support"><label>Physical support</label></div>
+          </div>
+        </div>
+
+        <div class="section-label">Continence & Toileting</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="ev-t12" data-text="Assist SU with evening toileting routine before bed"><label for="ev-t12">Evening toileting routine before bed</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-t13" data-text="Assist SU with changing into night time incontinence pad or pull up"><label for="ev-t13">Change into night-time incontinence pad/pull-up</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-waste"><label for="ev-waste">Empty and set up overnight:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="ev-waste-opt" value="commode"><label>Commode</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-waste-opt" value="urinal"><label>Urinal</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-waste-opt" value="catheter bag"><label>Catheter bag</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="ev-t15" data-text="Apply barrier cream if required during evening care"><label for="ev-t15">Apply barrier cream if required</label></div>
+        </div>
+
+        <div class="section-label">Grooming & End of Day</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="ev-t16" data-text="Assist SU with removing and cleaning dentures overnight"><label for="ev-t16">Remove and clean dentures overnight</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-hear"><label for="ev-hear">Remove hearing aid from:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="ev-hear-opt" value="left ear"><label>Left ear</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-hear-opt" value="right ear"><label>Right ear</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-hear-opt" value="both ears"><label>Both ears</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="ev-t17" data-text="Ensure hearing aids are switched off and safely stored"><label for="ev-t17">Switch off and safely store hearing aids</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-t18" data-text="Safely store spectacles overnight"><label for="ev-t18">Safely store spectacles overnight</label></div>
+        </div>
+
+        <div class="section-label">Environment & Safety</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="ev-t19" data-text="Close curtains or blinds in living areas and bedroom"><label for="ev-t19">Close curtains/blinds</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-t20" data-text="Ensure SU is tucked safely into bed with personal alarm or call bell within easy reach"><label for="ev-t20">SU tucked safely into bed, alarm/call bell within reach</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-alarm" data-text="Ensure SU is wearing personal alarm"><label for="ev-alarm">Ensure SU wearing personal alarm</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-t21" data-text="Turn off unnecessary lights and set night lights if required"><label for="ev-t21">Turn off unnecessary lights / set night lights</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-t22" data-text="Empty evening waste bins"><label for="ev-t22">Empty evening waste bins</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-t23" data-text="Check external doors and windows are locked and property is secure before leaving" checked><label for="ev-t23">Check doors, windows locked and property secure <span class="chip preset">preset</span></label></div>
+        </div>
+
+        <div class="section-label">Documentation</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="ev-t24" data-text="Provide evening company to SU"><label for="ev-t24">Provide evening company</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-t25" data-text="Sign the HSE white folder"><label for="ev-t25">Sign the HSE white folder</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-t26" data-text="Record tasks completed on OneTouch system" checked><label for="ev-t26">Record tasks on OneTouch system <span class="chip preset">preset</span></label></div>
+        </div>
+
+        </div><!-- end scroll-area -->
+        <button class="btn btn-primary-eve btn-generate" onclick="genEve()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Generate Evening Call Tasks
+        </button>
+      </div>
+    </div>
+
+    <div class="output-pane">
+      <div class="output-header">
+        <span class="output-label">Evening Call Output</span>
+        <button class="btn btn-copy" onclick="copyOut('ev-out')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <div class="output-body" id="ev-out"><span class="output-empty">Select tasks and click Generate to produce the care plan text.</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="tab-panel" id="panel-goals">
+<div id="cgApp">
+<div class="cg-header">
+  <p class="eyebrow">CareBright</p>
+  <h1>Person-Centred Goals Generator</h1>
+  <p class="sub">Enter the individual's name and gender, and log any medical conditions, to generate a draft set of person-centred home support goals grounded in CareBright policy. Each goal offers several phrasings and is fully editable — review and personalise before adding to the care plan.</p>
+</div>
+
+<div class="wrap">
+
+  <div class="panel">
+    <h2>Service User</h2>
+    <div class="field-row">
+      <div>
+        <label class="field-label" for="userName">Name</label>
+        <input type="text" id="userName" placeholder="e.g. Mary O'Brien">
+      </div>
+      <div>
+        <label class="field-label" for="userGender">Gender</label>
+        <select id="userGender">
+          <option value="unspecified">Not specified</option>
+          <option value="female">Female (she/her)</option>
+          <option value="male">Male (he/him)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Medical Condition <span class="sub-label">(for reference on the plan)</span></h2>
+    <label class="checkbox-row">
+      <input type="checkbox" id="noConditionCheckbox">
+      No known / reported health condition
+    </label>
+    <div id="conditionEntries"></div>
+    <button class="btn btn-secondary" id="addConditionBtn" type="button">+ Add Medical Condition</button>
+    <datalist id="conditionOptions"></datalist>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="generateBtn" type="button">Generate Goals</button>
+      <button class="btn btn-ghost" id="clearBtn" type="button">Clear</button>
+    </div>
+  </div>
+
+  <div class="panel print-plan" id="resultsPanel" style="display:none;">
+    <div class="plan-header">
+      <h2 id="planTitle">Care Goals</h2>
+      <span class="plan-meta" id="planMeta"></span>
+    </div>
+    <p style="font-size:13px;color:var(--cg-ink-soft);margin:0 0 16px;">Each goal is written for home support, for this individual, and — where a medical condition is logged — references that condition directly. Click "⟳ Rephrase" to try another version, or click into any goal text to edit it and reflect this person's actual preferences and needs.</p>
+    <div id="results"></div>
+    <div class="actions" style="margin-top:6px;">
+      <button class="btn btn-secondary" id="copyAllBtn" type="button">Copy Full Plan</button>
+      <button class="btn btn-ghost" id="printBtn" type="button">Print</button>
+    </div>
+    <div class="disclaimer">
+      This is a drafting aid only. Starting text is generated from CareBright policy and a clinical-reasoning template — it must be reviewed, edited to reflect this individual's actual voice and assessed needs, and validated by a qualified member of the care team before being entered into their care plan.
+    </div>
+  </div>
+
+</div>
+</div>
+</div>
+
+<script>
+(function(){
+
+// =====================================================================
+// Base goals — policy-grounded, home-support-specific, with several
+// person-centred phrasings each. {NAME}/{Subj}/{subj}/{poss}/{obj} are
+// filled in from the name + gender fields.
+// =====================================================================
+const baseGoals = [
+  { id:'summary', title:'Summary',
+    citation:'CareBright Care Support Policy, Person-Centred Care & Delivery, pp. 3–5; CareBright Enablement Policy, Supporting Participation and Independence, pp. 4–6',
+    variants:[
+      "{NAME} should receive person-centred home support that promotes {poss} dignity, choice, safety, and wellbeing, delivered in a way that respects the routines and comforts of {poss} own home. Support should maintain {poss} existing abilities, reflect {poss} identified goals and preferences, and encourage {poss} continued participation in daily home life.",
+      "Support provided to {NAME} in {poss} own home should be person-centred, promoting dignity, choice, safety, and wellbeing at every visit. The Home Support Worker should respect the familiar routines of {poss} household, help {obj} maintain existing abilities, and actively support {poss} personal goals and preferences for daily living.",
+      "{NAME} should experience home support that is built around {poss} individual needs, respecting {poss} dignity, choices, safety, and general wellbeing within the comfort of {poss} own home. Support should preserve {poss} independence, encourage participation in everyday activities, and reflect {poss} personally identified goals.",
+      "Home support for {NAME} should be person-centred and delivered with sensitivity to the fact that this is {poss} own home. Support should uphold {poss} dignity and right to choice, protect {poss} safety, support {poss} emotional and physical wellbeing, and help {obj} maintain the skills and routines that matter to {obj}.",
+      "{NAME}'s home support should place {obj} at the centre of every decision, promoting dignity, choice, safety, and wellbeing while respecting the individuality of {poss} home environment. Support should focus on maintaining {poss} current abilities, encouraging active participation in home life, and working towards the goals {subj} has identified."
+    ]
+  },
+  { id:'communication', title:'Communication',
+    citation:'CareBright Care Support Policy, Person-Centred Care & Delivery, pp. 3–5; CareBright Consent and Assisted Decision-Making Policy (NMA-CADM), Supporting Will and Preferences, pp. 4–7',
+    variants:[
+      "{NAME} should be supported to communicate {poss} wishes, preferences, choices, and concerns in a way that is meaningful to {obj}, so {subj} can take an active role in decisions about {poss} care and daily life at home.",
+      "The Home Support Worker should support {NAME} to express {poss} wishes, preferences, and any concerns in a manner {obj} finds comfortable, allowing {obj} to participate fully in decisions about how support is delivered in {poss} own home.",
+      "{NAME} should be given the time, patience, and appropriate communication approach needed to share {poss} views, choices, and concerns, enabling {obj} to remain an active decision-maker in {poss} own care and home routine, in line with {poss} will and preferences.",
+      "Support for {NAME} should ensure {poss} voice is heard — whether through speech, gesture, written notes, or another preferred method — so {subj} can communicate {poss} wishes and concerns clearly and take part in decisions about {poss} home support.",
+      "{NAME} should be supported to communicate effectively with the Home Support Worker and family, in whatever form is most natural to {obj}, so that {poss} preferences, choices, and any worries are understood and reflected in the day-to-day support {obj} receives at home."
+    ]
+  },
+  { id:'breathing', title:'Breathing',
+    citation:'CareBright Care Support Policy, Person-Centred Care & Delivery, pp. 3–5; CareBright Oxygen and Dehumidifier Equipment in the Home Policy, Ref CL-11, pp. 3–5',
+    variants:[
+      "{NAME} should be supported to maintain {poss} baseline respiratory comfort and breathing rate while at home, with the Home Support Worker monitoring for any changes in {poss} breathing pattern, supporting {obj} with comfortable positioning, and reporting concerns promptly to the relevant healthcare professional.",
+      "Support for {NAME} should help {obj} maintain comfortable breathing within {poss} home environment, at a rate and pattern consistent with {poss} usual baseline, with the Home Support Worker alert to signs of breathlessness or respiratory distress and prepared to respond appropriately and report changes without delay.",
+      "{NAME}'s respiratory comfort and wellbeing should be supported at home through regular observation of {poss} breathing against {poss} known baseline, prompt reporting of any changes, and appropriate comfort measures such as positioning, in line with {poss} home support plan.",
+      "The Home Support Worker should monitor {NAME}'s breathing during home visits, checking that it remains consistent with {poss} usual baseline rate and pattern, ensuring {subj} is positioned comfortably, and escalating any concerns about {poss} breathing to the Home Support Manager or relevant healthcare contact.",
+      "{NAME} should receive support that safeguards {poss} respiratory wellbeing in the home, with the Home Support Worker recognising early signs of breathing difficulty or any change from {poss} baseline, offering reassurance and appropriate support, and reporting any changes swiftly to keep {obj} safe and comfortable."
+    ]
+  },
+  { id:'sleep', title:'Sleep',
+    citation:'CareBright Care Support Policy, Person-Centred Care & Delivery, pp. 3–5',
+    variants:[
+      "{NAME} should maintain a comfortable and restful sleep routine at home, with the Home Support Worker supporting {poss} preferred bedtime habits, ensuring the sleep environment is safe and comfortable, and reporting any ongoing sleep disturbance.",
+      "Support should help {NAME} settle into a restful night's sleep in {poss} own home, respecting {poss} usual bedtime routine and preferences, and monitoring for any changes in sleep pattern that may need to be reported.",
+      "{NAME}'s sleep routine should be supported in a way that promotes overall health, wellbeing, and daytime functioning, with the Home Support Worker maintaining consistency with {poss} preferred home bedtime habits and flagging any disruption.",
+      "Home support should help {NAME} achieve comfortable, restful sleep, with attention paid by the Home Support Worker to {poss} bedroom environment, preferred routine, and comfort, and any persistent sleep difficulties reported to the wider care team.",
+      "{NAME} should be supported to maintain a sleep pattern that suits {obj}, with the Home Support Worker respecting {poss} usual home bedtime routine, ensuring a comfortable sleeping environment, and noting any changes that could affect {poss} wellbeing."
+    ]
+  },
+  { id:'emotional', title:'Emotional Wellbeing',
+    citation:'CareBright Care Support Policy, Person-Centred Care & Delivery, pp. 3–5; CareBright Dignity and Respect Policy, Ref CL-5, pp. 3–5',
+    variants:[
+      "{NAME} should experience emotional wellbeing within {poss} own home through a supportive, respectful relationship with the Home Support Worker, meaningful conversation and engagement, and genuine opportunities to express {poss} thoughts, feelings, and any concerns about {poss} care.",
+      "Support at home should nurture {NAME}'s emotional wellbeing, with the Home Support Worker building a trusting relationship, taking time for meaningful engagement, and creating space for {obj} to share {poss} feelings and preferences openly.",
+      "{NAME} should feel emotionally supported at home, with the Home Support Worker showing warmth, respect, and genuine interest in {poss} life, offering companionship where welcomed, and listening to any concerns {obj} wishes to raise.",
+      "The Home Support Worker should support {NAME}'s emotional wellbeing by fostering a positive, respectful relationship, engaging {obj} in conversation and activities {obj} enjoys, and remaining attentive to changes in {poss} mood or wellbeing.",
+      "{NAME} should be supported to feel valued, heard, and emotionally well within {poss} own home, through a consistent, caring relationship with the Home Support Worker, meaningful daily interaction, and respect for {poss} personal preferences and feelings."
+    ]
+  },
+  { id:'nutrition', title:'Nutritional Intake',
+    citation:'CareBright Food and Nutrition Policy, Ref CL-5, Rev 3, pp. 3–6; CareBright Care Support Policy, Person-Centred Care & Delivery, pp. 3–5',
+    variants:[
+      "{NAME} should maintain adequate nutrition and hydration at home, with meals reflecting {poss} food preferences, cultural, religious, and dietary requirements, and the Home Support Worker offering assistance in a courteous, dignified manner and monitoring {poss} intake.",
+      "Support should help {NAME} eat and drink well at home, respecting {poss} preferences and any therapeutic or texture-modified dietary needs, with the Home Support Worker assisting at mealtimes and staying alert to signs of swallowing difficulty or reduced appetite.",
+      "{NAME}'s nutrition and hydration should be supported in a way that reflects {poss} personal tastes and assessed dietary needs, with the Home Support Worker helping create a relaxed, dignified mealtime environment and monitoring for any changes in eating or drinking patterns.",
+      "The Home Support Worker should support {NAME} to maintain good nutrition and hydration within {poss} home, offering meals and drinks in line with {poss} preferences and any dietary recommendations, and reporting concerns about appetite, weight, or fluid intake to the Home Support Manager.",
+      "{NAME} should receive support that ensures {subj} maintains adequate nutrition and hydration at home, with meals reflecting {poss} preferences and dietary requirements, appropriate assistance offered at a pace that suits {obj}, and any changes in appetite or swallowing reported promptly."
+    ]
+  },
+  { id:'bathing', title:'Bathing / Showering',
+    citation:'CareBright Care Support Policy, Person-Centred Care & Delivery, pp. 3–5; CareBright Dignity and Respect Policy, Ref CL-5, pp. 3–5',
+    variants:[
+      "{NAME} should maintain personal hygiene, comfort, and dignity at home through bathing or showering support that respects {poss} preferences, privacy, and individual care needs, with the Home Support Worker mindful of safety within the home bathroom environment.",
+      "Support with washing, bathing, or showering should help {NAME} maintain comfort and dignity, delivered by the Home Support Worker in a way that respects {poss} privacy and personal preferences, with care taken to ensure the home bathroom is safe to use.",
+      "{NAME} should be supported to maintain personal hygiene at home in a manner that upholds {poss} dignity and privacy, with the Home Support Worker respecting {poss} preferred routine and remaining alert to any safety hazards in the bathing area.",
+      "The Home Support Worker should support {NAME} with bathing or showering in a way that promotes independence where possible, respects {poss} privacy and preferences as a guest in {poss} home, and ensures the environment remains safe and comfortable throughout.",
+      "{NAME}'s personal hygiene needs should be met at home with dignity and respect, with the Home Support Worker supporting bathing or showering according to {poss} preferences, encouraging participation where {subj} is able, and maintaining a safe home bathroom environment."
+    ]
+  },
+  { id:'dressing', title:'Dressing',
+    citation:'CareBright Care Support Policy, Person-Centred Care & Delivery, pp. 3–5; CareBright Enablement Policy, Supporting Participation in Personal Care, pp. 4–6',
+    variants:[
+      "{NAME} should maintain comfort, dignity, and personal identity through support with dressing at home, with the Home Support Worker respecting {poss} clothing choices, offering assistance according to {poss} assessed needs, and encouraging {obj} to participate where possible.",
+      "Support with dressing should help {NAME} maintain {poss} personal style and self-esteem, with the Home Support Worker assisting as needed while respecting {poss} choice of clothing and encouraging independence within {poss} own home.",
+      "{NAME} should be supported to dress in a way that reflects {poss} personal preferences and identity, with the Home Support Worker offering assistance suited to {poss} assessed needs and allowing extra time where required.",
+      "The Home Support Worker should support {NAME} with dressing at home in a manner that respects {poss} dignity and clothing choices, encouraging {obj} to be as involved as possible and adapting support to {poss} changing needs.",
+      "{NAME}'s dressing needs should be met with sensitivity to {poss} comfort, dignity, and personal identity, with the Home Support Worker supporting clothing choices and offering practical assistance in line with {poss} assessed needs at home."
+    ]
+  },
+  { id:'skin', title:'Skin Care and Integrity',
+    citation:'CareBright Pressure Ulcer and Skin Integrity Policy – SSKIN Bundle, Ref CL-15, Rev 3, pp. 8–10; CareBright Care Support Policy, Person-Centred Care & Delivery, pp. 3–5',
+    variants:[
+      "{NAME} should maintain healthy skin at home, supported by the Home Support Worker following the SSKIN bundle — checking {poss} skin for redness or damage, supporting safe positioning and equipment (Surface), encouraging regular repositioning approximately every two hours where required (Keep moving), managing any incontinence-related skin risk (Incontinence), and supporting good nutrition and hydration (Nutrition) — with any concerns reported promptly.",
+      "Support should help {NAME} maintain skin integrity within {poss} home, with the Home Support Worker applying the SSKIN principles during personal care: observing {poss} skin, checking that any equipment or surfaces are suitable, supporting regular repositioning, addressing moisture from incontinence where relevant, and encouraging adequate nutrition — flagging any changes without delay.",
+      "{NAME}'s skin health should be protected through regular observation during home visits, in line with the SSKIN care bundle (Skin, Surface, Keep moving, Incontinence, Nutrition), with the Home Support Worker supporting repositioning and reporting any redness, soreness, or breakdown to the Home Support Manager promptly.",
+      "The Home Support Worker should support {NAME} to maintain healthy skin at home by following the SSKIN bundle — monitoring for signs of pressure damage, supporting suitable positioning and equipment, encouraging regular repositioning, managing moisture-related risk, and supporting good hydration and nutrition — and reporting concerns promptly. Home Support Workers are not permitted to apply or remove dressings.",
+      "{NAME} should receive care that minimises the risk of skin breakdown at home, with the Home Support Worker applying SSKIN bundle principles — Skin inspection, Surface and equipment checks, Keep moving through regular repositioning, Incontinence-related skin care, and Nutrition support — and escalating any concerns to the Home Support Manager without delay."
+    ]
+  },
+  { id:'bowel', title:'Bowels / Bladder',
+    citation:'CareBright Toilet Access and Management Policy, Ref CL-15, Rev 3, pp. 3–5; CareBright Continence Care Policy (NMA-CCP), pp. 4–13',
+    variants:[
+      "{NAME} should maintain comfort, dignity, and continence where possible at home, with the Home Support Worker supporting toileting needs promptly, discreetly, and with privacy, monitoring bowel and bladder patterns, and reporting any changes or red-flag symptoms to the Home Support Manager.",
+      "Support at home should help {NAME} maintain optimal bowel and bladder health, with the Home Support Worker assisting with toileting in a dignified, private manner, encouraging adequate fluid intake, and staying alert to any changes that should be reported.",
+      "{NAME} should be supported to access toileting facilities comfortably and with dignity at home, with the Home Support Worker respecting {poss} usual routine and wishes, monitoring for signs of continence difficulty or discomfort, and reporting concerns promptly.",
+      "The Home Support Worker should support {NAME}'s bowel and bladder health at home through timely, respectful toileting assistance, appropriate hand hygiene and infection prevention practices, and prompt reporting of any changes in pattern, comfort, or skin condition.",
+      "{NAME}'s continence and toileting needs should be supported with dignity and discretion at home, with the Home Support Worker assisting as required, observing bowel and bladder health, and flagging any concerns — including pain, bleeding, or a sudden change in habit — to the relevant healthcare contact."
+    ]
+  },
+  { id:'medication', title:'Medication',
+    citation:'CareBright Medication Policy, Ref CL-10, Rev 3, pp. 3–7; CareBright Care Support Policy, Person-Centred Care & Delivery, pp. 3–5',
+    variants:[
+      "{NAME} should receive safe, person-centred medication support at home, with the Home Support Worker prompting {obj} to take {poss} prescribed medication where specified in {poss} home support plan, respecting {poss} right to remain in control of {poss} own medicines, and recording all prompts.",
+      "Support with medication should help {NAME} stay on track with {poss} prescribed regime at home, with the Home Support Worker verbally prompting {obj} and, where agreed, assisting with simple tasks such as opening packaging — reporting any missed or refused doses to the Home Support Manager promptly.",
+      "{NAME}'s medication needs should be met through safe, person-centred prompting at home, in line with {poss} home support plan and with {poss} informed consent, with the Home Support Worker recording each prompt and escalating any concerns to the Home Support Manager or relevant healthcare professional.",
+      "The Home Support Worker should support {NAME} with medication in {poss} own home by prompting {obj} at the agreed times, respecting {poss} choice and level of involvement, and reporting any missed doses, refusals, or concerns without delay, in line with CareBright's Medication Policy.",
+      "{NAME} should be supported to manage {poss} medication safely at home, with the Home Support Worker prompting and, where agreed, assisting with practical tasks such as collecting prescriptions, while respecting that {NAME} remains in control of {poss} own medicines and recording all prompts accurately."
+    ]
+  },
+];
+
+// =====================================================================
+// Medical conditions — curated list, default body system, and system
+// options. Systems drive which goal(s) reference the condition directly.
+// =====================================================================
+const curatedConditions = [
+  "Arthritis","Asthma","Blood Pressure","Bowel","Cardiac / Vascular","Cancer",
+  "Cataract / Eyesight","Circulatory","COPD","Cranial / Brain","Dementia","Diabetes",
+  "Falls","Fractures","Hearing","Hernia","Joint Issue / Replacement",
+  "Macular Degeneration","Mental Health","Mobility","Motor Neuron Disease",
+  "Multiple Sclerosis","Parkinsons Disease","Prostate","Renal",
+  "Respiratory / Pulmonary","Skin Condition","Sleep","Spinal","Stroke","Thyroid","Vertigo"
+];
+
+const systemOptions = [
+  "Cardiovascular","Respiratory","Neurological","Musculoskeletal",
+  "Endocrine / Metabolic","Renal / Urinary","Gastrointestinal",
+  "Integumentary (Skin)","Sensory (Vision / Hearing)","Mental Health",
+  "Oncological","Other"
+];
+
+const conditionSystemMap = {
+  "arthritis":"Musculoskeletal","asthma":"Respiratory","blood pressure":"Cardiovascular",
+  "bowel":"Gastrointestinal","cardiac / vascular":"Cardiovascular","cancer":"Oncological",
+  "cataract / eyesight":"Sensory (Vision / Hearing)","circulatory":"Cardiovascular",
+  "copd":"Respiratory","cranial / brain":"Neurological","dementia":"Neurological",
+  "diabetes":"Endocrine / Metabolic","falls":"Musculoskeletal","fractures":"Musculoskeletal",
+  "hearing":"Sensory (Vision / Hearing)","hernia":"Gastrointestinal",
+  "joint issue / replacement":"Musculoskeletal","macular degeneration":"Sensory (Vision / Hearing)",
+  "mental health":"Mental Health","mobility":"Musculoskeletal","motor neuron disease":"Neurological",
+  "multiple sclerosis":"Neurological","parkinsons disease":"Neurological","prostate":"Renal / Urinary",
+  "renal":"Renal / Urinary","respiratory / pulmonary":"Respiratory","skin condition":"Integumentary (Skin)",
+  "sleep":"Other","spinal":"Musculoskeletal","stroke":"Neurological","thyroid":"Endocrine / Metabolic",
+  "vertigo":"Neurological"
+};
+
+// which goal(s) get a condition-specific clause for each system
+const systemGoalMap = {
+  "Cardiovascular":["breathing"],
+  "Respiratory":["breathing"],
+  "Neurological":["communication"],
+  "Musculoskeletal":["dressing"],
+  "Endocrine / Metabolic":["nutrition"],
+  "Renal / Urinary":["medication"],
+  "Gastrointestinal":["bowel"],
+  "Integumentary (Skin)":["skin"],
+  "Sensory (Vision / Hearing)":["communication"],
+  "Mental Health":["emotional"],
+  "Oncological":["emotional"],
+  "Other":[]
+};
+
+// one sentence appended to the Summary goal per system present
+const summaryClauses = {
+  "Cardiovascular":"This should take account of {poss} diagnosis of {DXLIST}, affecting {poss} cardiovascular system, including {poss} energy levels and tolerance for activity.",
+  "Respiratory":"This should take account of {poss} diagnosis of {DXLIST}, affecting {poss} respiratory system, including {poss} breathing and stamina during daily activity.",
+  "Neurological":"This should take account of {poss} diagnosis of {DXLIST}, affecting {poss} neurological system, including how {subj} processes information, communicates, and moves.",
+  "Musculoskeletal":"This should take account of {poss} diagnosis of {DXLIST}, affecting {poss} musculoskeletal system, including {poss} mobility, strength, and comfort with movement.",
+  "Endocrine / Metabolic":"This should take account of {poss} diagnosis of {DXLIST}, affecting {poss} endocrine system, including {poss} dietary needs and overall metabolic balance.",
+  "Renal / Urinary":"This should take account of {poss} diagnosis of {DXLIST}, affecting {poss} renal and urinary system, including {poss} fluid balance and medication needs.",
+  "Gastrointestinal":"This should take account of {poss} diagnosis of {DXLIST}, affecting {poss} gastrointestinal system, including {poss} diet, digestion, and bowel comfort.",
+  "Integumentary (Skin)":"This should take account of {poss} diagnosis of {DXLIST}, affecting {poss} skin, including the need for regular monitoring and preventative skin care in line with the SSKIN bundle.",
+  "Sensory (Vision / Hearing)":"This should take account of {poss} diagnosis of {DXLIST}, affecting {poss} sight or hearing, including how information and support are best communicated to {obj}.",
+  "Mental Health":"This should take account of {poss} diagnosis of {DXLIST}, affecting {poss} mental health, including {poss} mood, coping, and emotional support needs.",
+  "Oncological":"This should take account of {poss} diagnosis of {DXLIST}, including the impact this may have on {poss} energy, appetite, and emotional wellbeing.",
+  "Other":"This should take account of {poss} diagnosis of {DXLIST} and its impact on {poss} day-to-day support needs."
+};
+
+// secondary clause appended to the specific goal(s) mapped in systemGoalMap
+const secondaryClauses = {
+  "Cardiovascular":{ breathing:"As {NAME} has been diagnosed with {DXLIST}, the Home Support Worker should monitor for breathlessness, chest discomfort, or swelling of the ankles, and support {obj} to pace activity to protect {poss} cardiovascular health." },
+  "Respiratory":{ breathing:"As {NAME} has been diagnosed with {DXLIST}, the Home Support Worker should monitor {poss} breathing closely, support positioning that eases respiratory effort, and recognise early signs of a chest infection or flare-up, in line with CareBright's respiratory and oxygen therapy guidance." },
+  "Neurological":{ communication:"As {NAME} has been diagnosed with {DXLIST}, the Home Support Worker should allow extra time for {obj} to process and respond, use clear, simple language, and stay alert to any changes in {poss} cognition or communication." },
+  "Musculoskeletal":{ dressing:"As {NAME} has been diagnosed with {DXLIST}, the Home Support Worker should allow extra time when supporting {obj} with dressing, use adaptive aids where helpful, and be mindful of joint or movement limitations." },
+  "Endocrine / Metabolic":{ nutrition:"As {NAME} has been diagnosed with {DXLIST}, the Home Support Worker should support meal timing and food choices in line with {poss} condition, and stay alert to any signs that {poss} metabolic balance or weight needs attention." },
+  "Renal / Urinary":{ medication:"As {NAME} has been diagnosed with {DXLIST}, the Home Support Worker should be especially attentive when prompting medication linked to {poss} renal or urinary needs, and report any changes or concerns to the Home Support Manager." },
+  "Gastrointestinal":{ bowel:"As {NAME} has been diagnosed with {DXLIST}, the Home Support Worker should monitor {poss} bowel pattern and comfort closely, support dietary measures that ease symptoms, and report any changes promptly." },
+  "Integumentary (Skin)":{ skin:"As {NAME} has been diagnosed with {DXLIST}, the Home Support Worker should pay particular attention to {poss} skin during SSKIN checks, follow any prescribed treatment or skincare routine, and report changes without delay." },
+  "Sensory (Vision / Hearing)":{ communication:"As {NAME} has been diagnosed with {DXLIST}, the Home Support Worker should adapt how they communicate with {obj} — for example through clear speech, good lighting, or written cues — to support {poss} understanding and participation." },
+  "Mental Health":{ emotional:"As {NAME} has been diagnosed with {DXLIST}, the Home Support Worker should be especially attentive to {poss} mood and emotional wellbeing, offering consistent, reassuring support and responding sensitively to any signs of distress." },
+  "Oncological":{ emotional:"As {NAME} has been diagnosed with {DXLIST}, the Home Support Worker should offer additional emotional support, remain attentive to fatigue or low mood, and allow time and space for {obj} to talk about how {subj} is feeling." }
+};
+
+// =====================================================================
+// Pronoun handling
+// =====================================================================
+function getPronouns(gender){
+  if(gender === 'male') return { Subj:'He', subj:'he', poss:'his', obj:'him' };
+  if(gender === 'female') return { Subj:'She', subj:'she', poss:'her', obj:'her' };
+  return { Subj:'They', subj:'they', poss:'their', obj:'them' };
+}
+
+function personalize(template, name, gender, dxList){
+  const subject = name || 'The service user';
+  const p = getPronouns(gender);
+  return template
+    .replace(/\{NAME\}/g, subject)
+    .replace(/\{Subj\}/g, p.Subj)
+    .replace(/\{subj\}/g, p.subj)
+    .replace(/\{poss\}/g, p.poss)
+    .replace(/\{obj\}/g, p.obj)
+    .replace(/\{DXLIST\}/g, dxList || '');
+}
+
+function joinNames(list){
+  if(list.length === 0) return '';
+  if(list.length === 1) return list[0];
+  if(list.length === 2) return list[0] + ' and ' + list[1];
+  return list.slice(0,-1).join(', ') + ', and ' + list[list.length-1];
+}
+
+function hashString(str){
+  let h = 0;
+  for(let i=0;i<str.length;i++){ h = (h*31 + str.charCodeAt(i)) >>> 0; }
+  return h;
+}
+
+// =====================================================================
+// Medical condition entry rows
+// =====================================================================
+const conditionOptionsList = document.getElementById('conditionOptions');
+conditionOptionsList.innerHTML = curatedConditions.map(c => `<option value="${c}">`).join('');
+
+const conditionEntriesEl = document.getElementById('conditionEntries');
+let entryCounter = 0;
+
+function addConditionRow(prefillName){
+  entryCounter++;
+  const row = document.createElement('div');
+  row.className = 'condition-row';
+  row.setAttribute('data-idx', entryCounter);
+  row.innerHTML = `
+    <input type="text" class="condition-name" list="conditionOptions" placeholder="Add a Medical Condition not listed above" value="${prefillName ? prefillName.replace(/"/g,'&quot;') : ''}">
+    <select class="condition-system"></select>
+    <button class="remove-condition-btn" type="button" title="Remove">×</button>
+  `;
+  const select = row.querySelector('.condition-system');
+  select.innerHTML = systemOptions.map(s => `<option value="${s}">${s}</option>`).join('');
+
+  const nameInput = row.querySelector('.condition-name');
+  function autofillSystem(){
+    const key = nameInput.value.trim().toLowerCase();
+    if(conditionSystemMap[key] && select.getAttribute('data-user-touched') !== 'true'){
+      select.value = conditionSystemMap[key];
+    }
+  }
+  nameInput.addEventListener('input', autofillSystem);
+  nameInput.addEventListener('change', autofillSystem);
+  select.addEventListener('change', ()=> select.setAttribute('data-user-touched','true'));
+
+  row.querySelector('.remove-condition-btn').addEventListener('click', ()=> row.remove());
+
+  conditionEntriesEl.appendChild(row);
+  if(prefillName){ autofillSystem(); }
+}
+
+document.getElementById('addConditionBtn').addEventListener('click', ()=> addConditionRow());
+addConditionRow(); // start with one empty row
+
+const noConditionCheckbox = document.getElementById('noConditionCheckbox');
+const addConditionBtn = document.getElementById('addConditionBtn');
+noConditionCheckbox.addEventListener('change', ()=>{
+  const disabled = noConditionCheckbox.checked;
+  conditionEntriesEl.classList.toggle('disabled', disabled);
+  addConditionBtn.disabled = disabled;
+  addConditionBtn.style.opacity = disabled ? .45 : 1;});
+
+function getConditionEntries(){
+  if(noConditionCheckbox.checked) return [];
+  return Array.from(conditionEntriesEl.querySelectorAll('.condition-row')).map(row => ({
+    name: row.querySelector('.condition-name').value.trim(),
+    system: row.querySelector('.condition-system').value
+  })).filter(e => e.name.length > 0);
+}
+
+// =====================================================================
+// Clear
+// =====================================================================
+document.getElementById('clearBtn').addEventListener('click', ()=>{
+  document.getElementById('userName').value = '';
+  document.getElementById('userGender').value = 'unspecified';
+  noConditionCheckbox.checked = false;
+  conditionEntriesEl.classList.remove('disabled');
+  addConditionBtn.disabled = false;
+  addConditionBtn.style.opacity = 1;
+  conditionEntriesEl.innerHTML = '';
+  entryCounter = 0;
+  addConditionRow();
+  document.getElementById('resultsPanel').style.display = 'none';
+});
+
+// =====================================================================
+// Plan generation
+// =====================================================================
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function buildSystemsPresent(entries){
+  const systemsPresent = {}; // system -> [names]
+  entries.forEach(e => {
+    if(!systemsPresent[e.system]) systemsPresent[e.system] = [];
+    if(!systemsPresent[e.system].includes(e.name)) systemsPresent[e.system].push(e.name);
+  });
+  return systemsPresent;
+}
+
+function buildGoalText(goal, variantIndex, name, gender, systemsPresent){
+  let text = personalize(goal.variants[variantIndex], name, gender, '');
+  const extra = [];
+
+  if(goal.id === 'summary'){
+    Object.keys(systemsPresent).forEach(system => {
+      const dxList = joinNames(systemsPresent[system]);
+      const template = summaryClauses[system];
+      if(template) extra.push(personalize(template, name, gender, dxList));
+    });
+  } else {
+    Object.keys(systemsPresent).forEach(system => {
+      const goalsForSystem = systemGoalMap[system] || [];
+      if(goalsForSystem.includes(goal.id)){
+        const dxList = joinNames(systemsPresent[system]);
+        const template = secondaryClauses[system] && secondaryClauses[system][goal.id];
+        if(template) extra.push(personalize(template, name, gender, dxList));
+      }
+    });
+  }
+
+  if(extra.length) text += ' ' + extra.join(' ');
+  return text;
+}
+
+function generatePlan(){
+  const name = document.getElementById('userName').value.trim();
+  const gender = document.getElementById('userGender').value;
+  const entries = getConditionEntries();
+  const systemsPresent = buildSystemsPresent(entries);
+
+  const resultsPanel = document.getElementById('resultsPanel');
+  const results = document.getElementById('results');
+  const planTitle = document.getElementById('planTitle');
+  const planMeta = document.getElementById('planMeta');
+
+  planTitle.textContent = name ? `Care Goals — ${name}` : 'Care Goals';
+  if(noConditionCheckbox.checked){
+    planMeta.textContent = 'No known / reported health condition';
+  } else if(entries.length){
+    planMeta.textContent = 'Medical conditions on file: ' + entries.map(e => `${e.name} (${e.system})`).join(', ');
+  } else {
+    planMeta.textContent = '';
+  }
+
+  results.innerHTML = '';
+
+  baseGoals.forEach(goal => {
+    const card = document.createElement('div');
+    card.className = 'goal-card';
+    card.setAttribute('data-goalid', goal.id);
+
+    const variantIndex = hashString((name || 'no-name') + '::' + gender + '::' + goal.id) % goal.variants.length;
+    card.setAttribute('data-variant', variantIndex);
+
+    const text = buildGoalText(goal, variantIndex, name, gender, systemsPresent);
+
+    card.innerHTML = `
+      <button class="copy-btn" type="button">Copy</button>
+      <button class="rephrase-btn" type="button" title="Try alternate phrasing">⟳ Rephrase</button>
+      <h3>Goal – ${goal.title}</h3>
+      <p class="goal-text" contenteditable="true" spellcheck="false">${escapeHtml(text)}</p>
+      <p class="citation">(${escapeHtml(goal.citation)})</p>
+    `;
+    results.appendChild(card);
+  });
+
+  resultsPanel.style.display = 'block';
+  resultsPanel.scrollIntoView({ behavior:'smooth', block:'start' });
+
+  results.querySelectorAll('.copy-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const card = btn.closest('.goal-card');
+      copyToClipboard(buildGoalTextFromCard(card), btn);
+    });
+  });
+
+  results.querySelectorAll('.rephrase-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const card = btn.closest('.goal-card');
+      const goalId = card.getAttribute('data-goalid');
+      const goal = baseGoals.find(g => g.id === goalId);
+      const currentIndex = parseInt(card.getAttribute('data-variant'), 10);
+      const nextIndex = (currentIndex + 1) % goal.variants.length;
+      card.setAttribute('data-variant', nextIndex);
+
+      const nameNow = document.getElementById('userName').value.trim();
+      const genderNow = document.getElementById('userGender').value;
+      const entriesNow = getConditionEntries();
+      const systemsNow = buildSystemsPresent(entriesNow);
+      const newText = buildGoalText(goal, nextIndex, nameNow, genderNow, systemsNow);
+      card.querySelector('.goal-text').textContent = newText;
+    });
+  });
+}
+
+document.getElementById('generateBtn').addEventListener('click', generatePlan);
+
+function buildGoalTextFromCard(card){
+  const title = card.querySelector('h3').textContent;
+  const goalText = card.querySelector('.goal-text').innerText.trim();
+  const citation = card.querySelector('.citation').textContent;
+  return `${title}\n${goalText}\n${citation}`;
+}
+
+function buildFullPlanText(){
+  const name = document.getElementById('userName').value.trim();
+  let out = name ? `Care Goals — ${name}\n` : `Care Goals\n`;
+  const meta = document.getElementById('planMeta').textContent;
+  out += meta ? meta + '\n\n' : '\n';
+  document.querySelectorAll('#results .goal-card').forEach(card => {
+    out += buildGoalTextFromCard(card) + '\n\n';
+  });
+  out += 'This is a drafting aid only — review and individualise before adding to the care plan.';
+  return out;
+}
+
+document.getElementById('copyAllBtn').addEventListener('click', (e)=>{
+  copyToClipboard(buildFullPlanText(), e.target);
+});
+document.getElementById('printBtn').addEventListener('click', ()=> window.print());
+
+function copyToClipboard(text, btn){
+  navigator.clipboard.writeText(text).then(()=>{
+    const original = btn.textContent;
+    btn.textContent = 'Copied!';
+    setTimeout(()=>{ btn.textContent = original; }, 1500);
+  }).catch(()=>{
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    const original = btn.textContent;
+    btn.textContent = 'Copied!';
+    setTimeout(()=>{ btn.textContent = original; }, 1500);
+  });
+}
+
+
+window.__wfqGoalsSnapshot = function(){
+  return Array.from(document.querySelectorAll('#results .goal-card')).map(card=>({
+    id:card.getAttribute('data-goalid'),
+    title:card.querySelector('h3')?.textContent || '',
+    text:card.querySelector('.goal-text')?.textContent || '',
+    citation:card.querySelector('.citation')?.textContent || '',
+    variant:card.getAttribute('data-variant') || '0'
+  }));
+};
+window.__wfqRestoreGoals = function(items){
+  if(!Array.isArray(items) || !items.length) return;
+  generatePlan();
+  items.forEach(item=>{
+    const card=Array.from(document.querySelectorAll('#results .goal-card')).find(x=>x.getAttribute('data-goalid')===item.id);
+    if(!card) return;
+    const text=card.querySelector('.goal-text');
+    if(text && typeof item.text==='string') text.textContent=item.text;
+    if(item.variant!==undefined) card.setAttribute('data-variant',String(item.variant));
+  });
+};
+})();
+</script>
+</main>
+
+<script>
+// ─── Tab switching ───
+function switchTab(tab) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+  document.querySelector('.tab-btn[data-tab="' + tab + '"]').classList.add('active');
+}
+
+// ─── Clipboard helper ───
+function copyOut(id) {
+  const el = document.getElementById(id);
+  const txt = el.innerText || el.textContent;
+  if (!txt.trim() || el.querySelector('.output-empty')) return;
+  navigator.clipboard.writeText(txt).then(() => {
+    const btn = el.closest('.output-pane, .card').querySelector('.btn-copy');
+    const orig = btn.innerHTML;
+    btn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg> Copied!';
+    btn.style.background = '#dcfce7'; btn.style.color = '#166534';
+    setTimeout(() => { btn.innerHTML = orig; btn.style.background=''; btn.style.color=''; }, 1800);
+  });
+}
+
+// ─── Array helpers ───
+function joinAnd(arr) {
+  if (!arr.length) return '';
+  if (arr.length === 1) return arr[0];
+  if (arr.length === 2) return arr[0] + ' and ' + arr[1];
+  return arr.slice(0, -1).join(', ') + ' and ' + arr[arr.length - 1];
+}
+function vals(selector) {
+  return [...document.querySelectorAll(selector + ':checked')].map(c => c.value);
+}
+
+// ─── BIO GENERATOR ───
+function bioCaret() { bioCarer(); }
+function bioCarer() {
+  const t = document.getElementById('b-carertype').value;
+  const g = document.getElementById('b-carer-group');
+  const l = document.getElementById('b-carer-label');
+  g.classList.toggle('hidden', t === 'none');
+  l.textContent = t === 'live-in' ? 'Live-in Carer Name (optional)' : 'Main Carer Name (FA)';
+}
+function bioPet() {
+  document.getElementById('b-pet-group').classList.toggle('hidden', document.getElementById('b-pet').value !== 'has-pet');
+}
+function bioKeybox() {
+  // Key-box codes are deliberately not collected or rendered in the Clinical Suite.
+}
+function genBio() {
+  const name   = document.getElementById('b-name').value.trim();
+  const age    = document.getElementById('b-age').value.trim();
+  const status = document.getElementById('b-status').value;
+  const living = document.getElementById('b-living').value;
+  const prop   = document.getElementById('b-property').value;
+  const diag   = document.getElementById('b-diagnosis').value.trim();
+  const mob    = document.getElementById('b-mobility').value;
+  const ctype  = document.getElementById('b-carertype').value;
+  const cname  = document.getElementById('b-carer').value.trim();
+  const clinicalScores = window.__wfqClinicalScores || {};
+  const morse = clinicalScores.morse || '';
+  const barthel = clinicalScores.barthel || '';
+  const waterl = clinicalScores.waterlow || '';
+  const pet    = document.getElementById('b-pet').value;
+  const petNm  = document.getElementById('b-petname').value.trim();
+  const door   = document.getElementById('b-door').value;
+  const entryD = document.getElementById('b-entrydoor').value;
+  const proto  = document.getElementById('b-protocol').value;
+  const kcode = '';
+  const agency = document.getElementById('b-agency').value;
+
+  const client = name || 'The client';
+  const she    = (status === 'woman' || status === 'widow') ? 'She' : status === 'person' ? 'They' : 'He';
+  const her    = (status === 'woman' || status === 'widow') ? 'her' : status === 'person' ? 'their' : 'his';
+
+  let segs = [];
+  const identity = name && age ? `${client} is a ${age}-year-old ${status}` : name ? `${client} is a ${status}` : age ? `The client is a ${age}-year-old ${status}` : `The client is a ${status}`;
+  const residence = [living, prop].filter(Boolean);
+  segs.push(identity + (residence.length ? ' who ' + residence.join(' in ') + '.' : '.'));
+
+  if (mob) {
+    if (mob === 'hoist')  segs.push(`${client} requires a hoist for all mobility adjustments and structural transfers.`);
+    else if (mob === 'steady') segs.push(`${client} requires a Steady transfer aid for all mobility adjustments.`);
+    else segs.push(`${client} mobilises with a ${mob}.`);
+  }
+
+  if (diag) segs.push(`${she} has a diagnosis of ${diag}.`);
+
+  if (ctype === 'fa') {
+    segs.push(cname ? `${cname} is ${her} main carer.` : `A family member (FA) serves as the main carer.`);
+  } else if (ctype === 'live-in') {
+    segs.push(cname ? `A live-in carer named ${cname} is present in the home to provide continuous support.` : `A live-in carer is present in the home to provide continuous support.`);
+  } else if (ctype === 'none') {
+    segs.push('No regular carer is recorded in the Health Support Plan.');
+  }
+
+  const metrics = [];
+  if (morse)  metrics.push(`a Morse Scale score of ${morse}`);
+  if (barthel) metrics.push(`a Barthel score of ${barthel}`);
+  if (waterl) metrics.push(`a Waterlow score of ${waterl}`);
+  if (metrics.length) {
+    segs.push(`${she} has recorded clinical assessment results in the current Health Support Plan: ${joinAnd(metrics)}. Risk interpretation and required actions remain as documented in the Health Support Plan.`);
+  }
+
+  const context = [
+    ['Family and support network', document.getElementById('b-family').value.trim()],
+    ['Previous occupation', document.getElementById('b-occupation').value.trim()],
+    ['Hobbies and interests', document.getElementById('b-hobbies').value.trim()],
+    ['Spiritual support and personal beliefs', document.getElementById('b-spiritual').value.trim()],
+    ['Usual sleep routine', document.getElementById('b-sleep').value.trim()],
+    ['Movement goal and handling preferences', document.getElementById('b-movement').value.trim()]
+  ].filter(([, value]) => value);
+  if (context.length) segs.push('Personal and social context: ' + context.map(([label, value]) => label + ': ' + value).join('. ') + '.');
+
+  if (pet === 'none') segs.push('No pet in the house.');
+  else if (pet === 'has-pet' && petNm) segs.push(`There is a pet called ${petNm}. The pet is managed in a safe manner and has a friendly temperament.`);
+  else if (pet === 'has-pet') segs.push('There is a pet in the home which is managed in a safe manner and has a friendly temperament.');
+
+  if (door) segs.push(door);
+  if (entryD) segs.push(`HSW to enter through the ${entryD}.`);
+
+  if (proto === 'su-opens')     segs.push(`${client} to open door when HSW arrives and secures door when HSW leaves.`);
+  else if (proto === 'carer-opens') segs.push(`The live-in carer will open the door when HSW arrives and secure the door upon departure.`);
+  else if (proto === 'keybox') segs.push('Entry is managed via the secure key box system. Access codes are held separately in an approved restricted-access record and must not be included in this biography.');
+
+  if (agency) segs.push(agency);
+
+  const out = document.getElementById('b-out');
+  out.innerHTML = '';
+  out.textContent = segs.join(' ');
+}
+
+// ─── ASSESSMENT NOTE ───
+function genAssess() {
+  const su     = document.getElementById('a-su').value.trim() || '[SU Name]';
+  const fam    = document.getElementById('a-family').value.trim() || '[Family Members]';
+  const hsw    = document.getElementById('a-hsw').value.trim() || '[HSW Name]';
+  const dval   = document.getElementById('a-date').value;
+  const conc   = document.getElementById('a-concerns').value.trim();
+
+  let date = '[Date]';
+  if (dval) {
+    const d = new Date(dval + 'T12:00:00');
+    date = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  let note = `Initial assessment completed for ${su}, with ${fam} in attendance. ${su} and their family expressed satisfaction with the proposed CareBright support plan. Service is scheduled to commence on ${date}. The linked Health Support Plan contains the clinical assessment, Manual Handling and Environmental Risk sections; confirm that all required sections are complete and approved before support commences. HSW ${hsw} was introduced to ${su}, and the home visit task list has been updated accordingly.`;
+  note += conc ? ` Notable concerns: ${conc}` : ` No concerns noted at this time.`;
+
+  const out = document.getElementById('a-out');
+  out.innerHTML = '';
+  out.textContent = note;
+}
+
+// ─── AM CALL ───
+function genAM() {
+  const pName = document.getElementById('am-name').value.trim() || 'SU';
+  let tasks = [];
+
+  const simpleAM = ['am-t1','am-t2','am-t3','am-t4'];
+  simpleAM.forEach(id => { const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text); });
+
+  if (document.getElementById('am-t5').checked) {
+    const days = vals('.am-shower-day');
+    tasks.push('Assist SU with shower on ' + (days.length ? joinAnd(days) : ''));
+  }
+  if (document.getElementById('am-wash-alt').checked) tasks.push('Assist SU with sink bed bath wash on alternate days');
+  if (document.getElementById('am-wash-days').checked) {
+    const days = vals('.am-bath-day');
+    tasks.push('Assist SU with sink wash bed bath on ' + (days.length ? joinAnd(days) : ''));
+  }
+
+  ['am-t8','am-t9','am-t10','am-t11','am-t12','am-t13','am-t14'].forEach(id => {
+    const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text);
+  });
+
+  if (document.getElementById('am-bfast').checked) {
+    const opts = vals('.am-bfast-opt');
+    tasks.push('Prepare breakfast which could consist of' + (opts.length ? ' ' + joinAnd(opts) : ''));
+  }
+  const e15 = document.getElementById('am-t15'); if (e15 && e15.checked) tasks.push(e15.dataset.text);
+  const ec = document.getElementById('am-chop'); if (ec && ec.checked) tasks.push(ec.dataset.text);
+  const es = document.getElementById('am-super'); if (es && es.checked) tasks.push(es.dataset.text);
+
+  if (document.getElementById('am-tea').checked) {
+    const opts = vals('.am-tea-opt');
+    let t = 'Prepare tea if requested with';
+    if (opts.length) t += ' ' + joinAnd(opts);
+    if (document.getElementById('am-tea-thick').checked) t += ' with thickener added to fluid';
+    tasks.push(t);
+  }
+  if (document.getElementById('am-coffee').checked) {
+    const opts = vals('.am-cof-opt');
+    let t = 'Prepare coffee if requested with';
+    if (opts.length) t += ' ' + joinAnd(opts);
+    if (document.getElementById('am-cof-thick').checked) t += ' with thickener added to fluid';
+    tasks.push(t);
+  }
+  if (document.getElementById('am-drink').checked) {
+    const opts = vals('.am-drink-opt');
+    let t = 'Prepare cold drink';
+    if (opts.length) t += ' consisting of ' + joinAnd(opts);
+    if (document.getElementById('am-drink-thick').checked) t += ' with thickener added to fluid';
+    tasks.push(t);
+  }
+
+  ['am-t16','am-t17','am-t18','am-t19','am-t20','am-t21'].forEach(id => {
+    const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text);
+  });
+
+  if (document.getElementById('am-mob').checked) {
+    const opts = [];
+    document.querySelectorAll('.am-mob-opt:checked').forEach(cb => {
+      if (cb.id === 'am-hoist') {
+        const col = document.getElementById('am-hoist-col').value.trim();
+        opts.push(col ? 'hoist with strap colours config ' + col : 'hoist');
+      } else opts.push(cb.value);
+    });
+    tasks.push('Assist SU with transferring from bed using ' + (opts.length ? joinAnd(opts) : ''));
+  }
+
+  const et22 = document.getElementById('am-t22'); if(et22 && et22.checked) tasks.push(et22.dataset.text);
+
+  if (document.getElementById('am-walk').checked) {
+    const opts = vals('.am-walk-opt');
+    tasks.push('Assist SU with walking to the bathroom/kitchen using ' + (opts.length ? joinAnd(opts) : ''));
+  }
+
+  ['am-t23','am-t24','am-t25','am-t26','am-t27'].forEach(id => {
+    const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text);
+  });
+
+  const ehg = document.getElementById('am-hearing-gen'); if(ehg && ehg.checked) tasks.push(ehg.dataset.text);
+  const et28 = document.getElementById('am-t28'); if(et28 && et28.checked) tasks.push(et28.dataset.text);
+
+  if (document.getElementById('am-hear').checked) {
+    const opts = vals('.am-hear-opt');
+    tasks.push('Assist SU with cleaning and inserting hearing aid into ' + (opts.length ? joinAnd(opts) : ''));
+  }
+
+  ['am-t29','am-t30','am-t31','am-t32'].forEach(id => {
+    const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text);
+  });
+  const et37 = document.getElementById('am-t37'); if(et37 && et37.checked) tasks.push(et37.dataset.text);
+  ['am-t33','am-t34','am-t35','am-t36','am-t38'].forEach(id => {
+    const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text);
+  });
+
+  const out = document.getElementById('am-out');
+  out.innerHTML = '';
+  if (tasks.length) {
+    out.textContent = 'AM Call:\n' + tasks.join(', ').replace(/\bSU\b/g, pName);
+  } else out.innerHTML = '<span class="output-empty">No tasks selected yet.</span>';
+}
+
+// ─── LUNCH CALL ───
+function genLunch() {
+  const pName = document.getElementById('ln-name').value.trim() || 'SU';
+  let tasks = [];
+
+  ['ln-t1','ln-t2','ln-t3'].forEach(id => { const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text); });
+
+  if (document.getElementById('ln-meal').checked) {
+    const opts = vals('.ln-meal-opt');
+    tasks.push('Prepare lunch meal consisting of ' + (opts.length ? joinAnd(opts) : ''));
+  }
+  const lt4 = document.getElementById('ln-t4'); if(lt4 && lt4.checked) tasks.push(lt4.dataset.text);
+  const lch = document.getElementById('ln-chop'); if(lch && lch.checked) tasks.push(lch.dataset.text);
+  const lsu = document.getElementById('ln-super'); if(lsu && lsu.checked) tasks.push(lsu.dataset.text);
+
+  if (document.getElementById('ln-tea').checked) {
+    const opts = vals('.ln-tea-opt');
+    let t = 'Make tea';
+    if (opts.length) t += ' with ' + joinAnd(opts);
+    if (document.getElementById('ln-tea-thick').checked) t += ' with thickener added to fluid';
+    tasks.push(t);
+  }
+  if (document.getElementById('ln-drink').checked) {
+    const opts = vals('.ln-drink-opt');
+    let t = 'Prepare refreshing cold drink';
+    if (opts.length) t += ' consisting of ' + joinAnd(opts);
+    if (document.getElementById('ln-drink-thick').checked) t += ' with thickener added to fluid';
+    tasks.push(t);
+  }
+
+  ['ln-t5','ln-t6','ln-t7','ln-t8'].forEach(id => { const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text); });
+
+  if (document.getElementById('ln-mob').checked) {
+    const opts = [];
+    document.querySelectorAll('.ln-mob-opt:checked').forEach(cb => {
+      if (cb.id === 'ln-hoist') {
+        const col = document.getElementById('ln-hoist-col').value.trim();
+        opts.push(col ? 'hoist with strap colours config ' + col : 'hoist');
+      } else opts.push(cb.value);
+    });
+    tasks.push('Assist SU with transfers using ' + (opts.length ? joinAnd(opts) : ''));
+  }
+  if (document.getElementById('ln-walk').checked) {
+    const opts = vals('.ln-walk-opt');
+    tasks.push('Assist SU with walking using ' + (opts.length ? joinAnd(opts) : ''));
+  }
+
+  ['ln-t9','ln-t10'].forEach(id => { const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text); });
+
+  if (document.getElementById('ln-waste').checked) {
+    const opts = vals('.ln-waste-opt');
+    tasks.push('Empty and clean ' + (opts.length ? joinAnd(opts) : 'equipment'));
+  }
+
+  ['ln-t11','ln-t12'].forEach(id => { const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text); });
+  const la = document.getElementById('ln-alarm'); if(la && la.checked) tasks.push(la.dataset.text);
+  ['ln-t13','ln-t14','ln-t15','ln-t16'].forEach(id => { const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text); });
+
+  const out = document.getElementById('ln-out');
+  out.innerHTML = '';
+  if (tasks.length) {
+    out.textContent = 'Lunchtime Call:\n' + tasks.join(', ').replace(/\bSU\b/g, pName);
+  } else out.innerHTML = '<span class="output-empty">No tasks selected yet.</span>';
+}
+
+// ─── EVENING CALL ───
+function genEve() {
+  const pName = document.getElementById('ev-name').value.trim() || 'SU';
+  let tasks = [];
+
+  ['ev-t1','ev-t2','ev-t3','ev-t4','ev-t5','ev-t6'].forEach(id => { const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text); });
+
+  if (document.getElementById('ev-dinner').checked) {
+    const opts = vals('.ev-dinner-opt');
+    tasks.push('Prepare evening meal consisting of ' + (opts.length ? joinAnd(opts) : ''));
+  }
+  const et7 = document.getElementById('ev-t7'); if(et7 && et7.checked) tasks.push(et7.dataset.text);
+  const ec = document.getElementById('ev-chop'); if(ec && ec.checked) tasks.push(ec.dataset.text);
+  const es = document.getElementById('ev-super'); if(es && es.checked) tasks.push(es.dataset.text);
+
+  if (document.getElementById('ev-tea').checked) {
+    const opts = vals('.ev-tea-opt');
+    let t = 'Make tea';
+    if (opts.length) t += ' with ' + joinAnd(opts);
+    if (document.getElementById('ev-tea-thick').checked) t += ' with thickener added to fluid';
+    tasks.push(t);
+  }
+  if (document.getElementById('ev-drink').checked) {
+    const opts = vals('.ev-drink-opt');
+    let t = 'Prepare overnight cold drink';
+    if (opts.length) t += ' consisting of ' + joinAnd(opts);
+    if (document.getElementById('ev-drink-thick').checked) t += ' with thickener added to fluid';
+    tasks.push(t);
+  }
+
+  ['ev-t8','ev-t9','ev-t10','ev-t11'].forEach(id => { const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text); });
+
+  if (document.getElementById('ev-mob').checked) {
+    const opts = [];
+    document.querySelectorAll('.ev-mob-opt:checked').forEach(cb => {
+      if (cb.id === 'ev-hoist') {
+        const col = document.getElementById('ev-hoist-col').value.trim();
+        opts.push(col ? 'hoist with strap colours config ' + col : 'hoist');
+      } else opts.push(cb.value);
+    });
+    tasks.push('Assist SU with transferring into bed using ' + (opts.length ? joinAnd(opts) : ''));
+  }
+  if (document.getElementById('ev-walk').checked) {
+    const opts = vals('.ev-walk-opt');
+    tasks.push('Assist SU with walking to the bathroom or bedroom using ' + (opts.length ? joinAnd(opts) : ''));
+  }
+
+  ['ev-t12','ev-t13'].forEach(id => { const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text); });
+
+  if (document.getElementById('ev-waste').checked) {
+    const opts = vals('.ev-waste-opt');
+    tasks.push('Empty and set up overnight ' + (opts.length ? joinAnd(opts) : 'equipment'));
+  }
+
+  ['ev-t15','ev-t16'].forEach(id => { const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text); });
+
+  if (document.getElementById('ev-hear').checked) {
+    const opts = vals('.ev-hear-opt');
+    tasks.push('Assist SU with removing hearing aid from ' + (opts.length ? joinAnd(opts) : ''));
+  }
+
+  ['ev-t17','ev-t18','ev-t19','ev-t20'].forEach(id => { const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text); });
+  const ea = document.getElementById('ev-alarm'); if(ea && ea.checked) tasks.push(ea.dataset.text);
+  ['ev-t21','ev-t22','ev-t23','ev-t24','ev-t25','ev-t26'].forEach(id => { const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text); });
+
+  const out = document.getElementById('ev-out');
+  out.innerHTML = '';
+  if (tasks.length) {
+    out.textContent = 'Evening Call:\n' + tasks.join(', ').replace(/\bSU\b/g, pName);
+  } else out.innerHTML = '<span class="output-empty">No tasks selected yet.</span>';
+}
+
+// Init
+bioCarer(); bioPet(); bioKeybox(); genBio();
+
+/* WorkForceQuarters integration: same-origin parent bridge and HSP-derived biography */
+(function(){
+  const WFQ_CHANNEL='WFQ_CLINICAL_SUITE'; let initialised=false; let locked=false;
+  function setValue(id,value){const el=document.getElementById(id);if(!el||value===undefined||value===null||value==='')return;if(el.tagName==='SELECT'){const match=Array.from(el.options).find(o=>o.value===String(value));if(match)el.value=match.value;}else el.value=String(value);}
+  function ageFromDob(dob){if(!dob)return '';const d=new Date(dob+'T00:00:00');if(Number.isNaN(d.getTime()))return '';const now=new Date();let age=now.getFullYear()-d.getFullYear();if(now.getMonth()<d.getMonth()||(now.getMonth()===d.getMonth()&&now.getDate()<d.getDate()))age--;return age>=0?String(age):'';}
+  function deriveMobility(answers){const matches=Object.entries(answers||{}).filter(([k,v])=>/mobility|mobilis|transfer|ambulation|walkingAid|mhMovement|mhBed|mhSitStand|mhStairs|mhAid/i.test(k)&&typeof v==='string'&&v.trim());const value=matches.map(([,v])=>v).join(' ').toLowerCase();if(/hoist/.test(value))return 'hoist';if(/steady/.test(value))return 'steady';if(/wheelchair/.test(value))return 'wheelchair';if(/walking frame|zimmer frame|walker/.test(value))return 'walking frame';if(/\bstick\b|cane/.test(value))return 'stick';return '';}
+  function deriveDiagnoses(answers){const parts=[];if(typeof answers?.medicalCondition==='string'&&answers.medicalCondition.trim())parts.push(answers.medicalCondition.trim());if(Array.isArray(answers?.__conditionEntries))answers.__conditionEntries.forEach(x=>{if(typeof x==='string'&&x.trim())parts.push(x.trim());else if(x&&typeof x==='object'){const name=x.condition||x.name||x.conditionName||x.label;if(typeof name==='string'&&name.trim())parts.push(name.trim());}});return [...new Set(parts)].join('; ');}
+  function populateFromHsp(payload){
+    const profile=payload.profile||{};
+    const answers=payload.hspAnswers||{};
+    const scores=payload.clinicalScores||{};
+    const preferred=answers.preferredName||profile.preferred_name||profile.full_name||'';
+    const gender=String(profile.gender||'').toLowerCase();
+    const pronouns=String(answers.goalGender||profile.pronouns||'').toLowerCase();
+    const marital=String(profile.marital_status||'').toLowerCase();
+    window.__wfqClinicalScores=scores;
+
+    setValue('b-name',preferred);
+    setValue('b-age',ageFromDob(profile.date_of_birth));
+    if(marital.includes('widow'))setValue('b-status','widow');
+    else if(marital.includes('widower'))setValue('b-status','widower');
+    else if(gender==='female'||pronouns==='female')setValue('b-status','woman');
+    else if(gender==='male'||pronouns==='male')setValue('b-status','man');
+    else setValue('b-status','person');
+
+    setValue('b-diagnosis',deriveDiagnoses(answers));
+    setValue('b-mobility',deriveMobility(answers));
+    setValue('b-family',answers.familyNetwork||'');
+    setValue('b-occupation',answers.occupation||'');
+    setValue('b-hobbies',answers.hobbies||'');
+    setValue('b-spiritual',answers.spiritualSupport||'');
+    setValue('b-sleep',[answers.sleepComment,answers.sleepSupports].filter(Boolean).join(' '));
+    setValue('b-movement',answers.mhMovementGoal||answers.mhBedActions||'');
+
+    const family=String(answers.familyNetwork||'').toLowerCase();
+    if(/\b(lives|living|resides) alone\b/.test(family))setValue('b-living','lives alone');
+    else if(/\b(lives|living|resides) with (a )?live-in carer\b/.test(family))setValue('b-living','lives with a live-in carer');
+    else if(/\b(lives|living|resides) with (family|spouse|wife|husband|daughter|son|relative)\b/.test(family))setValue('b-living','lives with family');
+    if(/live-in carer/i.test(family))setValue('b-carertype','live-in');
+    else if(/no regular carer|no carer/i.test(family))setValue('b-carertype','none');
+    else if(/main carer|family carer|informal carer/i.test(family))setValue('b-carertype','fa');
+    bioCarer();
+
+    const property=String(answers.env04||'').toLowerCase();
+    if(property.includes('bungalow'))setValue('b-property','a bungalow');
+    else if(property.includes('two stor')||property.includes('two story'))setValue('b-property','a two story building');
+    else if(property.includes('semi'))setValue('b-property','a semi-detached building');
+    else if(property.includes('detached'))setValue('b-property','a detached building');
+
+    const pets=String(answers.env02||'').toLowerCase();
+    if(pets==='yes'){setValue('b-pet','has-pet');setValue('b-petname',answers.env02Type||'');}
+    else if(pets==='no')setValue('b-pet','none');
+    bioPet();
+
+    const entry=String(answers.env01Entry||'');
+    if(entry==='Service user answers the door')setValue('b-protocol','su-opens');
+    else if(entry==='Key safe')setValue('b-protocol','keybox');
+    if(entry==='Door left unlocked by arrangement')setValue('b-door','Door is left opened.');
+    if(/front door|back door|side door/i.test(entry))setValue('b-entrydoor',entry.toLowerCase());
+
+    setValue('userName',preferred);
+    setValue('userGender',gender==='female'||pronouns==='female'?'female':gender==='male'||pronouns==='male'?'male':'unspecified');
+
+    const conditionRows=Array.isArray(answers.__conditionEntries)?answers.__conditionEntries:[];
+    const conditionWrap=document.getElementById('conditionEntries');
+    const addCondition=document.getElementById('addConditionBtn');
+    const noCondition=document.getElementById('noConditionCheckbox');
+    if(noCondition){noCondition.checked=!!answers.__noCondition;noCondition.dispatchEvent(new Event('change',{bubbles:true}));}
+    if(conditionWrap&&addCondition&&!conditionWrap.dataset.hspPopulated){
+      conditionWrap.innerHTML='';
+      conditionRows.forEach(entry=>{
+        if(noCondition?.checked)return;
+        addCondition.click();
+        const row=conditionWrap.lastElementChild;
+        if(!row)return;
+        const name=row.querySelector('.condition-name');
+        const system=row.querySelector('.condition-system');
+        if(name)name.value=entry.name||entry.condition||entry.conditionName||'';
+        if(system&&entry.system){
+          const option=Array.from(system.options).find(o=>o.value===entry.system);
+          if(option)system.value=entry.system;
+        }
+      });
+      if(!conditionRows.length&&!noCondition?.checked)addCondition.click();
+      conditionWrap.dataset.hspPopulated='true';
+    }
+
+    const measure=[];
+    if(scores.morse)measure.push('Morse Fall Scale: '+scores.morse);
+    if(scores.barthel)measure.push('Barthel Index: '+scores.barthel);
+    if(scores.waterlow)measure.push('Waterlow: '+scores.waterlow);
+    const out=document.getElementById('clinical-measures-output');
+    if(out)out.textContent=measure.length?measure.join(' · ')+'. Values are sourced from this Health Support Plan version.':'No completed clinical scores are recorded in this Health Support Plan version.';
+
+    const hspName=preferred||profile.full_name||'';
+    setValue('a-su',hspName);
+    ['am-name','ln-name','ev-name'].forEach(id=>setValue(id,hspName));
+    genBio();
+  }
+  function collectState(){const controls=Array.from(document.querySelectorAll('input,textarea,select')).map((el,index)=>({index,id:el.id||'',name:el.name||'',type:el.type||'',value:el.value,checked:el.type==='checkbox'||el.type==='radio'?!!el.checked:undefined}));const outputs={};['b-out','a-out','am-out','ln-out','ev-out'].forEach(id=>{const el=document.getElementById(id);if(el)outputs[id]=el.innerText||el.textContent||'';});const goals=window.__wfqGoalsSnapshot?window.__wfqGoalsSnapshot():[];return {controls,outputs,goals};}
+  function postState(){if(!initialised||locked||!window.parent||window.parent===window)return;window.parent.postMessage({channel:WFQ_CHANNEL,type:'WFQ_CLINICAL_DATA',payload:collectState()},window.location.origin);}
+  function restoreState(saved){if(!saved||!Array.isArray(saved.controls))return;const controls=Array.from(document.querySelectorAll('input,textarea,select'));saved.controls.forEach(item=>{const el=controls[item.index];if(!el)return;if(el.type==='checkbox'||el.type==='radio')el.checked=!!item.checked;else if(item.value!==undefined)el.value=item.value;});if(saved.outputs)Object.entries(saved.outputs).forEach(([id,value])=>{const el=document.getElementById(id);if(el&&typeof value==='string')el.textContent=value;});if(Array.isArray(saved.goals)&&window.__wfqRestoreGoals)window.__wfqRestoreGoals(saved.goals);}
+  window.addEventListener('message',event=>{if(event.origin!==window.location.origin||event.source!==window.parent)return;const m=event.data;if(!m||m.channel!==WFQ_CHANNEL||m.type!=='WFQ_CLINICAL_INIT')return;populateFromHsp(m.payload||{});restoreState(m.payload?.saved||{});locked=!!m.payload?.locked;document.querySelectorAll('input,textarea,select').forEach(el=>el.disabled=locked);document.querySelectorAll('button').forEach(el=>{if(locked&&!el.classList.contains('btn-copy'))el.disabled=true;});initialised=true;postState();});
+  document.addEventListener('input',()=>setTimeout(postState,0));document.addEventListener('change',()=>setTimeout(postState,0));document.addEventListener('click',event=>{if(event.target.closest('button'))setTimeout(postState,0);});
+  if(window.parent!==window)window.parent.postMessage({channel:WFQ_CHANNEL,type:'WFQ_READY'},window.location.origin);
+})();
+
+</script>
+</body>
+</html>

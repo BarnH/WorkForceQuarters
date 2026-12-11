@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareBright — Policy & Procedures</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#F7F4EF;--warm-white:#FDFBF8;--teal:#1A5C5A;--teal-light:#2A7A78;--teal-pale:#E8F4F3;--gold:#C4913A;--gold-light:#F5E8D3;--charcoal:#2C2C2C;--mid-grey:#6B6B6B;--light-grey:#D8D5D0;--border:#E3DED7;--shadow:0 4px 24px rgba(26,92,90,0.08);--shadow-hover:0 8px 40px rgba(26,92,90,0.15);}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--charcoal);min-height:100vh;}
+  header{background:var(--teal);color:white;padding:0 2.5rem;display:flex;align-items:center;justify-content:space-between;height:72px;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,0.15);}
+  .logo{display:flex;align-items:center;gap:12px;}
+  .logo-mark{width:38px;height:38px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:white;flex-shrink:0;}
+  .logo-text{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:600;}
+  .logo-sub{font-size:0.7rem;opacity:0.75;letter-spacing:0.12em;text-transform:uppercase;display:block;line-height:1;margin-top:1px;}
+  .header-meta{font-size:0.75rem;opacity:0.65;text-align:right;letter-spacing:0.04em;}
+  .page{display:grid;grid-template-columns:300px 1fr;min-height:calc(100vh - 72px);}
+  .sidebar{background:var(--warm-white);border-right:1px solid var(--border);padding:1.5rem 0;position:sticky;top:72px;height:calc(100vh - 72px);overflow-y:auto;}
+  .sidebar-title{font-size:0.65rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--mid-grey);padding:0 1.5rem 0.75rem;border-bottom:1px solid var(--border);margin-bottom:0.5rem;}
+  .policy-nav-item{display:flex;align-items:flex-start;gap:10px;padding:0.75rem 1.5rem;cursor:pointer;transition:all 0.18s;border-left:3px solid transparent;}
+  .policy-nav-item:hover{background:var(--teal-pale);border-left-color:var(--teal-light);}
+  .policy-nav-item.active{background:var(--teal-pale);border-left-color:var(--teal);}
+  .policy-num{background:var(--teal);color:white;font-size:0.6rem;font-weight:600;min-width:22px;height:22px;border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+  .policy-nav-item.active .policy-num{background:var(--gold);}
+  .policy-nav-label{font-size:0.82rem;line-height:1.35;}
+  .policy-nav-ref{font-size:0.68rem;color:var(--mid-grey);margin-top:1px;display:block;}
+  main{padding:2rem 2.5rem 4rem;max-width:900px;}
+  .search-wrapper{position:relative;margin-bottom:0.5rem;}
+  .search-bar{width:100%;padding:1rem 1.25rem 1rem 3rem;border:2px solid var(--border);border-radius:12px;background:var(--warm-white);font-family:'DM Sans',sans-serif;font-size:0.95rem;color:var(--charcoal);transition:all 0.2s;outline:none;}
+  .search-bar:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(26,92,90,0.08);}
+  .search-bar::placeholder{color:var(--mid-grey);}
+  .search-icon{position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--teal);pointer-events:none;}
+  .search-clear{position:absolute;right:1rem;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--mid-grey);cursor:pointer;font-size:1.1rem;display:none;padding:2px 6px;border-radius:4px;transition:all 0.15s;}
+  .search-clear:hover{background:var(--border);}
+  .search-hint{font-size:0.78rem;color:var(--mid-grey);margin-top:0.4rem;padding-left:0.25rem;margin-bottom:1.5rem;}
+  .results-banner{display:none;background:var(--teal-pale);border:1px solid var(--teal-light);border-radius:8px;padding:0.75rem 1.25rem;font-size:0.85rem;color:var(--teal);font-weight:500;margin-bottom:1.5rem;}
+  .policy-card{background:var(--warm-white);border:1px solid var(--border);border-radius:16px;margin-bottom:1.5rem;overflow:hidden;box-shadow:var(--shadow);transition:box-shadow 0.2s;}
+  .policy-card:hover{box-shadow:var(--shadow-hover);}
+  .card-header{padding:1.25rem 1.5rem;display:flex;align-items:flex-start;gap:1rem;cursor:pointer;background:var(--warm-white);border-bottom:1px solid transparent;transition:all 0.18s;}
+  .card-header:hover{background:var(--teal-pale);}
+  .card-header.open{border-bottom-color:var(--border);}
+  .card-num-badge{background:var(--teal);color:white;font-size:0.7rem;font-weight:600;padding:3px 10px;border-radius:20px;white-space:nowrap;margin-top:3px;flex-shrink:0;}
+  .card-title-block{flex:1;min-width:0;}
+  .card-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:600;line-height:1.3;}
+  .card-meta{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.5rem;}
+  .meta-tag{font-size:0.67rem;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;padding:2px 8px;border-radius:4px;}
+  .meta-ref{background:var(--gold-light);color:var(--gold);}
+  .meta-rev{background:#EEF2FF;color:#4A6CF7;}
+  .meta-date{background:#F0FDF4;color:#166534;}
+  .meta-pages{background:#FFF7ED;color:#9A3412;}
+  .card-byline{font-size:0.7rem;color:var(--mid-grey);margin-top:0.4rem;line-height:1.5;}
+  .card-chevron{color:var(--mid-grey);transition:transform 0.25s;flex-shrink:0;margin-top:4px;font-size:1rem;}
+  .card-chevron.open{transform:rotate(180deg);}
+  .card-body{display:none;}
+  .card-body.open{display:block;}
+  .policy-section{padding:1.1rem 1.5rem;border-bottom:1px solid var(--border);}
+  .policy-section:last-child{border-bottom:none;}
+  .section-top{display:flex;align-items:flex-start;justify-content:space-between;gap:0.75rem;margin-bottom:0.6rem;}
+  .section-label-block{flex:1;min-width:0;}
+  .section-label{font-size:0.65rem;font-weight:600;letter-spacing:0.13em;text-transform:uppercase;color:var(--gold);display:block;}
+  .btn-group{display:flex;gap:0.35rem;flex-shrink:0;align-items:center;}
+  .cite-pill{display:inline-block;margin-top:4px;font-size:0.68rem;font-weight:500;font-style:italic;color:var(--teal);background:var(--teal-pale);border:1px solid rgba(26,92,90,0.18);border-radius:20px;padding:2px 10px;letter-spacing:0.01em;line-height:1.4;user-select:all;cursor:text;}
+  .copy-btn{display:flex;align-items:center;gap:5px;flex-shrink:0;font-size:0.68rem;font-family:'DM Sans',sans-serif;font-weight:500;color:var(--mid-grey);background:var(--cream);border:1px solid var(--border);border-radius:6px;padding:4px 10px;cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+  .copy-btn:hover{background:var(--teal-pale);color:var(--teal);border-color:var(--teal-light);}
+  .copy-btn.copied{background:#F0FDF4;color:#166534;border-color:#86EFAC;}
+  .section-content{font-size:0.875rem;line-height:1.75;color:var(--charcoal);}
+  .section-content p{margin-bottom:0.55rem;}
+  .section-content p:last-child{margin-bottom:0;}
+  .references-section{background:var(--gold-light);border-top:2px solid var(--gold);padding:1.25rem 1.5rem;}
+  .ref-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;}
+  .ref-title{font-size:0.65rem;font-weight:600;letter-spacing:0.13em;text-transform:uppercase;color:var(--gold);}
+  .ref-list{list-style:none;padding:0;}
+  .ref-list li{font-size:0.8rem;line-height:1.55;padding:0.3rem 0 0.3rem 1.25rem;position:relative;color:#7A5C28;border-bottom:1px dashed rgba(196,145,58,0.25);}
+  .ref-list li:last-child{border-bottom:none;}
+  .ref-list li::before{content:'↗';position:absolute;left:0;color:var(--gold);font-size:0.75rem;}
+  mark{background:rgba(196,145,58,0.3);color:var(--charcoal);border-radius:2px;padding:0 1px;}
+  .no-results{display:none;text-align:center;padding:4rem 2rem;color:var(--mid-grey);}
+  .no-results h3{font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:0.5rem;color:var(--charcoal);}
+  .page-intro{margin-bottom:2rem;}
+  .page-intro h1{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--teal);margin-bottom:0.4rem;}
+  .page-intro p{font-size:0.875rem;color:var(--mid-grey);}
+  .divider{width:48px;height:3px;background:var(--gold);border-radius:2px;margin:0.75rem 0;}
+  .sidebar::-webkit-scrollbar{width:4px;}
+  .sidebar::-webkit-scrollbar-thumb{background:var(--light-grey);border-radius:2px;}
+  @media(max-width:768px){.page{grid-template-columns:1fr;}.sidebar{display:none;}main{padding:1.5rem 1rem 3rem;}header{padding:0 1rem;}.header-meta{display:none;}}
+
+  /* ── Reference Tray ── */
+  #refTray{display:none;position:sticky;bottom:1.5rem;z-index:200;margin:0 0 1.5rem 0;
+    background:var(--charcoal);border-radius:14px;box-shadow:0 8px 40px rgba(0,0,0,0.25);
+    overflow:hidden;transition:all 0.25s;}
+  #refTray.visible{display:block;}
+  .tray-header{display:flex;align-items:center;justify-content:space-between;
+    padding:0.75rem 1.25rem;background:var(--teal);gap:0.75rem;}
+  .tray-title{font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+    color:white;display:flex;align-items:center;gap:8px;}
+  .tray-badge{background:var(--gold);color:white;font-size:0.65rem;font-weight:700;
+    min-width:20px;height:20px;border-radius:10px;display:flex;align-items:center;
+    justify-content:center;padding:0 5px;}
+  .tray-actions{display:flex;align-items:center;gap:0.5rem;}
+  .tray-btn{font-size:0.72rem;font-family:'DM Sans',sans-serif;font-weight:600;
+    border:none;border-radius:6px;padding:5px 12px;cursor:pointer;transition:all 0.15s;
+    display:flex;align-items:center;gap:5px;white-space:nowrap;}
+  .tray-copy-btn{background:var(--gold);color:white;}
+  .tray-copy-btn:hover{background:#b07d2e;}
+  .tray-copy-btn.copied{background:#166534;color:white;}
+  .tray-clear-btn{background:rgba(255,255,255,0.15);color:white;}
+  .tray-clear-btn:hover{background:rgba(255,255,255,0.25);}
+  .tray-body{padding:0.9rem 1.25rem;max-height:200px;overflow-y:auto;}
+  .tray-body::-webkit-scrollbar{width:4px;}
+  .tray-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.2);border-radius:2px;}
+  .tray-compound{font-size:0.8rem;line-height:1.7;color:rgba(255,255,255,0.9);
+    font-style:italic;word-break:break-word;}
+  .tray-item{display:flex;align-items:flex-start;gap:0.5rem;padding:0.3rem 0;
+    border-bottom:1px solid rgba(255,255,255,0.1);}
+  .tray-item:last-child{border-bottom:none;}
+  .tray-item-text{font-size:0.78rem;color:rgba(255,255,255,0.85);flex:1;line-height:1.45;}
+  .tray-item-remove{background:none;border:none;color:rgba(255,255,255,0.4);cursor:pointer;
+    font-size:0.9rem;padding:0 3px;line-height:1;flex-shrink:0;margin-top:1px;transition:color 0.15s;}
+  .tray-item-remove:hover{color:rgba(255,255,255,0.9);}
+  .tray-hint{font-size:0.72rem;color:rgba(255,255,255,0.45);text-align:center;
+    padding:0.5rem 0;font-style:italic;}
+  .copy-btn.added{background:#EEF2FF;color:#4A6CF7;border-color:#C7D2FE;}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <div class="logo-mark">C</div>
+    <div><span class="logo-text">CareBright</span><span class="logo-sub">Policy &amp; Procedures</span></div>
+  </div>
+  <div class="header-meta">Compiled May 2026<br>In Our Community</div>
+</header>
+<div class="page">
+  <aside class="sidebar"><div class="sidebar-title">Policy Documents</div><div id="navList"></div></aside>
+  <main>
+    <div class="page-intro">
+      <h1>Policy &amp; Procedures</h1>
+      <div class="divider"></div>
+      <p>Search all policies. <strong>Copy</strong> copies section text + citation. <strong>+ Ref</strong> adds the citation to the compound reference tray below — build a multi-source reference, then copy it all at once.</p>
+    </div>
+    <div class="search-wrapper">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" class="search-bar" id="searchInput" placeholder='Search e.g. "consent", "falls", "PPE", "MUST", "hand hygiene"...' autocomplete="off">
+      <button class="search-clear" id="searchClear">X</button>
+    </div>
+    <div class="search-hint" id="searchHint">Search across all policy statements, procedures, objectives and references</div>
+    <div class="results-banner" id="resultsBanner"></div>
+
+    <!-- ── Reference Tray ── -->
+    <div id="refTray">
+      <div class="tray-header">
+        <div class="tray-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Compound Reference
+          <span class="tray-badge" id="trayCount">0</span>
+        </div>
+        <div class="tray-actions">
+          <button class="tray-btn tray-copy-btn" id="trayCopyBtn" onclick="copyTray(this)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy Reference
+          </button>
+          <button class="tray-btn tray-clear-btn" onclick="clearTray()">Clear all</button>
+        </div>
+      </div>
+      <div class="tray-body">
+        <div id="trayItems"></div>
+        <div class="tray-hint" id="trayHint">Click <strong style="color:rgba(255,255,255,0.7)">+ Ref</strong> on any section to add its citation here</div>
+      </div>
+    </div>
+
+    <div id="policyList"></div>
+    <div class="no-results" id="noResults"><h3>No matches found</h3><p>Try different keywords or clear the search to browse all policies.</p></div>
+  </main>
+</div>
+<script>
+var COPY_ICON = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+var CHECK_ICON = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>';
+var ADD_ICON   = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+
+// ── Compound reference tray ──────────────────────────────────────
+var trayRefs = []; // [{citation, key}]
+
+function trayKey(title, secref, pages){ return title+'||'+secref+'||'+pages; }
+
+function addToTray(btn) {
+  var title  = btn.getAttribute('data-title');
+  var secref = btn.getAttribute('data-secref');
+  var pages  = btn.getAttribute('data-pages');
+  var citation = 'CareBright ' + title + ', ' + secref + ', ' + pages;
+  var key = trayKey(title, secref, pages);
+  // Deduplicate
+  if (trayRefs.some(function(r){ return r.key === key; })) {
+    btn.classList.add('added');
+    btn.innerHTML = CHECK_ICON + ' Added';
+    setTimeout(function(){ btn.classList.remove('added'); btn.innerHTML = ADD_ICON + ' Ref'; }, 1500);
+    return;
+  }
+  trayRefs.push({citation: citation, key: key});
+  renderTray();
+  btn.classList.add('added');
+  btn.innerHTML = CHECK_ICON + ' Added';
+  setTimeout(function(){ btn.classList.remove('added'); btn.innerHTML = ADD_ICON + ' Ref'; }, 1800);
+}
+
+function removeFromTray(key) {
+  trayRefs = trayRefs.filter(function(r){ return r.key !== key; });
+  renderTray();
+}
+
+function clearTray() {
+  trayRefs = [];
+  renderTray();
+}
+
+function renderTray() {
+  var tray  = document.getElementById('refTray');
+  var items = document.getElementById('trayItems');
+  var hint  = document.getElementById('trayHint');
+  var badge = document.getElementById('trayCount');
+  badge.textContent = trayRefs.length;
+  if (trayRefs.length === 0) {
+    tray.classList.remove('visible');
+    items.innerHTML = '';
+    hint.style.display = 'block';
+    return;
+  }
+  tray.classList.add('visible');
+  hint.style.display = 'none';
+  items.innerHTML = trayRefs.map(function(r, i){
+    return '<div class="tray-item">'+
+      '<span class="tray-item-text">'+escHtml(r.citation)+'</span>'+
+      '<button class="tray-item-remove" onclick="removeFromTray('+JSON.stringify(r.key)+')" title="Remove">&#x2715;</button>'+
+    '</div>';
+  }).join('');
+}
+
+function escHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function copyTray(btn) {
+  if (trayRefs.length === 0) return;
+  var compound = '(' + trayRefs.map(function(r){ return r.citation; }).join('; ') + ')';
+  function done() {
+    btn.classList.add('copied');
+    btn.innerHTML = CHECK_ICON + ' Copied!';
+    setTimeout(function(){ btn.classList.remove('copied'); btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy Reference'; }, 2500);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(compound).then(done).catch(function(){ fallback(compound, done); });
+  } else { fallback(compound, done); }
+}
+
+// ── Section copy ─────────────────────────────────────────────────
+function copySection(btn) {
+  var cid    = btn.getAttribute('data-cid');
+  var title  = btn.getAttribute('data-title');
+  var secref = btn.getAttribute('data-secref');
+  var pages  = btn.getAttribute('data-pages');
+  var el = document.getElementById(cid);
+  if (!el) return;
+  var body = (el.innerText || el.textContent).trim();
+  var citation = 'CareBright ' + title + ', ' + secref + ', ' + pages;
+  var fullText = body + '\n\n(' + citation + ')';
+  function done() {
+    btn.classList.add('copied');
+    btn.innerHTML = CHECK_ICON + ' Copied';
+    setTimeout(function(){ btn.classList.remove('copied'); btn.innerHTML = COPY_ICON + ' Copy'; }, 2200);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(fullText).then(done).catch(function() { fallback(fullText, done); });
+  } else { fallback(fullText, done); }
+}
+function fallback(text, cb) {
+  var ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch(e) {}
+  document.body.removeChild(ta); cb();
+}
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function escReg(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+function hlText(str,q){ if(!q) return esc(str); return esc(str).replace(new RegExp('('+escReg(esc(q))+')','gi'),'<mark>$1</mark>'); }
+function formatContent(raw,q){
+  return raw.split('\n').map(function(line){
+    var t=line.trim(); if(!t) return '<br>';
+    var ind=/^[\d\u2022\-]/.test(t)?'padding-left:1.2rem;text-indent:-1.2rem':'';
+    return '<p style="'+ind+'">'+hlText(t,q)+'</p>';
+  }).join('');
+}
+var policies = [
+{id:"p01",num:"01",ref:"CL-5",rev:"Revision 3",effective:"25/05/2026",review:"25/05/2029",pages:"14",
+ author:"CareBright Support Managers / Supervisor",approvedBy:"Board of Directors",
+ title:"Care Support Policy",
+ sections:[
+  {label:"Policy Statement",sectionRef:"Policy Statement",pages:"p. 1",content:"The support plan provides the framework for CareBright home support workers to deliver person centred care within an ethos of dignity and respect to all its service users."},
+  {label:"Policy Aim",sectionRef:"Policy Aim",pages:"p. 1",content:"The aim of this policy is as follows:\n\u2022 To support CareBright to prioritise a collaborative person centred approach with people who use our Home Support service.\n\u2022 To provide an assessment procedure that will support service users to explore their needs, goals, will and preference for support to enable them to continue to live the quality of life that they wish to live in their own homes.\n\u2022 To outline how service users will be facilitated by Home Support Workers, and to identify goals and develop a support plan involving the appropriate supports to meet such goals.\n\u2022 To enable Service Users receive the necessary care and supports to maintain a good quality of life."},
+  {label:"Policy Objectives",sectionRef:"Policy Objectives",pages:"p. 1",content:"\u2022 To have organised, auditable method of managing Service Users support needs.\n\u2022 Establish a useable framework that integrates the perspectives and consent of Service Users and their representatives.\n\u2022 For authorised CareBright Staff to understand their responsibilities and roles in relation to individualised, person-centred care and support planning as well as the delivery and evaluation of the support intervention."},
+  {label:"Policy Scope",sectionRef:"Policy Scope",pages:"p. 1",content:"This policy applies to all CareBright Home Support staff. This policy should be read in conjunction with the Organisation's Risk Management Policy, Confidentiality Policy and Health and Safety Policy."},
+  {label:"Guiding Principles",sectionRef:"Guiding Principles",pages:"p. 2",content:"\u2022 Care and support plans promote people's wills and preferences, their expected goals for their support, and their liberty \u2014 the freedom to make decisions about their care and support.\n\u2022 Support plans are developed with the service user incorporating principles of confidentiality, dignity and respect.\n\u2022 Human rights-based principles form the foundation of the support plan and its framework.\n\u2022 The support plan shall include any elements of support necessary to meet the equality and diversity needs of each individual service user. The support plan will not restrict the choices offered to the service user based on their personal values, culture, race, age, gender or gender identity or expression; their nationality; disability or religious beliefs.\n\u2022 Service Users can also expect that their care/support plan will change as their circumstances and needs for support changes.\n\u2022 Where possible Support planning should be done in conjunction with other agencies involved with the service user."},
+  {label:"Roles & Responsibilities \u2014 Home Support Manager / Supervisor",sectionRef:"Roles & Responsibilities \u2014 Home Support Manager / Supervisor",pages:"p. 2",content:"\u2022 Staff that are proficient in assessment and care planning development are required to create support plans. They must also have the skills to educate and include service users at all stages of the planning process.\n\u2022 It is the responsibility of the Home Support Manager / Supervisor to complete, sign and date all the support plan documents.\n\u2022 Ensure that each service user's assessment, review and support plan is based on a person-centred strategy that takes into account the service user's needs, known preferences and wishes.\n\u2022 Ensure that all professional, legislative and legal criteria are met while assessing and planning care with the service users.\n\u2022 Ensure that each service user has a bespoke documented support plan in their preferred communication format.\n\u2022 Assure timely completion of all reviews and evaluations."},
+  {label:"Procedure \u2014 Support Plan Assessment",sectionRef:"Procedure \u2014 Support Plan Assessment",pages:"p. 3",content:"All interventions relating to assessment will be service user lead. They will:\n\u2022 Be conducted in an open, conversational way.\n\u2022 Take place in a private comfortable setting, preferably the service user's home.\n\u2022 Actively engage the service user in the assessment process.\n\u2022 Focus on goals and aspirations, what the person would like to achieve with their care and support.\n\u2022 The person is supported to express how they would like their care and support to be delivered.\n\u2022 The professional provides information about what the service can offer \u2014 Service User Guide and Care Agreement.\n\u2022 Establish the needs of the service user, and how they would like to achieve their goals through support.\n\u2022 Be carried out prior to commencement of CareBright Home Support Service.\n\u2022 Integrate a home environment Risk assessment and other risk assessment forms if required.\n\u2022 Attain information about the service user's everyday activities and preferences."},
+  {label:"Procedure \u2014 Service User Consent",sectionRef:"Procedure \u2014 Service User Consent",pages:"p. 3",content:"\u2022 Prior to commencing the assessment, the service user will be informed about the service's confidentiality policy and asked to sign a Consent to sharing information form (electronically or paper format).\n\u2022 Prior to signing the form, the service user will be given appropriate time to read and ask any questions from the CareBright Team.\n\u2022 All CareBright employees must ensure that the company considers the service user's capacity for consent. The Home Support Manager/Supervisor must ensure that decisions are made by those with the authority or responsibility to do so within the requirements of The Assisted Decision Making (Capacity) Act 2015, and the National Consent Policy 2022.\n\u2022 CareBright will comply with GDPR and the Data Protection Act 2018."},
+  {label:"Procedure \u2014 Developing a Support Plan",sectionRef:"Procedure \u2014 Developing a Support Plan",pages:"pp. 3\u20134",content:"\u2022 A support plan will be developed in conjunction with the service user (and their representative) by the Home Support Manager/Supervisor.\n\u2022 The service user agrees what will be in the support plan.\n\u2022 The support plan records the preferential needs and goals of the service user.\n\u2022 The plan reflects both long- and short-term goals.\n\u2022 It is part of an ongoing process to support changing needs.\n\u2022 Home Support Workers will be aware of the support plan and supportive tools such as Stop and Watch.\n\u2022 The service user's goals and anticipated outcomes for daily living activities are all outlined in the support plan.\n\u2022 The support plan includes any possible risks identified, along with an associated risk management plan.\n\u2022 The support plan is delivered to the service user in their preferred format after it is complete and is kept in their CareBright folder at home.\n\u2022 An electronic support plan is accessible on the one touch system for CareBright Home Support Managers/Supervisor, and Home Support Workers."},
+  {label:"Procedure \u2014 Reviews",sectionRef:"Procedure \u2014 Reviews",pages:"pp. 4\u20135",content:"\u2022 Support plan reviews provide an opportunity to focus and reflect on general progress towards stated goals.\n\u2022 After one month of providing CareBright service assistance in the home, an evaluation will be conducted \u2014 CareBright review form.\n\u2022 The support plan will then be revisited for review every six months or based on varying service user's change of care needs.\n\u2022 To evaluate whether outcomes have been reached, Support Plan reviews should include the daily records documented by Home Support Workers.\n\u2022 The consent of the service users and any decision-making they have participated in about their needs, care, and treatment must be reviewed.\n\u2022 The review will be undertaken by the Home Support Manager and the service user and/or with their representative.\n\u2022 Each activity of daily living will be reviewed to see whether the assistance provided is consistent with the wishes and preferences of the service users.\n\u2022 Service users should actively participate in the evaluation of their expected outcomes. They will always have the option to change their preferred goals and desired outcomes."},
+  {label:"Training & Implementation",sectionRef:"Training & Implementation",pages:"pp. 5\u20136",content:"Training: All CareBright staff will receive training on this policy.\nImplementation: Implementation of this policy will be audited by Home Support Managers / Supervisor and the quality assurance specialist.\nAudits: Support plans will be regularly audited 6 monthly, by the Home Support Manager / Supervisor. The analysis of the support plan audits will be reported at the Management Meetings. Review: This policy will be reviewed on a minimal 2 yearly basis, or as and when required."}
+ ],
+ references:["Data Protection and the General Data Protection Regulation (GDPR)","The Equal Status Acts 2000\u20132018","Data Protection Act 2018","The Assisted Decision-Making (Capacity) Act 2015","The National Consent Policy 2023","NMBI (2015). Recording Clinical Practice for Nurses and Midwives. An Bord Altranais. Dublin.","NMBI (2015). Guidance for Nurses Working with Older People. An Bord Altranais. Dublin.","CareBright Policy and Procedure \u2014 Record Keeping","CareBright Data Protection Policy"]
+},
+{id:"p02",num:"02",ref:"CL-3",rev:"Revision 3",effective:"25/05/2026",review:"25/05/2029",pages:"10",
+ author:"CareBright Support Managers / Supervisor",approvedBy:"Board of Directors",
+ title:"Covid 19 Respiratory Policy",
+ sections:[
+  {label:"Policy Statement",sectionRef:"Policy Statement",pages:"p. 1",content:"CareBright endeavors to provide homecare in a manner and in an environment that reduces the opportunity for the transmission of infection. Covid 19 has heightened the need for the high standard of infection control to be observed in all and every scenario, including respiratory practices, when dealing with service users."},
+  {label:"Policy Aim",sectionRef:"Policy Aim",pages:"p. 1",content:"The aim of this policy is to minimise the risk of infection transmission and to protect the health and welfare of the service user and CareBright staff. Covid 19 will be addressed in terms of the disease, methods of transmission and the measures to be taken to prevent the spread of the virus."},
+  {label:"Policy Objectives",sectionRef:"Policy Objectives",pages:"p. 1",content:"CareBright will deliver information and guidance on Covid 19 to all staff, addressing respiratory and cough etiquette and social distancing. These measures will also be addressed:\n\u2022 Hand Hygiene.\n\u2022 Use of standard precautions in relation to personal protective clothing.\n\u2022 Effective management of waste and soiled linen.\n\u2022 Safe handling of food and food preparation."},
+  {label:"Procedure \u2014 Symptoms & Spread",sectionRef:"Procedure \u2014 Symptoms & Spread",pages:"pp. 3\u20134",content:"The main symptoms associated with Covid 19 are a high temperature (89%), Cough (68%), fatigue (38%) and shortness of breath (19%). There is a spectrum of disease severity ranging from asymptomatic infection through to severe viral pneumonia with respiratory failure or death.\n\nHay Fever vs Covid: Hay fever does not cause a high temperature. Coronavirus is usually associated with a high temperature, aches and pains and a cough.\n\nInfection can spread through secretions produced when an infected person coughs or sneezes onto people within a 2-metre distance. Aerosol infected particles can remain viable in the air for up to 3 hours.\n\nThe virus which causes Covid 19 is called SARS-CoV-2. First identified in Wuhan, China in December 2019. Incubation period: 5\u20136 days but can range from 1 to 14 days. The virus is easily killed by common household products such as bleach and disinfectants."},
+  {label:"Procedure \u2014 Aerosol Generating Procedures (AGP)",sectionRef:"Procedure \u2014 Aerosol Generating Procedures (AGP)",pages:"p. 4",content:"Covid 19 may also spread during aerosol procedures. Examples include:\n\u2022 Open suctioning.\n\u2022 Tracheostomy care.\n\u2022 High flow nasal oxygen.\n\nInfection prevention control practices and standard precautions need to be applied at all times.\n\nNebulisation Therapy: Administration of nebulised medication is not considered an AGP. Encourage the person to use their nebuliser in a well ventilated area whilst applying infection prevention control practices and standard precautions when assisting."},
+  {label:"Procedure \u2014 Respiratory & Cough Etiquette",sectionRef:"Procedure \u2014 Respiratory & Cough Etiquette",pages:"p. 4",content:"All service users should be encouraged to cough into their elbow or use tissues and dispose of in the waste bins provided. This should be followed by good hand hygiene practices to reduce the potential risk of transmission."},
+  {label:"Procedure \u2014 Oxygen Therapy in the Presence of Covid 19",sectionRef:"Procedure \u2014 Oxygen Therapy in the Presence of Covid 19",pages:"p. 4",content:"\u2022 Oxygen therapy can be used to support service users with Covid 19.\n\u2022 Supplementary oxygen can be commenced when oxygen saturations are less than 94%. Oxygen can be administered via mask or cannula and should be changed weekly or sooner if required.\n\u2022 Infection prevention control practices and standard precautions need to be applied by both service user and Home Support worker."},
+  {label:"Procedure \u2014 Applying (Donning) PPE",sectionRef:"Procedure \u2014 Applying (Donning) PPE",pages:"p. 6",content:"For a suspect or confirmed Covid 19 case:\n1. Perform hand hygiene as per HSE guidelines.\n2. Do not touch yourself or any other surface once you have washed your hands.\n3. Use hand gel similar to hand hygiene procedure.\n4. Put on gown and tie the back.\n5. Put on mask \u2014 strings tied firmly, both strings in an upright position, shape the band at the top of the nose.\n6. If wearing glasses make sure the bands are outside the strings. FFP2 / FFP3 masks to be applied for aerosol generating procedures only.\n7. Put on your goggles.\n8. Put on gloves over wrist and over ends of gown.\n9. If possible ask your colleague to check that your PPE is fitted correctly."},
+  {label:"Procedure \u2014 Removing (Doffing) PPE",sectionRef:"Procedure \u2014 Removing (Doffing) PPE",pages:"p. 6",content:"1. Remove gloves by placing one hand over the top of the other glove and roll glove into the second glove.\n2. Use hand gel similar to hand hygiene process.\n3. Take goggles off from the sides \u2014 do not touch the front of the goggles \u2014 and place in clinical waste bag.\n4. Remove the gown by undoing the top and back, do not touch the front of the gown. Lean forward and remove.\n5. Remove the mask by approaching from the sides and holding both strings, lean forward. Do not touch the front of the mask.\n6. Place the mask into the clinical waste bag, tie the handles and place in a second bag, leave for 72 hours in a designated area prior to collection.\n7. Perform hand hygiene in accordance with CareBright infection prevention control policy."}
+ ],
+ references:["Centre for Disease Control interim Infection Prevention and Control Recommendations for Patients with suspected or confirmed Coronavirus Disease 2019 (Covid 19) in Healthcare settings.","ncec-ipc guidelines 2023."]
+},
+{id:"p03",num:"03",ref:"CL-5",rev:"Revision 3",effective:"07/08/2026",review:"07/08/2029",pages:"6",
+ author:"CareBright Support Managers / Supervisor",approvedBy:"Board of Directors",
+ title:"Dignity and Respect Policy",
+ sections:[
+  {label:"Policy Statement",sectionRef:"Policy Statement",pages:"p. 1",content:"CareBright promotes the concept of respecting a service user's privacy and dignity. CareBright upholds the right that all service users should be treated with respect and dignity. CareBright respects the service user's home and will refer to the service user's wills and preferences and goals in relation to their specific care needs, this will guide all home support workers in meeting their service user's needs."},
+  {label:"Policy Aim",sectionRef:"Policy Aim",pages:"p. 1",content:"The aim of this policy is to ensure that all CareBright staff understand the principle of dignity and respect in relation to their service users and to the wider CareBright community. The further aim of understanding privacy and a service user's right to privacy underpins this policy."},
+  {label:"Procedure \u2014 Dignity & Respect Principles",sectionRef:"Procedure \u2014 Dignity & Respect Principles",pages:"pp. 3\u20134",content:"CareBright staff, irrespective of role, are bound to uphold the dignity and respect of all individuals they come in contact with, of which the service user is first and foremost. Upholding the right of all service users to privacy, and to be treated with dignity, is paramount to the care provided by CareBright staff in the service user's home.\n\nAll Staff shall demonstrate their respect for the dignity, modesty and privacy of the client:\n\u2022 Through their general demeanor.\n\u2022 While being a guest in their home and respecting their home and belongings.\n\u2022 Through the manner in which they address and communicate with the service user.\n\u2022 Through their appearance and dress.\n\u2022 By avoiding ageist, racist, sexist or other inappropriate comments or jokes.\n\u2022 Through discretion when discussing the service user's medical condition or treatment needs.\n\u2022 When assisting with all aspects of personal care and any other tasks that the service user has requested.\n\u2022 Responding sensitively to the overall care needs of the person if their care needs increase.\n\nAll staff members are made aware at induction that there should be no lapses in the principles, even when the staff member is working under pressure or in poor conditions.\n\nThe service user should be asked at the initial meeting with the Home Support Manager / Supervisor what their preferred term of address is. This will be communicated to all staff working with that service user."},
+  {label:"Procedure \u2014 Equality & Non-Discrimination",sectionRef:"Procedure \u2014 Equality & Non-Discrimination",pages:"p. 4",content:"Discrimination on any of the nine equality grounds will not be tolerated in CareBright. The equality grounds as set out in the Employment Equality Acts 1998\u20132015 are:\n1. Gender\n2. Civil Status\n3. Family Status\n4. Sexual Orientation\n5. Religion\n6. Age\n7. Disability\n8. Race\n9. Membership of the Traveller Community\n\nHarassment including sexual harassment, bullying or any form of intimidation will equally not be tolerated or accepted.\n\nAny breach of this policy will lead to disciplinary action being taken, up to and including dismissal."},
+  {label:"Procedure \u2014 Breach of Dignity & Respect",sectionRef:"Procedure \u2014 Breach of Dignity & Respect",pages:"pp. 4\u20135",content:"Where there has been a breach of the dignity and respect of any service user, the following procedure should be applied:\n\u2022 Home Support worker will raise the issue with the Home Support Manager.\n\u2022 Document the issue using the CareBright incident form.\n\u2022 Put a reference note against the service user's name on the One Touch system, ensuring that this is marked important.\n\nThe procedures outlined in the CareBright Complaint, Feedback and Compliment policy then apply."}
+ ],
+ references:["Employment Equality Acts 1998\u20132015.","HIQA National Standards in Residential settings for Older Persons 2016."]
+},
+{id:"p04",num:"04",ref:"CL-5",rev:"Revision 3",effective:"25/05/2026",review:"25/05/2029",pages:"8",
+ author:"CareBright Support Managers / Supervisor",approvedBy:"Board of Directors",
+ title:"Enablement Policy",
+ sections:[
+  {label:"Policy Statement",sectionRef:"Policy Statement",pages:"p. 1",content:"CareBright Home Support Service is committed to prioritising a person-centred approach in all Home Support services."},
+  {label:"Policy Aim",sectionRef:"Policy Aim",pages:"p. 1",content:"Person-centred care enables people to develop the knowledge, skills and confidence required to manage and make informed decisions about their own health, their wishes, preferences, and their expected goals. The aim of this policy is to support CareBright Home Support Service to prioritise a person-centred approach using a collaborative approach with people who use our Home Support service."},
+  {label:"Glossary of Terms",sectionRef:"Glossary of Terms",pages:"p. 2",content:"Service User: A person in receipt of support from CareBright Home Support Service.\n\nStaff: A paid or unpaid member of CareBright Home Support team who offers direct or indirect support to a person receiving our services.\n\nHome Support: Includes all forms of enabling personal care and (other) practical assistance provided to an individual.\n\nNeeds Assessment: A comprehensive standardised assessment of the health, personal, psychological, physical and social care needs of a person seeking home support.\n\nEnablement: An approach to home support that optimizes functional independence, health and wellbeing of a service user and enhances a person's capacity to live with illness, or disability."},
+  {label:"Person Centred Guiding Principles",sectionRef:"Person Centred Guiding Principles",pages:"pp. 4\u20136",content:"Person Centred: The Service User will receive assistance in exercising their rights and making decisions about their lives with dignity, compassion and respect. Service Users' personal preferences and support requirements will guide decisions. The Service User is the centre of the decision-making process.\n\nService Users expectations and goals: Support will be offered to ensure that services and supports are adaptable, personalised, and built around the strengths of each Service User's requirements and objectives in line with their will and preference.\n\nCollaborative support and care planning: In accordance with the Service Users' preferences, the Service Users' family, friends, significant others, and other multidisciplinary team members will be actively involved in the design, delivery, and review of the Service Users' supports and services in line with their will and preference.\n\nSupport staff understanding and evolvement: To ensure that each Service User receives consistently high-quality services, CareBright will support staff members with ongoing assistance, supervision, appraisals and training.\n\nContinuous Development: A person-centred approach will be supported by constant evaluation and improvement, professional growth, and the development and review of bespoke individualised person-centred support plans in line with the Service Users' expected goals and will and preference."},
+  {label:"Key Related Policies",sectionRef:"Key Related Policies",pages:"p. 5",content:"The following are current CareBright Home Support Service policies to support a person-centred enablement process:\n\u2022 Assisted Decision Making Policy\n\u2022 Personal and Intimate Care Policy\n\u2022 Assessment and Care plan policy\n\u2022 Security in the Home Policy and Procedure\n\u2022 Working with Money Policy and Procedure\n\u2022 Emergency Procedures Policy\n\u2022 Capacity and Consent Policy and Procedure\n\u2022 Supervision Policy and Procedure"}
+ ],
+ references:["AJ Case Management. (2018). What is Person Centred Care? Principles, Definitions and Examples.","Department of Health. (2022). Draft Regulations for Providers of Home Support Services. Dublin: Department of Health.","The Health Foundation. (2016) Person-Centred Care Made Simple. London: The Health Foundation."]
+},
+{id:"p05",num:"05",ref:"NMA-CADM",rev:"Version 1.1",effective:"March 2026",review:"March 2030",pages:"~20",
+ author:"Ms. Eithne Ni Dhomhnaill, Nursing Matters & Associates Ltd. / Adapted by CareBright",approvedBy:"Clinical Governance Committee",
+ title:"Consent and Assisted Decision-Making Policy",
+ sections:[
+  {label:"1.0 Policy Statement",sectionRef:"Policy Statement",pages:"p. 1",content:"It is the policy of CareBright that service users will be fully supported, both at individual and collective level, to exercise their rights and to make informed decisions about their health and social care."},
+  {label:"2.0 Purpose",sectionRef:"Purpose",pages:"p. 1",content:"The purpose of this policy is to ensure that service users are empowered to make autonomous choices in accordance with their abilities, rights and entitlements and within the context of legal and ethical principles of informed consent."},
+  {label:"3.0 Objectives",sectionRef:"Objectives",pages:"p. 1",content:"\u2022 To ensure that all staff in CareBright are aware of the rights and needs of service users to make autonomous decisions about everyday activities as well as specific health related activities during the process of care delivery.\n\u2022 To ensure that all healthcare staff are aware of their professional and legal requirements for seeking and obtaining informed and valid consent during the course of care planning and delivery.\n\u2022 To promote a person-centred approach to safeguarding each service user's right to make informed and autonomous decisions.\n\u2022 To provide access to advocacy support and services in accordance with each service user's known needs, wishes and preferences."},
+  {label:"5.0 Definitions",sectionRef:"Definitions",pages:"pp. 2\u20135",content:"5.2 Consent: Consent is the giving of permission or agreement for an intervention, receipt or use of a service or participation in research following a process of communication in which a person using a service has received enough/sufficient information to enable him or her to understand the nature, potential risks and benefits of the proposed intervention or service. Seeking consent should usually occur as an ongoing process, rather than a one-off event.\n\n5.3 Valid Consent: In order for consent to be valid, the following criteria must be met:\n\u2022 Be making a voluntary choice \u2014 must not be acting under duress.\n\u2022 Have received sufficient information in a comprehensible manner about the nature, potential risks and benefits of the proposed intervention.\n\u2022 The service user must have the decision-making capacity to make the particular decision, even if the person requires support to do so.\n\n5.4 Duress: Duress refers to pressures or threats improperly imposed by others such that the service user believes he or she has no alternative but to consent. The person must understand that they have a choice, including the choice to give, refuse or withdraw consent.\n\n5.8 Autonomy: The ability of an individual to direct how he or she lives on a day-to-day basis according to personal values, beliefs and preferences. Respect for autonomy means that every adult person has a right to be involved in decisions that affect them.\n\n5.9 Decision-Making Capacity: A person's ability to understand, at the time that a decision is to be made, the nature and consequences of the decision. A person with decision-making capacity can:\n\u2022 Understand information and facts relevant to the decision.\n\u2022 Retain that information long enough to make a voluntary choice.\n\u2022 Use and weigh that information as part of the process of making the decision.\n\u2022 Communicate the decision by any means, including by assistive technology.\n\n5.10 Decision Support Arrangements (Assisted Decision-Making Capacity Act 2015): Decision-making assistance agreement, Co-decision-making agreement, Decision-making representation order, Advance healthcare directive, and Enduring power of attorney."},
+  {label:"6.0 Guiding Principles & Least-Restrictive Practice",sectionRef:"Guiding Principles & Least-Restrictive Practice",pages:"pp. 5\u20136",content:"1. Presume capacity: Presume the relevant person has capacity to make a decision on the issue in question at the time the decision needs to be made.\n2. Support the relevant person to make decisions: Support the relevant person as much as possible to make their own decision before considering them unable to make this decision.\n3. Unwise decisions: The fact that a decision appears unwise does not mean the person lacks the capacity to make it.\n4. Do not intervene unless necessary: Only intervene in respect of a relevant person where it is necessary to do so having regard to the individual circumstances.\n5. Minimal intervention: Any intervention must take an approach that minimises restrictions of the person's rights and freedom of action and have due regard for dignity, bodily integrity, privacy, autonomy.\n6. Give effect to will and preferences: In making an intervention, permit, encourage and facilitate the relevant person to participate as fully as possible; give effect to the past and present will and preferences; take into account the beliefs and values of the relevant person.\n7. Nursing staff and healthcare professionals have a duty to support the service user in making the decision by identifying approaches that would maximise the service user's decision-making capacity.\n8. Service users of CareBright will not be considered as unable to make a decision unless all practicable steps have been taken, without success, to help him or her to do so."},
+  {label:"9.0 Capacity",sectionRef:"Capacity",pages:"pp. 8\u20139",content:"9.2 Presumption of Capacity: Every service user is presumed to have the decision-making capacity to decide whether to consent to, or refuse consent to, an intervention unless the contrary is shown. A service user making what seems to be an 'unwise' or risky decision is not of itself an adequate reason to question decision-making capacity.\n\n9.3 Circumstances Where Capacity May Be Questioned:\n\u2022 A person makes a decision that puts them or others at significant risk of harm.\n\u2022 A person makes a decision that seems out of character.\n\u2022 A person is unable to communicate a clear and consistent choice.\n\u2022 A person makes a decision that seems clearly irrational.\n\n9.5 Capacity Assessment: Assessment of a service user's decision-making capacity should be a last resort. The most appropriate person to assess capacity will often be the healthcare professional with the best understanding of the specific decision that needs to be made. A service user's consent to a capacity assessment must be sought prior to carrying out the assessment."},
+  {label:"11.0 Obtaining & Recording Consent",sectionRef:"Obtaining & Recording Consent",pages:"pp. 11\u201314",content:"11.1 When Consent Should Be Sought: The consent of a service user must be obtained for all care and treatment provided. For most daily care activities that are non-invasive and relatively risk free, verbal or implied consent is sufficient. In all situations, the healthcare worker must explain to the service user what they plan to do prior to providing the care/treatment.\n\n11.9 Refusal of Consent: If a service user with capacity to make an informed decision makes a voluntary and appropriately informed decision to refuse treatment or service, this decision must be respected. The relevant healthcare professional must accurately document the discussions with the service user.\n\n11.10 Withdrawal of Consent: A service user with capacity is entitled to withdraw consent at any time, including during the performance of a procedure. Where a service user does object during treatment, the practitioner should stop the procedure and establish the service user's concerns.\n\n11.12 Consent for Personal and Intimate Care: Unless otherwise specified in the service user's support plan, personal and intimate care must be provided by a staff member of the same gender. Staff must explain to the service user what they are about to do and obtain permission to continue."},
+  {label:"12.0 Advance Healthcare Directives",sectionRef:"Advance Healthcare Directives",pages:"pp. 14\u201315",content:"An advance healthcare directive is an advance expression made by the person, of his or her will and preferences concerning treatment decisions that may arise in respect of him or her if he or she subsequently lacks capacity. A person who has attained the age of 18 years and who has capacity may make an advance healthcare directive.\n\nA refusal of treatment set out in an advance healthcare directive shall be complied with if:\n\u2022 The directive-maker lacks capacity at the time.\n\u2022 The treatment to be refused is clearly identified in the directive.\n\u2022 The circumstances in which the refusal is intended to apply are clearly identified in the directive."},
+  {label:"13.0 Advocacy Arrangements at CareBright",sectionRef:"Advocacy Arrangements",pages:"p. 15",content:"CareBright promotes the following advocacy rights for service users:\n\u2022 Self-Advocacy \u2014 the service user's right to represent his/her own needs, wishes and interests.\n\u2022 Partnership advocacy \u2014 the service user's right to seek/accept peer, collective help to provide mutual support.\n\u2022 Professional/Legal advocacy \u2014 the service user's right to seek/accept the help of professional bodies e.g. a solicitor, health authorities.\n\u2022 Independent advocacy \u2014 the service user's right to an independent advocate e.g. Sage, National Advocacy Service. (SAGE: 24-hour phone service, attend within 48hrs urgent support: 1850 719 400)"}
+ ],
+ references:["United Nations (UN) Convention on the Rights of Persons with Disabilities.","Assisted Decision-Making (Capacity) Act 2015, as amended.","Decision Support Service, (2023) Code of Practice on Supporting Decision-making and Assessing Capacity.","Health Information and Quality Authority (2016) Supporting people's autonomy: a guidance document.","Nursing and Midwifery Board of Ireland (2021) The Code of Professional Conduct and Ethics for Each Nurse and Midwife.","Health Services Executive (2024) National Consent Policy.","General Data Protection Regulation 2018."]
+},
+{id:"p06",num:"06",ref:"CL-5",rev:"Revision 3",effective:"25/05/2026",review:"25/05/2029",pages:"13",
+ author:"CareBright Support Managers / Supervisor",approvedBy:"Board of Directors",
+ title:"Falls Prevention and Procedure Policy",
+ sections:[
+  {label:"Policy Statement",sectionRef:"Policy Statement",pages:"p. 1",content:"CareBright Home Support service supports the HSE strategy of the importance of preventing falls in Ireland's aging population. To support this, we will evaluate each service user's risk of falling and provide any necessary safety measures as part of delivering safe and effective care to service users.\n\nElderly falls increase the likelihood of being hospitalized and cause serious health problems. The hospital expenditures alone in Ireland amount to over \u20ac500 million a year. (HSE, 2008)."},
+  {label:"Policy Objectives",sectionRef:"Policy Objectives",pages:"p. 2",content:"\u2022 To improve and maintain a service user's optimal functional level and quality of life.\n\u2022 To identify and influence reduction or elimination of environmental risk factors for service users.\n\u2022 To identify and reduce or eliminate health and social risk factors for service users.\n\u2022 To reduce the frequency of falls amongst service users.\n\u2022 To reduce the severity of injuries from falls.\n\u2022 To ensure best practice interventions for service users who have fallen.\n\u2022 To monitor and track trends related to service users' falls."},
+  {label:"Glossary \u2014 Definitions",sectionRef:"Glossary \u2014 Definitions",pages:"p. 2",content:"A Fall: A fall is a sudden, unintentional change in position causing an individual to land at a lower level, on an object, the floor, or the ground, other than as a consequence of sudden onset of paralysis, epileptic seizure, or overwhelming external force. (HSE, DoHC 2008).\n\nA Near Miss Fall: A sudden loss of balance that does not result in a fall or other injury. This can include a person who slips, stumbles, or trips but is able to regain balance rather than falling."},
+  {label:"Procedure \u2014 When a Fall is Discovered",sectionRef:"Procedure \u2014 When a Fall is Discovered",pages:"p. 6",content:"If a Home Support Worker arrives to a visit and the service user has fallen, they must follow these steps:\n1. Check if the service user is conscious and breathing. Provide reassurance.\n2. If the service user appears to be unhurt, and they do not have a medical condition that affects cognition, then the Home Support Worker may carry out a head to toe check and encourage the service user to try and get up themselves. However, the Home Support Worker may NOT physically help the service user up.\n3. If the service user has visible injuries, or is complaining of pain, then the Home Support Worker will ring 999 or 112.\n4. If the service user does not have any visible injuries and does not appear to be in pain but requires assistance to get up, the Home Support Worker will call 999/112 to assist the service user up.\n5. The Home Support Worker must NOT make any attempts to move the service user as this may cause further injury.\n6. The Home Support Worker must then contact the decision supporter or specified person.\n7. The Home Support Worker must then contact their Home Support Manager/Supervisor to inform them of the situation.\n8. The Home Support Worker must stay with the service user until either a family member/friend or paramedics arrive.\n9. Once the service user has been made safe, the Home Support Worker may leave having recorded the outcome and informed their Home Support Manager/Supervisor of the outcome."},
+  {label:"Procedure \u2014 When a Service User Falls in a Worker's Presence",sectionRef:"Procedure \u2014 When a Service User Falls in a Worker's Presence",pages:"pp. 6\u20137",content:"If a service user falls whilst a Home Support Worker is assisting them, then the Home Support Worker must NOT attempt to hold the service user up or stop them from falling. Instead, Home Support Workers based on their risk assessment can guide the service user safely to the floor as demonstrated in their Manual Handling and Patient Moving training."},
+  {label:"Appendix 1 \u2014 Morse Fall Scale (MFS)",sectionRef:"Appendix 1 \u2014 Morse Fall Scale (MFS)",pages:"pp. 9\u201310",content:"The Morse Fall Scale (MFS) is a rapid and simple method of assessing a patient's likelihood of falling.\n\nScoring Items:\n1. History of falling (immediate or within 3 months) \u2014 No = 0, Yes = 25\n2. Secondary diagnosis \u2014 No = 0, Yes = 15\n3. Ambulatory aid \u2014 Bed rest/Hoist = 0, Crutches/Cane/Walker = 15, Furniture = 30\n4. Anti-Coagulant Medication \u2014 No = 0, Yes = 20\n5. Gait/Transferring \u2014 Normal/Bedrest/Immobile = 0, Weak = 10, Impaired = 20\n6. Mental status \u2014 Orientated to own ability = 0, Forgets limitations = 15\n\nRisk Levels:\n\u2022 No Risk: Score 0\u201324 \u2192 Good Basic Nursing Care\n\u2022 Low Risk: Score 25\u201350 \u2192 Implement Standard Fall Prevention Interventions\n\u2022 High Risk: Score 51 or more \u2192 Implement High Risk Fall Prevention Interventions"}
+ ],
+ references:["Gillespie, L., et al. (2003) Interventions for Preventing Falls in Elderly People (Cochrane Review), in The Cochrane Library, Issue 1. Chichester, UK: John Wiley & Sons, Ltd.","HSE, Department of Health and Children (2008) Strategy to Prevent Falls and Fractures in Ireland's Ageing Population.","National Institute for Health and Clinical Excellence (NICE) (2004) Clinical Guidance on Falls.","Affinity 2018\u20132023 HSE National Falls and Bone Health Project. Health and Wellbeing: Active Ageing for older Adults in Ireland.","Ireland's Leading Falls Screening, Prevention & Monitoring Service. Available at: http://www.falls.ie/"]
+},
+{id:"p07",num:"07",ref:"CL-5",rev:"Revision 3",effective:"29/05/2026",review:"29/05/2029",pages:"36",
+ author:"CareBright Support Managers / Supervisor",approvedBy:"Board of Directors",
+ title:"Food and Nutrition Policy",
+ sections:[
+  {label:"Policy Statement",sectionRef:"Policy Statement",pages:"p. 3",content:"The nutritional needs of service users change with lifestyle, advancing age or physical or intellectual disability \u2014 the ability to store nutrients declines as do regulatory and recovery abilities. Inappropriate food intake, chronic disease and functional impairment place a substantial number of people at high risk of malnutrition. Unrecognised or untreated malnutrition including both over and under nutrition, can lead to disability, reduce the quality of life, increase morbidity, and can contribute towards premature institutionalisation and early mortality (Food Safety Authority of Ireland 2000).\n\nIt is essential that a healthy diet is promoted by all staff. Also, that staff can recognise early warning signs of malnutrition and can take appropriate action."},
+  {label:"Policy Aim",sectionRef:"Policy Aim",pages:"p. 3",content:"To ensure the nutritional needs of service users are supported. Ensuring that consideration is given to the service users' preferences, religious beliefs, and their expected goals, promoting best practice."},
+  {label:"Policy Objectives",sectionRef:"Policy Objectives",pages:"p. 3",content:"The objective for food and nutrition policy is to promote a healthy and nutritional diet for service users and for all health support workers to comply with specific guidelines related to nutrition intake while creating a positive experience for all service users."},
+  {label:"Glossary \u2014 Dysphagia & Dyspepsia",sectionRef:"Glossary \u2014 Dysphagia & Dyspepsia",pages:"p. 3",content:"Dysphagia: Dysphagia is the medical term for swallowing difficulties. While some dysphagia sufferers struggle to swallow specific foods or drinks, others are completely unable to do so.\n\nDyspepsia: Dyspepsia is a feeling of discomfort or pain in the upper belly that frequently follows eating or drinking."},
+  {label:"Procedure \u2014 Food Preparation and Presentation",sectionRef:"Procedure \u2014 Food Preparation and Presentation",pages:"p. 4",content:"If it is documented in the Home Support Plan that the Home Support Workers with consent should support the service user to plan food shopping, meal options or prepare a meal, then:\n\u2022 Meals should be varied and nutritious reflecting the service user's food preferences, dislikes, cultural, religious, and special dietary requirements.\n\u2022 Staff are responsible for promoting healthy eating, however a service user's choice and preference must always be respected.\n\u2022 If a Home Support Worker is concerned that there is not sufficient food available, they should immediately inform their Home Support Manager/Supervisor.\n\u2022 Food, including therapeutic diets (e.g. diabetic/coeliac) and texture modified foods and drinks (IDDSI) should be presented in an attractive manner, in order to maintain a person's appetite.\n\u2022 Staff who are preparing textured modified foods and drinks are asked to watch the video on the flow test method: www.iddsi.org/framework/drink-testing-methods/\n\u2022 Staff involved in the nutritional support of a service user must ensure that food is always purchased, stored, prepared, and presented in a safe and hygienic environment."},
+  {label:"Procedure \u2014 Environment for Eating and Drinking",sectionRef:"Procedure \u2014 Environment for Eating and Drinking",pages:"p. 4",content:"Mealtimes are an important social occasion and can have a positive impact on the enjoyment of the person's food.\n\u2022 Staff must ensure that the eating environment is clean and that there is a relaxed atmosphere conducive to the service users' will and preference.\n\u2022 Any special dietary requirements should be noted in the Home Support Plan.\n\u2022 Staff members are responsible for ensuring that service users receive the proper degree of help in a courteous and dignified manner."},
+  {label:"Procedure \u2014 Risk Factors of Malnutrition",sectionRef:"Procedure \u2014 Risk Factors of Malnutrition",pages:"p. 5",content:"\u2022 Eating and drinking less \u2014 not being able to finish meals, or missing meals altogether.\n\u2022 Major life events \u2014 bereavement, illness, surgery, or accidents are examples of life events that completely change routine and will affect eating and drinking.\n\u2022 Independence \u2014 due to limited eyesight, stiffness, pain, weakness, confusion, falls or lack of confidence.\n\u2022 Health \u2014 difficulty chewing or swallowing, pain, indigestion, constipation, diarrhoea, forgetfulness, depression, and breathlessness.\n\u2022 Weight changes \u2014 without trying to is a sign of eating less. Signs include clothes and rings becoming looser."},
+  {label:"Procedure \u2014 Assisting an Adult with Nutritional Intake",sectionRef:"Procedure \u2014 Assisting an Adult with Nutritional Intake",pages:"pp. 5\u20136",content:"\u2022 Following the five steps for good hand hygiene, carefully wash and dry your hands.\n\u2022 Review the Service User support plan.\n\u2022 Obtain the service user's participation and consent.\n\u2022 Ask the service user where they would like to eat their meal and ensure the service user's dignity is respected.\n\u2022 Pay attention to the service user's positioning encouraging them to sit in an upright position with their head slightly tilted forward/chin down.\n\u2022 Sit at or below eye level.\n\u2022 Use clean utensils or clean adapted utensils.\n\u2022 During the process, don't give too much food or give too fast at one time. Wait for the person to finish chewing and swallowing the food.\n\u2022 Remember to encourage the service user to take regular breaks to drink.\n\nAfter eating:\n\u2022 Check the service user's mouth for any food debris to prevent aspiration.\n\u2022 Encourage and support the service user to maintain good personal hygiene, rinse mouth, cleanse the dentures or perform oral hygiene.\n\u2022 Advise the service user to avoid lying down right after eating. Remain sitting in an upright position for at least 20\u201330 minutes to prevent aspiration."},
+  {label:"Procedure \u2014 Signs and Symptoms of Choking",sectionRef:"Procedure \u2014 Signs and Symptoms of Choking",pages:"p. 6",content:"Signs and symptoms of choking include:\n\u2022 Breathing difficulties or inability to speak.\n\u2022 Hands grasped around the neck.\n\u2022 Engorged face and neck veins.\n\u2022 Face or lips turning blue, loss of consciousness in severe cases.\n\nIf a service user is choking and you are trained in first aid or feel competent to do so:\n\u2022 Encourage the service user to cough.\n\u2022 Check the airway to observe for signs of obstruction.\n\u2022 Bend them forwards and give up to 5 backslaps between the shoulder blades to try and dislodge the blockage.\n\u2022 If they are still choking give up to 5 abdominal thrusts. Hold the service user around the waist area and pull inwards and upwards above their belly button.\n\u2022 If the service user is still choking dial 999 or 112.\n\nIf you are not competent in first aid dial 999 or 112 immediately. Regardless of whether the abdominal thrust is successful, the service user should still get immediate medical help."},
+  {label:"Procedure \u2014 Textured Modified Diets",sectionRef:"Procedure \u2014 Textured Modified Diets",pages:"pp. 6\u20137",content:"Textured modified foods and thickened liquids are prescribed following an assessment by the Speech and Language Specialist (SALT). The term to describe a swallowing difficulty is dysphagia.\n\nIf a service user has been prescribed a modified diet and thickened liquids the SALT will inform the service user which level they require (see Appendix 5, IDDSI levels). Full instructions regarding the diet and how to mix the thickened fluids will be in the service user's folder.\n\nIt is the Home Support Managers/Supervisor's responsibility to ensure that the home support worker is confident and competent to prepare the modified diet.\n\u2022 Prior to commencing the Home Support Worker is recommended to watch the Flow Test Method: www.iddsi.org/framework/drink-testing-methods/\n\u2022 The modified diet requirements and service user's choices are to be recorded in the Client's Home Support plan in One Touch by the Home Support Managers/Supervisor."},
+  {label:"Procedure \u2014 Supporting Service Users Living with Dementia",sectionRef:"Procedure \u2014 Supporting Service Users Living with Dementia",pages:"pp. 7\u20138",content:"Dementia results in a progressive decline in a range of functions including memory, communication skills and general skills to carry out daily living.\n\nFactors that can make it difficult for people with dementia to eat and drink:\n\u2022 Forgetting to eat or forgetting when last eaten.\n\u2022 Being less able to recognise when hungry, full or thirsty and how to communicate this.\n\u2022 Difficulty in identifying different foods.\n\u2022 Food preferences may change \u2014 they may crave sweet foods.\n\u2022 Cutlery may become difficult to use or forgotten how to be used.\n\u2022 Effects of medication which may cause drowsiness, taste or smell changes, dry mouth.\n\nSupporting service users living with dementia at mealtimes:\n\u2022 Check that the service user has their glasses, hearing aids and dentures in situ.\n\u2022 Before the person sits down for their meal, inquire about whether they need to use the bathroom.\n\u2022 Soft music has been shown to help, and support, a calm environment.\n\u2022 Crockery \u2014 contrasting bright, plain colours such as blue or red can help with food recognition and increase nutritional intake.\n\u2022 Lightweight plates with a broad rim and bowls with deep sides may also help with grip and independence.\n\u2022 Use of adapted cutlery where necessary and non-slip plain coloured place mats.\n\u2022 If a person would like assistance to eat, 'Hand over hand assistance' is the preferred method."},
+  {label:"Appendix 9 \u2014 MUST (Malnutrition Universal Screening Tool)",sectionRef:"Appendix 9 \u2014 MUST (Malnutrition Universal Screening Tool)",pages:"pp. 30\u201333",content:"The Malnutrition Universal Screening Tool (MUST) uses factors such as Body Mass Index (BMI), rate of weight loss and presence of acute disease factors to detect disease related malnutrition.\n\nStep 1 \u2014 BMI: Calculate BMI = weight(kg) divided by height(m) squared.\n\u2022 BMI greater than 20: Score 0\n\u2022 BMI 18.5\u201320: Score 1\n\u2022 BMI less than 18.5: Score 2\n\nStep 2 \u2014 Unplanned weight loss over 3\u20136 months:\n\u2022 Less than 5% weight loss: Score 0\n\u2022 5\u201310% weight loss: Score 1\n\u2022 More than 10% weight loss: Score 2\n\nStep 3 \u2014 Acute disease effect: If the patient is acutely ill and there has been or is unlikely to be no nutritional intake for more than 5 days: Score 2.\n\nStep 4 \u2014 Overall risk (add Steps 1+2+3):\n\u2022 Score 0 = Low Risk \u2192 Routine clinical care\n\u2022 Score 1 = Medium Risk \u2192 Observe\n\u2022 Score 2 or more = High Risk \u2192 Develop treatment pathway; refer to Dietitian."}
+ ],
+ references:["Carter, L. and Roe, A. (2019). Eating and drinking well in later life. London. Malnutrition Task Force.","Department of Health (2022). Nutrition screening and use of oral nutrition support for adult in the acute care setting. National Clinical Guideline No22. Dublin.","Food Safety Authority of Ireland (2022). Recommendations for a national food and nutrition policy for older people. Dublin.","Health Information and Quality Assurance (2013). Food and Nutrition. Regulatory Guidance for Residential Services for Older People. Dublin.","Irish Nutrition and Dietetic Institute (2016). Nutrition and Dementia. A practical guide when caring for a person with dementia. Dublin.","Welsh Assembly Government (2011). Nutrition in Community Settings. Cardiff."]
+},
+{id:"p08",num:"08",ref:"CL-10",rev:"Revision 3",effective:"25/05/2026",review:"25/05/2029",pages:"8",
+ author:"CareBright Support Managers / Supervisor",approvedBy:"Board of Directors",
+ title:"Medication Policy",
+ sections:[
+  {label:"Policy Statement",sectionRef:"Policy Statement",pages:"p. 3",content:"CareBright is committed to supporting service users in managing their own medications."},
+  {label:"Policy Aim",sectionRef:"Policy Aim",pages:"p. 3",content:"The aim of this policy is to detail and clarify the role and responsibility of Home Support Workers in relation to service users' medication."},
+  {label:"Glossary \u2014 Prompting, Assisting, Administration",sectionRef:"Glossary \u2014 Prompting, Assisting, Administration",pages:"pp. 3\u20134",content:"Prompting: Reminding a person of the time and asking if they have or are going to take their medicines. The person is still in control of their medicines and may decide not to take them or to take them later.\n\nAssisting: A person may be able to retain control of his or her medicines but needs assistance with simple mechanical tasks such as: Ordering/picking up repeat prescriptions; Collecting dispensed medicines from the pharmacy; Opening bottles or packaging at the request of the service user; Reading labels and checking the time at the request of the service user.\n\nAdministration: If a person cannot take responsibility for managing their medication, a nominated other takes over the responsibility. Home Support Workers are NOT authorised to administer medications to service users.\n\nPRN (Pro Re Nata) Medications: PRN medications are prescribed medications not prescheduled to specific administration or prompting times. The Home Support Worker is NOT permitted to prompt PRN medications.\n\nCovert Administration: Medicines given in a disguised form without the knowledge or consent of the person receiving them. This is NOT permitted.\n\nHome Support Service staff are NOT permitted to carry out or assist with: Administering injections or suppositories; Diabetes Management (blood glucose procedures or insulin); Use of Transdermal Patches; Administering Eye Drops; Performing medicated related Dressings; Catheter Care (bladder washouts); Administering Nebulizer Medication to the chamber; Artificial nutrition (NasoGastric or PEG nutrition). Exceptions may apply with specific training and documented approval from Home Support Managers/Supervisor and Multidisciplinary teams."},
+  {label:"Procedure \u2014 Prompting of Prescribed Medications",sectionRef:"Procedure \u2014 Prompting of Prescribed Medications",pages:"pp. 5\u20136",content:"Home Support Workers may NOT:\n\u2022 Place medication in a service user's hands or mouth.\n\u2022 Carry out eye drops/ear drop administration.\n\u2022 Crush, cut, open, or make any modifications to medications.\n\u2022 Conceal any medications in foods.\n\u2022 Assist with reminders for herbal remedies as some herbal tablets/liquids may react with prescribed medication.\n\nIf specified in the service user's Home Support Plan the Home Support Worker will prompt the service user to take their medication by verbally reminding them.\n\nIf specified, Home Support Workers may assist with the opening of blister pack or medicine bottles for the service user.\n\nHome Support Workers must wear disposable gloves when applying topical cream/gel to the skin, and perform hand hygiene prior and after. Home Support Workers must record any creams/gels applied under One Touch notes section."},
+  {label:"Procedure \u2014 Missed Medication",sectionRef:"Procedure \u2014 Missed Medication",pages:"p. 6",content:"If you notice any missed medication, inform the service user that they have missed a medication and adhere to the following procedure:\n\u2022 Inform your Home Support Managers/Supervisor immediately.\n\u2022 Contact and inform next of kin or designated person as detailed in the service user's Home Support Plan if consented.\n\u2022 If you cannot contact the above, advise the service user to contact their GP or Public Health Nurse (PHN).\n\u2022 Record all incidents of missed medication on One Touch and document follow-up actions taken.\n\u2022 Complete an incident/accident form.\n\u2022 If you have an immediate concern, contact the emergency services and follow their instructions.\n\nNote: The same procedure applies for: Refusal of Medication; Finding Medications in the Service User's Home; and Service User Error in Consumption of Medication."},
+  {label:"Procedure \u2014 Storage, Disposal & Loss/Theft",sectionRef:"Procedure \u2014 Storage, Disposal & Loss/Theft",pages:"p. 7",content:"Storage: In some circumstances Home Support Workers will support the service user with the safe storage of medicines \u2014 this will be agreed with the service user and documented in the Home Support Plan.\n\nDisposal: To ensure safe disposal of medicines they should be returned to the issuing pharmacy. This must be agreed with the service user, next of kin, designated person, nominated other and the Home Support Managers/Supervisor, and documented in the service user's record.\n\nLoss/Theft: Any suspected loss or theft of medication must be reported immediately to the Home Support Managers/Supervisor and an incident form completed."}
+ ],
+ references:["HSE, (2018), Guidance on Risk and Incident Management","HSE, (2021), National Framework for Medicines Management in Disability","NMBI Guidance for Registered Nurses and Midwives on Medication Administration (2020)","National Institute Clinical Excellence (NICE, 2017) Managing medicines for adults receiving social care in the community.","Assisted Decision Making (Capacity) Act 2015 (Ireland)","Data Protection Act 2018","Misuse of Drugs Regulations 2017 (Ireland)","Safety, Health and Welfare at Work Act 2005 (Ireland)","The Nurses Act (2011)"]
+},
+{id:"p09",num:"09",ref:"CL-9",rev:"Revision 2",effective:"25/05/2026",review:"25/05/2029",pages:"6",
+ author:"CareBright Support Managers / Supervisor",approvedBy:"Board of Directors",
+ title:"Intoxicants Policy",
+ sections:[
+  {label:"Policy Statement",sectionRef:"Policy Statement",pages:"p. 3",content:"CareBright recognizes the desirability of promoting the health and wellbeing of its employees by encouraging a healthy lifestyle through preventing the development of alcohol and other drug related problems and by offering assistance to its employees to overcome problems caused by alcohol or drug misuse.\n\nCompliance with this intoxicants policy is paramount for the maintenance of the health and wellbeing of both Service Users and all CareBright staff. CareBright adopt a zero tolerance for any of its staff to be under the influence of intoxicants while attending work."},
+  {label:"Policy Aim",sectionRef:"Policy Aim",pages:"p. 3",content:"The aim of this policy is to ensure that all employees are aware of the dangers attending work while under the influence of alcohol or substances endangers service users and fellow staff.\n\nCareBright shall facilitate any employee who is in need of assistance, to seek help voluntarily from alcohol and substance abuse support organizations. This may be accessed through the Employee Assistance Programme provided free of charge by CareBright."},
+  {label:"Procedure \u2014 Responsibility & Intoxicants at Work",sectionRef:"Procedure \u2014 Responsibility & Intoxicants at Work",pages:"p. 4",content:"Each individual staff member has a personal responsibility to ensure that they are not under the influence of alcohol or drugs to such an extent that it will impair their ability to perform their duties when they arrive for work. It is also a legal duty under the Safety Health and Welfare at Work Act, 2005.\n\nIt is considered a serious breach of company policy for any individual to be under the influence of any intoxicant.\n\u2022 CareBright does not permit the possession, or use of any intoxicant on company property. CareBright regards any breach of this rule as an issue of gross misconduct.\n\u2022 This rule does not apply to over-the-counter medication.\n\u2022 Employees taking prescribed drugs should establish if the drugs might adversely affect their work and safety and inform their Home Support Manager/Supervisor.\n\u2022 The company will treat any medical information in strict confidence."},
+  {label:"Procedure \u2014 Addiction",sectionRef:"Procedure \u2014 Addiction",pages:"pp. 4\u20135",content:"\u2022 Alcoholism is recognized as a disability for the purpose of the Employment Equality Acts. Employees suffering from a disability will not be discriminated against on the basis of their illness.\n\u2022 CareBright staff that have an alcohol or drug addiction will be actively encouraged to avail of professional assistance.\n\u2022 Where the employee does not accept that there is an alcohol and/or substance abuse problem, and or rejects the offer of referral, the issues shall be addressed via the Disciplinary Procedure.\n\u2022 If a Home Support Manager/Supervisor deems an employee to be unsafe for whatever reason, it is essential that they disallow the employee to engage in their work and send the employee home immediately.\n\u2022 Recurring incidents, involving breach of this policy by the same staff member should invoke serious disciplinary action."},
+  {label:"Procedure \u2014 Reporting Illegal Activity",sectionRef:"Procedure \u2014 Reporting Illegal Activity",pages:"p. 5",content:"The sale, use, purchase, transfer or possession of an illegal drug is illegal under Irish law. CareBright having taken immediate steps in line with disciplinary procedures will report information concerning possession, distribution or use of any illegal drugs to An Garda Siochana and will turn over any substances found to the custody of the guards."},
+  {label:"Procedure \u2014 Search for Intoxicants",sectionRef:"Procedure \u2014 Search for Intoxicants",pages:"p. 5",content:"As part of the company's security measures, search procedures under reasonable cause may be carried out. Gaining consent, all employees will be expected to cooperate as a condition of continued employment with searches to include personal vehicles on company property, purses, clothing or any other personal property whereby the company may have reasonable suspicions that the employee may have drink or drugs in their possession."}
+ ],
+ references:["Safety Health and Welfare at Work Act, 2005. Government Publications Dublin.","Safety, Health and Welfare at Work (General Application) Regulations 2007\u20132020."]
+},
+{id:"p10",num:"10",ref:"CL-11",rev:"Revision 2",effective:"25/05/2026",review:"25/05/2029",pages:"9",
+ author:"CareBright Home Support Managers/Supervisors",approvedBy:"Board of Directors",
+ title:"Oxygen and Dehumidifier Equipment in the Home",
+ sections:[
+  {label:"Policy Statement",sectionRef:"Policy Statement",pages:"p. 1",content:"Compliance with prescribed Oxygen and Nebuliser medications in the home is important for the maintenance of the health and wellbeing of the individual for whom such therapy is prescribed.\n\nCareBright is committed to facilitating our clients in managing their own Oxygen and Nebuliser therapies and the management of tubing, masks and water for humidifier. Where this is not possible CareBright care staff will offer appropriate support in line with best practice."},
+  {label:"Procedure \u2014 Reasons for Oxygen Therapy in the Home",sectionRef:"Procedure \u2014 Reasons for Oxygen Therapy in the Home",pages:"p. 3",content:"Oxygen therapy can help people with a range of health conditions including:\n\u2022 Chronic obstructive airways disease (COPD)\n\u2022 Severe long-term Asthma\n\u2022 Cystic Fibrosis\n\u2022 Pulmonary Hypertension\n\u2022 Obstructive sleep apnoea\n\u2022 Diseases of the nerves and muscles or ribcage\n\u2022 Heart failure\n\nDifferent types of home oxygen: Compressed oxygen cylinders; Liquid oxygen in cylinders; or an Oxygen concentrator machine which extracts oxygen from the air."},
+  {label:"Procedure \u2014 Safety",sectionRef:"Procedure \u2014 Safety",pages:"p. 4",content:"\u2022 Oxygen is a fire hazard. The service user must not smoke or allow anyone else to smoke while oxygen is in use.\n\u2022 The service user should keep away from flammable liquids while using oxygen \u2014 these include alcohol gel, cleaning fluid or aerosols.\n\u2022 The service user must keep oxygen at least six feet away from flames or heat sources.\n\u2022 The service user must keep oxygen cylinders upright to avoid them getting damaged.\n\u2022 The Home support worker should NOT adjust the settings of the oxygen therapy \u2014 this setting should be noted on the support plan.\n\u2022 The emergency number for the oxygen therapy supplier should be on display in a prominent location.\n\u2022 There should be a constant flow working when machine is in operation.\n\u2022 All appliances that could create a spark in the room with the oxygen unit (such as hair dryers or electric razors) should not be used.\n\u2022 The Home support worker should request that there is no smoking or Vaping in the room while the service user is inhaling oxygen."},
+  {label:"Procedure \u2014 Skin Care During Oxygen Therapy",sectionRef:"Procedure \u2014 Skin Care During Oxygen Therapy",pages:"p. 5",content:"Skin Care is important during the use of oxygen therapy. The oxygen tubing may irritate the skin behind the ears and inside the nostrils.\n\nThe care worker may assist with relieving this irritation in line with agreed support plan:\n\u2022 Use normal saline spray or water-soluble jelly, such as KY Jelly, to moisten the inside of the service user's nose.\n\u2022 Avoid petroleum-based products, such as Vaseline. Petroleum products will support burning if a fire occurs.\n\u2022 If the Service user has skin irritation in the nose/ears areas, they need to be reviewed by the PHN for monitoring.\n\nThe Home support worker should document details in the Support plan and inform the Home Support Manager/Supervisor of any concerns in the service user's skin condition and/or equipment."},
+  {label:"Procedure \u2014 Storage of Oxygen Equipment",sectionRef:"Procedure \u2014 Storage of Oxygen Equipment",pages:"pp. 5\u20136",content:"\u2022 Oxygen containers are stored in a secure upright position in an open and well-ventilated area.\n\u2022 Paper, fabric, or plastic must not be stored near oxygen units.\n\u2022 The care worker should look out for kinks in the oxygen tubing.\n\u2022 Service users and their families should be advised regularly to check that smoke detectors are working and that fire extinguishers are easy to reach and not outdated.\n\u2022 Keep oxygen units and tubing at least five feet away from any source of heat, such as open flames, stoves, space heaters, or candles.\n\u2022 Do not use flammable products around oxygen, such as aerosols and cleaning products.\n\u2022 The Home Support Manager/Supervisor should enquire if the service user tests the alarm system on the oxygen concentrator regularly and should record same in the support plan."}
+ ],
+ references:["NHS Primary Care Commissioning (2011) Home Oxygen Service \u2013 Assessment and Review \u2013 Good Practice Guide.","NHS NICE COPD guidelines 2004.","HSE COVID-19 Prevention.","HSE cough and Sneeze Etiquette.","HSPC Guidance on Aerosol Generating Procedures.","BOC Health Care. 1800 220202."]
+},
+{id:"p11",num:"11",ref:"CL-15",rev:"Revision 3",effective:"25/05/2026",review:"25/05/2029",pages:"15",
+ author:"CareBright Support Managers / Supervisor",approvedBy:"Board of Directors",
+ title:"Pressure Ulcer and Skin Integrity Policy",
+ sections:[
+  {label:"Policy Statement",sectionRef:"Policy Statement",pages:"p. 3",content:"This policy provides direction and a standardised practice for all health support workers in the prevention and management of pressure ulcers. It will clarify accountability and responsibilities with key principles for all staff to follow in line with best practice."},
+  {label:"Policy Aim",sectionRef:"Policy Aim",pages:"p. 3",content:"The purpose of this policy is to:\n\u2022 Maintain the integrity of the service user's skin, a significant factor in health and wellbeing by implementing best practice.\n\u2022 Minimise the risks and prevent the occurrence of skin breakdown.\n\u2022 Provide for early detection and intervention of all skin breakdown.\n\u2022 Inform all home support workers and management of guidelines and procedures in the event of a service user at risk of developing a pressure ulcer or when a service user has an existing ulcer."},
+  {label:"Pressure Ulcer Staging",sectionRef:"Pressure Ulcer Staging",pages:"pp. 4\u20135",content:"Stage 1: Non-blanching erythema of intact skin. Intact skin with non-blanching erythema of a localized area usually over a bony prominence. Skin discoloration, warmth, pain, oedema and hardness.\n\nStage 2: Partial thickness skin loss or blister. Partial thickness loss of dermis presenting as a shallow open ulcer with red or pink wound bed without slough. May present as an intact/open or ruptured serum-filled blister.\n\nStage 3: Full thickness skin loss. Subcutaneous fat may be visible but tendon/bone/muscle not visible. Slough may be visible but does not obscure the depth of tissue loss. May include tunnelling or undermining.\n\nStage 4: Full thickness skin loss with exposed bone/tendon or muscle. Slough/eschar may be present. Often includes undermining/tunnelling. Exposed bone/tendon is visible or directly palpable."},
+  {label:"Risk Factors & Most Susceptible Body Areas",sectionRef:"Risk Factors & Most Susceptible Body Areas",pages:"pp. 5\u20136",content:"Conditions/situations that may predispose a service user to developing a pressure sore:\n\u2022 Problems with movement \u2014 arthritis, long-term illness, or unconsciousness.\n\u2022 Problems with sensitivity to pain or discomfort \u2014 diabetes, stroke, paralysis.\n\u2022 Poor circulation \u2014 vascular disease or heavy smoking.\n\u2022 Moist skin \u2014 incontinence, sweat or a weeping wound.\n\u2022 History of pressure ulcers \u2014 scar tissue forms and may be compromised.\n\u2022 Inadequate diet or fluid intake \u2014 malnourishment and dehydration.\n\u2022 Age \u2014 older person's skin becomes less resistant.\n\nMost susceptible body areas: Back of the head, Ear, Breastbone, Spine, Ribs, Elbow, Sacrum, Hip, Pelvis, Knees, Ankles, Heels, Toes, Fingers."},
+  {label:"SSKIN Bundle Prevention Tool",sectionRef:"SSKIN Bundle Prevention Tool",pages:"pp. 9\u201310",content:"The SSKIN Care Plan is used for the purpose of pressure ulcer prevention. It focuses on 5 important interventions:\n\nSkin (S): Are there any signs of pressure damage or redness to the skin, localised pain? Inspect under medical devices. React to red.\n\nSurface (S): Assess level of mobility and inactivity, size and weight of the person. Is there a need for special equipment? Is it working properly and being used correctly?\n\nKeep moving (K): Repositioning is one of the most important components in the prevention of skin damage. Changing position every 2 hours is recommended in reducing tissue damage.\n\nIncontinence (I): It is vital that all skin areas in contact with moisture are cleaned and dried properly. Incontinence Associated Dermatitis (IAD) can occur when there is prolonged exposure to urine or stool.\n\nNutrition (N): Poor and inadequate nutrition will increase the risk of pressure ulcer development and subsequent wound healing. Dehydration is a common contribution to those at risk of pressure ulcers."},
+  {label:"Procedure \u2014 Signs of Pressure Ulcers",sectionRef:"Procedure \u2014 Signs of Pressure Ulcers",pages:"p. 7",content:"Some signs that may indicate risk of pressure sores forming include the following:\n\u2022 Swollen skin over bony points\n\u2022 Warm areas of the skin\n\u2022 Hard areas of skin\n\u2022 Cracks, calluses or wrinkles\n\u2022 Dry patches\n\u2022 Shiny areas of skin\n\u2022 Blisters\n\u2022 Swelling\n\u2022 Red, warm areas\n\u2022 Purplish/bluish areas"},
+  {label:"Procedure \u2014 Risk Assessment & Prevention Steps",sectionRef:"Procedure \u2014 Risk Assessment & Prevention Steps",pages:"pp. 7\u20138",content:"\u2022 Ensure the service user's support plan reflects the specific actions needed where a risk has been identified.\n\u2022 Where the service user is at risk a referral for professional assessment will be completed to GP, Physio, OT, and Public Health Nurse/Community Nurse.\n\u2022 Support the service user to position themselves safely and correctly according to their needs.\n\u2022 Ensure the service user's seating is appropriate for their needs.\n\u2022 Ensure that the existing bed is meeting their needs and the linen is wrinkle free.\n\u2022 Do not tuck blankets/sheets in too tight as this can reduce circulation.\n\u2022 Encourage the service user to alter their position regularly when seated or in bed.\n\u2022 Encourage the service user to have a balanced diet and plenty of fluids.\n\u2022 Support the service user in maintaining their personal hygiene, while inspecting the skin for signs of any changes.\n\u2022 Report any concerns, unusual observations to the Home Support Manager/Supervisor immediately and document on the One Touch system.\n\nNote: Home Support Workers are NOT permitted to apply or remove dressings. In the event that an existing dressing needs attention, the home support worker must contact their Home Support Managers/Supervisor for guidance."}
+ ],
+ references:["Moore Z, Cowman S. Repositioning, and pressure ulcer prevention in the seated patient. Wounds UK. 2011.","NPUAP, EPUAP & PPPIA. Prevention and treatment of pressure ulcers a quick reference guide. 2014.","HSE Wound Management Guidelines (2018).","National HSE Open Disclosure Guidelines.","HSE Patient Safety Strategy (2019\u20132024).","Moore Z, wound cleansing for pressure Ulcers. 2004.","Pressure Ulcers to Zero (PUTZ) Available at: https://www.hse.ie"]
+},
+{id:"p12",num:"12",ref:"CL-5",rev:"Revision 3",effective:"25/05/2026",review:"25/05/2029",pages:"41",
+ author:"CareBright Support Managers / Supervisor",approvedBy:"Board of Directors",
+ title:"Infection Prevention and Control Policy",
+ sections:[
+  {label:"Policy Statement",sectionRef:"Policy Statement",pages:"p. 4",content:"In CareBright we are committed to providing a safe working environment for service users, home support workers and Home Support staff and acknowledge infection prevention and control as a key component."},
+  {label:"Policy Aim",sectionRef:"Policy Aim",pages:"p. 4",content:"\u2022 To guide all CareBright Home Support staff on best practice in the prevention and control of infection.\n\u2022 To reduce the risk of healthcare associated infections.\n\u2022 To identify the procedure to be followed in the event of an infection outbreak."},
+  {label:"Procedure \u2014 Standard Precautions",sectionRef:"Procedure \u2014 Standard Precautions",pages:"p. 6",content:"Standard Precautions are a group of routine work practices required for a basic level of infection prevention and control. They have been designed to reduce the risk of cross infection from both recognized and unrecognized sources of infection.\n\nStandard Precautions apply to situations where there is a risk of contact with:\n\u2022 Blood\n\u2022 All body fluids, secretions and excretions (except sweat), regardless of whether or not they contain visible blood\n\u2022 Non-intact skin\n\u2022 Mucous membranes\n\nStandard Precautions should be applied by ALL staff for the care of ALL service users ALL the time.\n\nStandard precautions include: Hand Hygiene, Personal Protective Equipment, Respiratory Hygiene and Cough Etiquette, Safe Use and Disposal of Sharps, Management of Blood and/or Body Fluid Spillage, Management of Laundry and Linen, Environmental Hygiene, Client Care Equipment and Medical Devices."},
+  {label:"Procedure \u2014 Hand Hygiene",sectionRef:"Procedure \u2014 Hand Hygiene",pages:"pp. 6\u201310",content:"Hand Hygiene is the single most important measure in preventing and reducing the risk of infection.\n\nPreparation:\n\u2022 All cuts and abrasions must be covered with a waterproof dressing.\n\u2022 Use warm water and pat hands dry rather than rubbing them.\n\u2022 Restrict jewellery to a single plain band.\n\u2022 Keep fingernails short, smooth, clean and free of nail varnish and nail enhancements (gel nails and false nails).\n\u2022 Shirts and uniforms should have short or turned up sleeves (bare wrists).\n\nWhen to carry out hand hygiene:\n\u2022 Before starting work\n\u2022 Before personal care/intimate care activities with each client\n\u2022 Before handling any medical devices e.g. urinary catheters\n\u2022 Before eating, drinking, or assisting a client with food\n\u2022 After handling contaminated items such as dressings, used incontinence wear\n\u2022 After removing protective clothing e.g. gloves\n\u2022 After using the toilet, nose blowing, covering a sneeze, or assisting a client with these activities\n\u2022 After cleaning duties, handling waste and waste bins\n\u2022 After finishing work\n\nHand Hygiene Products:\n\u2022 Liquid soap and water must be used when hands are visibly soiled or when caring for service users with diarrhoea and/or vomiting illness.\n\u2022 Alcohol Hand Rub (AHR) is the preferred method for hand hygiene in all clinical areas \u2014 should only be used on visibly clean hands.\n\u2022 IMPORTANT: AHR is NOT effective against C. difficile spores \u2014 liquid soap and water must be used.\n\u2022 In a service user's home, HSWs will be provided with liquid soap, AHR and paper towels. AHR must be carried by HCAs at all times."},
+  {label:"Procedure \u2014 Personal Protective Equipment (PPE)",sectionRef:"Procedure \u2014 Personal Protective Equipment (PPE)",pages:"pp. 10\u201312",content:"General requirement for wearing PPE: Staff should wear protective clothing when there is a risk of contact with blood, body fluids, secretions, and excretions or infection risk.\n\nGloves:\n\u2022 Gloves reduce the risk of contamination but do not eliminate it \u2014 gloves are not a substitute for hand hygiene.\n\u2022 Gloves should be worn for all activities with risk of exposure to blood, body fluids, secretions (except sweat) and excretions.\n\u2022 Gloves should NOT be worn where there is no risk of exposure \u2014 e.g. assisting a client to mobilise, dress or wash, or for administrative tasks.\n\u2022 Gloves must be single use, well fitting, removed after each episode of care, and discarded correctly.\n\nAprons/Gowns:\n\u2022 Disposable plastic aprons should be worn when clothing or uniforms may become contaminated with blood, body fluids, secretions or excretions.\n\u2022 Aprons and gowns are single use.\n\nPutting on PPE order: Apron or Gown \u2192 Fluid Repellent Face Mask \u2192 Eye Protection \u2192 Gloves.\n\nRemoving PPE order: Gloves (perform hand hygiene) \u2192 Eye Protection \u2192 Apron or Gown \u2192 Fluid Repellent Surgical Masks. Always perform hand hygiene after removing PPE."},
+  {label:"Procedure \u2014 Blood & Body Fluid Spillage",sectionRef:"Procedure \u2014 Blood & Body Fluid Spillage",pages:"pp. 13\u201314",content:"Procedure for managing a blood spillage:\n\u2022 Blood and body fluid spillages should be dealt with immediately or as soon as it is safe to do so.\n\u2022 Care should be taken if there are sharps present \u2014 sharps should first be disposed of appropriately.\n\u2022 Cover with disposable paper towels. Remove the sodden material and dispose as per waste policy.\n\u2022 Clean area with detergent and warm water.\n\u2022 Disinfect using a chlorine releasing solution of 1,000ppm. Alternatively use a low concentration of household bleach: Milton Sterilising Fluids (2%) 50mls mixed with 1 litre of water, or Domestos (4%) 25mls mixed with 1 litre of water.\n\u2022 Dispose of protective clothing as per waste policy. Perform hand hygiene.\n\nProcedure for body fluid spillage (faeces, vomit, urine): Wear appropriate PPE. Cover with disposable paper towels. Remove sodden material and dispose. Clean area with detergent and warm water. Disinfect as above. Dispose of protective clothing. Perform hand hygiene."},
+  {label:"Procedure \u2014 Blood/Body Fluid Exposures",sectionRef:"Procedure \u2014 Blood/Body Fluid Exposures",pages:"pp. 14\u201315",content:"Such exposure includes: Sharps/needle stick injuries from contaminated sharps or needles; Contamination of abrasions or rashes with blood or body fluids; Human scratches/bites causing a break in the skin; Splashes of blood/body fluids onto mucous membranes.\n\nProcedure:\n\u2022 Bleeding from the wound should be encouraged immediately.\n\u2022 The wound should be washed thoroughly with running water and soap. Do not scrub or use a nailbrush.\n\u2022 The wound should be covered with a waterproof dressing. Skin, eyes or mouth should be washed out immediately with copious amounts of water.\n\u2022 Report the exposure incident immediately to your Care Manager/Supervisor. An incident report form must be completed.\n\u2022 The person who was exposed should be referred to either his/her general practitioner or attend a hospital Emergency Department immediately."},
+  {label:"Procedure \u2014 Outbreak Management",sectionRef:"Procedure \u2014 Outbreak Management",pages:"pp. 16\u201317",content:"An outbreak may be defined as: Two or more linked cases of the same illness; or the situation where the observed number of cases exceeds the expected number; or a single case of disease caused by a significant pathogen e.g. diphtheria.\n\n\u2022 Where an outbreak or suspected outbreak occurs, the Home Support Care Manager/Supervisor and all appropriate Allied Health Professionals shall be informed and convene a meeting urgently to implement required interventions.\n\u2022 The Home Support Care Manager/Supervisor shall develop a clear, documented operational plan including monitoring mechanisms for managing and containing the outbreak.\n\u2022 All service users and staff impacted by an outbreak must be communicated to in a timely and effective manner.\n\u2022 The outbreak must be reported to the Health Protection Surveillance Centre, Tel: 061 483337.\n\u2022 If a member of staff is suffering from vomiting or/and diarrhoea the staff member cannot return to work until they have been symptom free for 48 hours."},
+  {label:"Procedure \u2014 Clostridioides difficile (C. difficile)",sectionRef:"Procedure \u2014 Clostridioides difficile (C. difficile)",pages:"pp. 18\u201319",content:"Clostridioides difficile (C. difficile) is a bacterium which produces hardy spores that are resistant to air drying and heat. Spores can survive for months in the environment.\n\nSymptoms: Explosive, foul-smelling watery diarrhoea which may contain blood or mucus; Abdominal pain and fever; Dehydration.\n\nPrecautions:\n\u2022 As hand sanitiser is NOT effective, hands MUST be washed with soap and water.\n\u2022 The service user should, where possible, have a shower or bath daily.\n\u2022 Standard infection control precautions and contact-based precautions must be applied until the service user has been symptom free for 48 hours.\n\u2022 Encourage service users to close the toilet seat lid before flushing the toilet.\n\u2022 After assisting service users to use toilets or commodes, all surfaces including assistance rails and toilet seat should be cleaned and disinfected after each use.\n\u2022 Surfaces must be disinfected with a sporicidal product e.g. 1,000ppm chlorine-based solution: 10ml household bleach in 1 litre of cold water. A fresh solution must be made up every 24 hours.\n\u2022 IMPORTANT: Household cleaning products containing bleach (e.g. Flash spray with bleach) are unsuitable as they do not contain the correct strength of bleach to kill C. difficile spores."},
+  {label:"Procedure \u2014 Scabies",sectionRef:"Procedure \u2014 Scabies",pages:"pp. 19\u201320",content:"Scabies is an easily spread skin condition caused by tiny mites which burrow into the skin. Scabies is passed from person to person by skin-to-skin contact.\n\nSymptoms:\n\u2022 Intense itching, especially at night.\n\u2022 The rash usually spreads across the whole body.\n\u2022 The rash first appears as silvery lines with a dot at one end, eventually turning into tiny red spots (often starting between the fingers).\n\nIn a Home Support setting:\n\u2022 If scabies is suspected the HSW should contact their Home Support manager immediately.\n\u2022 All bedding and clothing in the house will need to be washed at 50 degrees Celsius or higher on the first day of treatment.\n\u2022 If clothing cannot be washed, place in a sealed bag for 3 days until the mites die.\n\u2022 HSW will be advised to wear gloves and an apron while attending to personal care.\n\u2022 After the first day of treatment the person is no longer infectious, but washing of all clothing and bedding needs to be completed to stop re-infection."},
+  {label:"Mandatory Training Requirements",sectionRef:"Mandatory Training Requirements",pages:"p. 20",content:"Mandatory Training at Induction for all staff:\n\u2022 AMRIC Basics of Infection Prevention and Control\n\u2022 AMRIC Hand Hygiene\n\nAdditional Mandatory Training for any Home Support Staff who has contact with Service Users:\n\u2022 AMRIC Basics of Infection Prevention and Control\n\u2022 AMRIC Standard and Transmission based precautions\n\u2022 AMRIC Hand Hygiene\n\u2022 Donning and doffing PPE in a community healthcare setting"}
+ ],
+ references:["Damani, N. (2019) Manual of Infection Prevention and Control Theory and Practice, 2nd ed. Oxford: Oxford University Press.","Health Service Executive. (2022) Community Infection Prevention & Control Manual. Dublin: Health Service Executive.","Health Information and Quality Authority (2018) National Standards for infection prevention and control in community services.","World Health Organisation (2009) Guidelines on hand hygiene in healthcare. Geneva: World Health Organisation.","Health Protection Surveillance Centre. Notifiable diseases. Available: hpsc.ie","Health Protection and Surveillance Centre, (2023) Interim Case definition for Covid-19."]
+}
+];
+
+// ── NAV ──
+var navList = document.getElementById('navList');
+policies.forEach(function(p){
+  var d = document.createElement('div');
+  d.className = 'policy-nav-item'; d.dataset.id = p.id;
+  d.innerHTML = '<span class="policy-num">'+p.num+'</span><div><span class="policy-nav-label">'+esc(p.title)+'</span><span class="policy-nav-ref">'+p.ref+' &middot; '+p.pages+' pp</span></div>';
+  d.addEventListener('click', function(){ var el=document.getElementById(p.id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); openCard(p.id); });
+  navList.appendChild(d);
+});
+
+// ── BUILD CARDS ──
+function buildCard(p,q){
+  var sectHtml = p.sections.map(function(s,i){
+    var cid = p.id+'-c'+i;
+    var citation = 'CareBright '+p.title+', '+s.sectionRef+', '+s.pages;
+    return '<div class="policy-section">'+
+      '<div class="section-top">'+
+        '<div class="section-label-block">'+
+          '<span class="section-label">'+hlText(s.label,q)+'</span>'+
+          '<span class="cite-pill">'+esc(citation)+'</span>'+
+        '</div>'+
+        '<div class="btn-group">'+
+        '<button class="copy-btn" onclick="copySection(this)" data-cid="'+cid+'" data-title="'+esc(p.title)+'" data-secref="'+esc(s.sectionRef)+'" data-pages="'+esc(s.pages)+'">'+
+          COPY_ICON+' Copy</button>'+
+        '<button class="copy-btn" onclick="addToTray(this)" data-title="'+esc(p.title)+'" data-secref="'+esc(s.sectionRef)+'" data-pages="'+esc(s.pages)+'" style="color:#4A6CF7;border-color:#C7D2FE;background:#EEF2FF;">'+
+          ADD_ICON+' Ref</button>'+
+        '</div>'+
+      '</div>'+
+      '<div class="section-content" id="'+cid+'">'+formatContent(s.content,q)+'</div>'+
+    '</div>';
+  }).join('');
+
+  var refId = p.id+'-refs';
+  var refHtml = p.references.map(function(r){ return '<li>'+hlText(r,q)+'</li>'; }).join('');
+
+  return '<div class="policy-card" id="'+p.id+'">'+
+    '<div class="card-header" onclick="toggleCard(\''+p.id+'\')">'+
+      '<span class="card-num-badge">'+p.num+'</span>'+
+      '<div class="card-title-block">'+
+        '<div class="card-title">'+hlText(p.title,q)+'</div>'+
+        '<div class="card-meta">'+
+          '<span class="meta-tag meta-ref">'+p.ref+'</span>'+
+          '<span class="meta-tag meta-rev">'+esc(p.rev)+'</span>'+
+          '<span class="meta-tag meta-date">Effective '+esc(p.effective)+'</span>'+
+          '<span class="meta-tag meta-pages">'+p.pages+' pages</span>'+
+        '</div>'+
+        '<div class="card-byline">Author: '+esc(p.author)+' &nbsp;&middot;&nbsp; Approved by: '+esc(p.approvedBy)+' &nbsp;&middot;&nbsp; Review: '+esc(p.review)+'</div>'+
+      '</div>'+
+      '<span class="card-chevron" id="chev-'+p.id+'">&#9662;</span>'+
+    '</div>'+
+    '<div class="card-body" id="body-'+p.id+'">'+
+      sectHtml+
+      '<div class="references-section">'+
+        '<div class="ref-top">'+
+          '<span class="ref-title">References &amp; Legislative Framework</span>'+
+          '<button class="copy-btn" onclick="copySection(this)" data-cid="'+refId+'" data-title="'+esc(p.title)+'" data-secref="References &amp; Legislative Framework" data-pages="&mdash;">'+COPY_ICON+' Copy</button>'+
+        '</div>'+
+        '<ul class="ref-list" id="'+refId+'">'+refHtml+'</ul>'+
+      '</div>'+
+    '</div>'+
+  '</div>';
+}
+
+// ── CARD STATE ──
+var openCards = {};
+function toggleCard(id){
+  var body=document.getElementById('body-'+id);
+  var chev=document.getElementById('chev-'+id);
+  var hdr=body&&body.previousElementSibling;
+  if(!body) return;
+  var isOpen=body.classList.contains('open');
+  body.classList.toggle('open',!isOpen);
+  if(chev) chev.classList.toggle('open',!isOpen);
+  if(hdr)  hdr.classList.toggle('open',!isOpen);
+  if(isOpen){delete openCards[id];}else{openCards[id]=true;}
+  document.querySelectorAll('.policy-nav-item').forEach(function(n){ if(n.dataset.id===id) n.classList.toggle('active',!isOpen); });
+}
+function openCard(id){
+  var body=document.getElementById('body-'+id);
+  var chev=document.getElementById('chev-'+id);
+  var hdr=body&&body.previousElementSibling;
+  if(!body||body.classList.contains('open')) return;
+  body.classList.add('open'); if(chev) chev.classList.add('open'); if(hdr) hdr.classList.add('open');
+  openCards[id]=true;
+  document.querySelectorAll('.policy-nav-item').forEach(function(n){ if(n.dataset.id===id) n.classList.add('active'); });
+}
+
+// ── RENDER & SEARCH ──
+var policyList=document.getElementById('policyList');
+var noResults=document.getElementById('noResults');
+var resultsBanner=document.getElementById('resultsBanner');
+var searchInput=document.getElementById('searchInput');
+var searchClear=document.getElementById('searchClear');
+var searchHint=document.getElementById('searchHint');
+
+function renderCards(list,q){
+  policyList.innerHTML=list.map(function(p){return buildCard(p,q);}).join('');
+  Object.keys(openCards).forEach(function(id){
+    var body=document.getElementById('body-'+id);
+    var chev=document.getElementById('chev-'+id);
+    var hdr=body&&body.previousElementSibling;
+    if(body){body.classList.add('open');}
+    if(chev){chev.classList.add('open');}
+    if(hdr){hdr.classList.add('open');}
+  });
+}
+function filterPolicies(q){
+  if(!q) return policies;
+  var lq=q.toLowerCase();
+  return policies.filter(function(p){
+    var hay=[p.title,p.ref,p.author,p.approvedBy]
+      .concat(p.sections.map(function(s){return s.label+' '+s.sectionRef+' '+s.content;}))
+      .concat(p.references).join(' ').toLowerCase();
+    return hay.indexOf(lq)!==-1;
+  });
+}
+var timer;
+searchInput.addEventListener('input',function(){
+  clearTimeout(timer);
+  timer=setTimeout(function(){
+    var q=searchInput.value.trim();
+    searchClear.style.display=q?'block':'none';
+    searchHint.style.display=q?'none':'block';
+    var matched=filterPolicies(q);
+    if(q){matched.forEach(function(p){openCards[p.id]=true;});}
+    if(!q){renderCards(policies,'');resultsBanner.style.display='none';noResults.style.display='none';}
+    else if(matched.length===0){policyList.innerHTML='';noResults.style.display='block';resultsBanner.style.display='none';}
+    else{
+      noResults.style.display='none';resultsBanner.style.display='block';
+      resultsBanner.textContent=matched.length+' polic'+(matched.length===1?'y':'ies')+' match "'+q+'"';
+      renderCards(matched,q);
+    }
+    document.querySelectorAll('.policy-nav-item').forEach(function(n){
+      var inMatch=matched.some(function(p){return p.id===n.dataset.id;});
+      n.style.opacity=(q&&!inMatch)?'0.3':'1';
+    });
+  },180);
+});
+searchClear.addEventListener('click',function(){searchInput.value='';searchInput.dispatchEvent(new Event('input'));searchInput.focus();});
+
+renderCards(policies,'');
+</script>
+</body>
+</html>

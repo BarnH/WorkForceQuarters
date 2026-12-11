@@ -23,6 +23,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             <Link href="/dashboard" className="nav-link"><span>⌂</span> Main dashboard</Link>
             <Link href="/service-users" className="nav-link"><span>◎</span> Service users</Link>
             <p className="nav-heading nav-heading-spaced">CARE MANAGEMENT</p>
+            <Link href="/clinical/policies" className="nav-link"><span>▤</span> Policies &amp; procedures</Link>
             <span className="nav-link nav-disabled"><span>▦</span> Assessment calendar <small>Planned</small></span>
             <span className="nav-link nav-disabled"><span>▤</span> Reports <small>Planned</small></span>
             <span className="nav-link nav-disabled"><span>♧</span> Staff management <small>Planned</small></span>

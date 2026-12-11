@@ -157,6 +157,7 @@ export default function CareBrightAssessmentEditor({ assessment, role, assessorN
           <p className="status">{displayName} · Version {assessment.version} · {status}{status === 'draft' ? ' · ' + saveLabel[saveState] : ''}</p>
         </div>
         <div className="assessment-actions" style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+          <Link className="button" href={'/assessments/' + assessment.id + '/clinical'}>Open Clinical Suite</Link>
           {status === 'draft' && EDIT_ROLES.includes(role) && (
             <button type="button" onClick={submitForApproval} disabled={saveState === 'saving' || saveState === 'unsaved'}>
               Submit for approval
