@@ -79,7 +79,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:12px}
   <p>Workforce / Management Assessment Form · Parts 1 and 2 · Person-Centred Wills and Preferences (v12)</p>
 </header>
 <main>
-<div class="notice"><strong>Confidential:</strong> This assessment is part of WorkForceQuarters and saves changes to the service-user assessment record. Use only for authorised care work, follow CareBright policies and applicable data-protection requirements, and do not enter information that is not supported by the assessment or clinical record.</div>
+<div class="notice"><strong>Confidential:</strong> Complete and handle this assessment in accordance with CareBright policies and applicable data-protection requirements. This standalone form does not transmit or centrally store information. Use only an approved, secure device and approved storage location for service-user information.</div>
 <form id="assessment">
 <section class="panel">
 <h2>Assessment details</h2><div class="content grid">
@@ -97,13 +97,13 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:12px}
 <section class="panel"><h2>Service User Support Plan — Part 1</h2><div class="content">
 <h3>Summary</h3><div class="grid">
 <div class="field"><label>Summary referral report received from</label><input name="referralSource" type="text"></div>
-<div class="field full"><label>Goal — Summary</label><textarea name="summaryGoal"></textarea><div class="goal-action"><button type="button" onclick="suggestGoal('summaryGoal')">Generate overall goal summary</button></div></div><div class="field full"><label>Please Indicate Any Action Required</label><textarea name="actionRequiredPlan" rows="8" placeholder="This field generates a consolidated action summary from the completed assessment. You can edit the wording before finalising."></textarea><div class="goal-action"><button type="button" onclick="generateActionRequiredPlan()">Refresh action-required summary</button></div><p class="help">Automatically summarises relevant recorded risks, support requirements, monitoring and escalation. Generated wording remains editable; verify all actions and policy references before approval.</p></div>
+<div class="field full"><label>Please Indicate Any Action Required</label><textarea name="actionRequiredPlan" rows="8" placeholder="This field generates a consolidated action summary from the completed assessment. You can edit the wording before finalising."></textarea><div class="goal-action"><button type="button" onclick="generateActionRequiredPlan()">Refresh action-required summary</button></div><p class="help">Automatically summarises relevant recorded risks, support requirements, monitoring and escalation. Generated wording remains editable; verify all actions and policy references before approval.</p></div>
 <div class="field full"><label>Main medical condition(s)</label><textarea name="medicalCondition" placeholder="Record the diagnoses as documented in the referral / clinical record."></textarea><p class="help">For disease-specific goal generation, add each condition below and confirm its body system. This follows the WorkForce V6 condition-to-goal mapping.</p>
 <div class="logic-box"><h4>Medical conditions — WorkForce V6 goal mapping</h4><div id="conditionEntries"></div><datalist id="conditionOptions"></datalist><div class="actions no-print"><button type="button" class="secondary" id="addConditionBtn">+ Add medical condition</button><label class="logic-option"><input type="checkbox" id="noConditionCheckbox"> No known / reported health condition</label></div></div></div>
 
 </div>
 <h3>Communication</h3><div class="grid">
-<div class="field full"><label>Goal — Communication</label><textarea name="communicationGoal"></textarea><div class="goal-action"><button type="button" onclick="suggestGoal('communicationGoal')">Generate suggested goal</button></div></div>
+
 <div class="field"><span class="legend">Speaks English</span><div class="inline"><label><input name="speaksEnglish" type="radio" value="Yes"> Yes</label><label><input name="speaksEnglish" type="radio" value="No"> No</label></div></div>
 <div class="field"><label>Speech</label><input name="speech" type="text"></div>
 <div class="field"><label>Hearing</label><input name="hearing" type="text"></div>
@@ -122,7 +122,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:12px}
 <div class="field full"><label>Additional situations that may cause undue stress / upset</label><textarea name="stressTriggers"></textarea></div>
 </div>
 <h3>Breathing</h3><div class="grid">
-<div class="field"><label>Goal — Breathing</label><textarea name="breathingGoal"></textarea><div class="goal-action"><button type="button" onclick="suggestGoal('breathingGoal')">Generate suggested goal</button></div></div>
+
 <div class="field"><span class="legend">Does the service user have breathing difficulties?</span><div class="inline"><label><input type="radio" name="breathingDifficulties" value="Yes"> Yes</label><label><input type="radio" name="breathingDifficulties" value="No"> No</label></div></div>
 <div class="field"><span class="legend">Do you smoke?</span><div class="inline"><label><input type="radio" name="smokes" value="Yes"> Yes</label><label><input type="radio" name="smokes" value="No"> No</label></div></div>
 <div class="field"><span class="legend">Aware of Smoking Policy</span><div class="inline"><label><input type="radio" name="smokingPolicy" value="Yes"> Yes</label><label><input type="radio" name="smokingPolicy" value="No"> No</label><label><input type="radio" name="smokingPolicy" value="N/A"> N/A</label></div></div>
@@ -135,14 +135,14 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:12px}
 <div class="field full"><span class="legend">Breathing support selections</span><p class="help">Select only the actions and preferences confirmed for this service user. The Support Plan wording updates automatically from the selections and recorded assessment details.</p></div><div class="field full plan-checklist" data-plan-checklist="breathing"><div class="check-group"><strong>Comfort and observation</strong><div class="check-options"><label><input type="checkbox" data-plan-group="breathing" value="Support comfortable positioning"> Support comfortable positioning</label><label><input type="checkbox" data-plan-group="breathing" value="Observe breathing against the person’s usual baseline"> Observe breathing against the person’s usual baseline</label><label><input type="checkbox" data-plan-group="breathing" value="Allow rest breaks during activity"> Allow rest breaks during activity</label><label><input type="checkbox" data-plan-group="breathing" value="Keep the immediate environment comfortable"> Keep the immediate environment comfortable</label></div></div><div class="check-group"><strong>Recorded respiratory support</strong><div class="check-options"><label><input type="checkbox" data-plan-group="breathing" value="Follow the documented oxygen instructions"> Follow the documented oxygen instructions</label><label><input type="checkbox" data-plan-group="breathing" value="Support use of prescribed inhalers as authorised"> Support use of prescribed inhalers as authorised</label><label><input type="checkbox" data-plan-group="breathing" value="Support prescribed nebulisation as authorised"> Support prescribed nebulisation as authorised</label><label><input type="checkbox" data-plan-group="breathing" value="Support prescribed CPAP routine as documented"> Support prescribed CPAP routine as documented</label><label><input type="checkbox" data-plan-group="breathing" value="Follow the documented smoking-related safety arrangements"> Follow the documented smoking-related safety arrangements</label></div></div></div><div class="field full"><label>Breathing support plan / wills and preferences</label><textarea name="breathingPlan"></textarea><div class="goal-action"><button type="button" onclick="generateSupportPlan('breathing')">Update Breathing Wills and Preferences</button></div><p class="help">Generated wording is editable. Confirm the selected actions and clinical instructions before finalising.</p></div>
 </div>
 <h3>Sleep</h3><div class="grid">
-<div class="field"><label>Goal — Sleep</label><textarea name="sleepGoal"></textarea><div class="goal-action"><button type="button" onclick="suggestGoal('sleepGoal')">Generate suggested goal</button></div></div>
+
 <div class="field"><span class="legend">Do you sleep well?</span><div class="inline"><label><input type="radio" name="sleepWell" value="Yes"> Yes</label><label><input type="radio" name="sleepWell" value="No"> No</label><label><input type="radio" name="sleepWell" value="Sometimes"> Sometimes</label></div></div>
 <div class="field full"><span class="legend">Usual sleep routine</span><p class="help">Ask the service user (or their family, with consent) about a typical night. The Comment box below fills in automatically from these answers.</p></div><div class="field"><label>Usual bedtime</label><input name="sleepBedtime" type="time"></div><div class="field"><label>Usually wakes at (but stays in bed)</label><input name="sleepWakeInBed" type="time"><p class="help">Leave blank if they get up as soon as they wake.</p></div><div class="field"><label>Usually gets up to start the day at</label><input name="sleepGetUp" type="time"></div><div class="field"><label>Times woken during the night to use the toilet</label><select name="sleepNightToilet"><option value="">Select</option><option value="None">None</option><option value="Once">Once</option><option value="Twice">Twice</option><option value="Three times">Three times</option><option value="Four or more times">Four or more times</option></select></div><div class="field"><label>How they manage toileting at night</label><select name="sleepNightToiletHow"><option value="">Select</option><option value="Independently to the toilet">Independently to the toilet</option><option value="Uses a commode">Uses a commode</option><option value="Uses a urinal / bedpan">Uses a urinal / bedpan</option><option value="Relies on continence wear">Relies on continence wear</option><option value="Needs help from family">Needs help from family</option></select></div><div class="field"><label>Rests or sleeps during the day</label><select name="sleepDaytime"><option value="">Select</option><option value="No">No</option><option value="Short naps">Short naps</option><option value="Sleeps for long periods during the day">Sleeps for long periods during the day</option></select></div><div class="field"><span class="legend">Do these times vary?</span><div class="inline"><label><input type="radio" name="sleepTimesVary" value="Yes"> Yes</label><label><input type="radio" name="sleepTimesVary" value="No"> No</label></div></div><div class="field full"><label>Comment (fills in from the routine above — add anything else, e.g. night-time disturbance)</label><textarea name="sleepComment"></textarea></div>
 <div class="field"><label>What supports you to have a better night's sleep?</label><textarea name="sleepSupports"></textarea></div>
 <div class="field full"><span class="legend">Sleep and night-time preferences</span><p class="help">Select only the actions and preferences confirmed for this service user. The Support Plan wording updates automatically from the selections and recorded assessment details.</p></div><div class="field full plan-checklist" data-plan-checklist="sleep"><div class="check-group"><strong>Bedtime routine</strong><div class="check-options"><label><input type="checkbox" data-plan-group="sleep" value="Support the preferred bedtime routine"> Support the preferred bedtime routine</label><label><input type="checkbox" data-plan-group="sleep" value="Prepare a comfortable sleep environment"> Prepare a comfortable sleep environment</label><label><input type="checkbox" data-plan-group="sleep" value="Ensure usual comfort items are within reach"> Ensure usual comfort items are within reach</label><label><input type="checkbox" data-plan-group="sleep" value="Reduce avoidable noise and disturbance"> Reduce avoidable noise and disturbance</label></div></div><div class="check-group"><strong>Monitoring and reassurance</strong><div class="check-options"><label><input type="checkbox" data-plan-group="sleep" value="Offer reassurance if the person wakes"> Offer reassurance if the person wakes</label><label><input type="checkbox" data-plan-group="sleep" value="Respect the person’s preferred sleep pattern"> Respect the person’s preferred sleep pattern</label><label><input type="checkbox" data-plan-group="sleep" value="Record and report changes in sleep pattern"> Record and report changes in sleep pattern</label></div></div></div><div class="field full"><label>Support plan / wills and preferences</label><textarea name="sleepPlan"></textarea><div class="goal-action"><button type="button" onclick="generateSupportPlan('sleep')">Update Sleep Wills and Preferences</button></div><p class="help">Generated wording is editable. Confirm the selected actions and clinical instructions before finalising.</p></div>
 </div>
 <h3>Emotional wellbeing</h3><div class="grid">
-<div class="field full"><label>Goal — Emotional wellbeing (how service user feels at time of assessment)</label><textarea name="emotionalGoal"></textarea><div class="goal-action"><button type="button" onclick="suggestGoal('emotionalGoal')">Generate suggested goal</button></div></div>
+
 <div class="field"><label>Family support network</label><textarea name="familyNetwork"></textarea></div>
 <div class="field"><label>Previous occupation</label><input name="occupation" type="text"></div>
 <div class="field"><label>Recreational activities (hobbies and interests)</label><textarea name="hobbies"></textarea></div>
@@ -165,7 +165,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:12px}
 
 <section class="panel"><h2>Service User Support Plan — Part 2</h2><div class="content">
 <h3>Nutritional intake</h3><div class="grid">
-<div class="field"><label>Goal — Nutritional intake</label><textarea name="nutritionGoal"></textarea><div class="goal-action"><button type="button" onclick="suggestGoal('nutritionGoal')">Generate suggested goal</button></div></div>
+
 <div class="field"><span class="legend">Does the service user have swallowing difficulties?</span><div class="inline"><label><input type="radio" name="swallowing" value="Yes"> Yes</label><label><input type="radio" name="swallowing" value="No"> No</label></div></div>
 <div class="field full"><label>Specific dietary requirements</label><textarea name="dietRequirements"></textarea></div>
 <div class="field"><label>If yes — details</label><textarea name="swallowingDetails"></textarea></div>
@@ -221,19 +221,19 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:12px}
 <div class="field full"><label>Support plan / wills and preferences</label><textarea name="nutritionPlan"></textarea><div class="goal-action"><button type="button" onclick="generateNutritionPlan()">Update Nutrition Wills and Preferences</button></div><p class="help">The Wills and Preferences wording updates automatically when a task is ticked or unticked. You can also use the button to refresh it after changing other assessment details. Generated text remains editable; check the clinical guidance and policy references before finalising.</p></div>
 </div>
 <h3>Bathing / showering</h3><div class="grid">
-<div class="field"><label>Goal — Bathing / showering</label><textarea name="bathingGoal"></textarea><div class="goal-action"><button type="button" onclick="suggestGoal('bathingGoal')">Generate suggested goal</button></div></div>
+
 <div class="field"><label>Bathing / showering — assessment and level of support</label><textarea name="bathingAssessment"></textarea></div>
 <div class="field"><label>Bathing / showering — Barthel score</label><input name="bathingBarthel" type="text"></div>
 <div class="field full"><span class="legend">Bathing and showering support selections</span><p class="help">Select only the actions and preferences confirmed for this service user. The Support Plan wording updates automatically from the selections and recorded assessment details.</p></div><div class="field full plan-checklist" data-plan-checklist="bathing"><div class="check-group"><strong>Personal care preferences</strong><div class="check-options"><label><input type="checkbox" data-plan-group="bathing" value="Follow the preferred bathing or showering routine"> Follow the preferred bathing or showering routine</label><label><input type="checkbox" data-plan-group="bathing" value="Offer a choice of wash, bath or shower where available"> Offer a choice of wash, bath or shower where available</label><label><input type="checkbox" data-plan-group="bathing" value="Respect preferred water temperature"> Respect preferred water temperature</label><label><input type="checkbox" data-plan-group="bathing" value="Respect privacy and cover the person when not being washed"> Respect privacy and cover the person when not being washed</label><label><input type="checkbox" data-plan-group="bathing" value="Use the person’s preferred toiletries"> Use the person’s preferred toiletries</label></div></div><div class="check-group"><strong>Assistance and safety</strong><div class="check-options"><label><input type="checkbox" data-plan-group="bathing" value="Encourage the person to do the parts they can manage"> Encourage the person to do the parts they can manage</label><label><input type="checkbox" data-plan-group="bathing" value="Provide the level of assistance recorded in the assessment"> Provide the level of assistance recorded in the assessment</label><label><input type="checkbox" data-plan-group="bathing" value="Prepare towels, clothing and toiletries before starting"> Prepare towels, clothing and toiletries before starting</label><label><input type="checkbox" data-plan-group="bathing" value="Check the bathroom environment is safe"> Check the bathroom environment is safe</label><label><input type="checkbox" data-plan-group="bathing" value="Dry skin carefully, including skin folds"> Dry skin carefully, including skin folds</label></div></div></div><div class="field"><label>Support plan / wills and preferences</label><textarea name="bathingPlan"></textarea><div class="goal-action"><button type="button" onclick="generateSupportPlan('bathing')">Update Bathing Wills and Preferences</button></div><p class="help">Generated wording is editable. Confirm the selected actions and clinical instructions before finalising.</p></div>
 </div>
 <h3>Dressing</h3><div class="grid">
-<div class="field"><label>Goal — Dressing</label><textarea name="dressingGoal"></textarea><div class="goal-action"><button type="button" onclick="suggestGoal('dressingGoal')">Generate suggested goal</button></div></div>
+
 <div class="field"><label>Dressing — assessment and level of support</label><textarea name="dressingAssessment"></textarea></div>
 <div class="field"><label>Dressing — Barthel score</label><input name="dressingBarthel" type="text"></div>
 <div class="field full"><span class="legend">Dressing support selections</span><p class="help">Select only the actions and preferences confirmed for this service user. The Support Plan wording updates automatically from the selections and recorded assessment details.</p></div><div class="field full plan-checklist" data-plan-checklist="dressing"><div class="check-group"><strong>Choice and routine</strong><div class="check-options"><label><input type="checkbox" data-plan-group="dressing" value="Offer a choice of clothing"> Offer a choice of clothing</label><label><input type="checkbox" data-plan-group="dressing" value="Follow the preferred dressing routine"> Follow the preferred dressing routine</label><label><input type="checkbox" data-plan-group="dressing" value="Respect cultural or religious clothing preferences"> Respect cultural or religious clothing preferences</label><label><input type="checkbox" data-plan-group="dressing" value="Allow sufficient time and maintain privacy"> Allow sufficient time and maintain privacy</label></div></div><div class="check-group"><strong>Practical assistance</strong><div class="check-options"><label><input type="checkbox" data-plan-group="dressing" value="Encourage the person to dress independently where possible"> Encourage the person to dress independently where possible</label><label><input type="checkbox" data-plan-group="dressing" value="Lay out clothing in the preferred order"> Lay out clothing in the preferred order</label><label><input type="checkbox" data-plan-group="dressing" value="Provide assistance with fastenings as assessed"> Provide assistance with fastenings as assessed</label><label><input type="checkbox" data-plan-group="dressing" value="Consider comfort, fit and weather"> Consider comfort, fit and weather</label><label><input type="checkbox" data-plan-group="dressing" value="Check footwear is suitable and secure"> Check footwear is suitable and secure</label></div></div></div><div class="field"><label>Support plan / wills and preferences</label><textarea name="dressingPlan"></textarea><div class="goal-action"><button type="button" onclick="generateSupportPlan('dressing')">Update Dressing Wills and Preferences</button></div><p class="help">Generated wording is editable. Confirm the selected actions and clinical instructions before finalising.</p></div>
 </div>
 <h3>Skin care and integrity</h3><div class="grid">
-<div class="field"><label>Goal — Skin care and integrity</label><textarea name="skinGoal"></textarea><div class="goal-action"><button type="button" onclick="suggestGoal('skinGoal')">Generate suggested goal</button></div></div>
+
 <div class="field"><span class="legend">Is skin intact?</span><div class="inline"><label><input type="radio" name="skinIntact" value="Yes"> Yes</label><label><input type="radio" name="skinIntact" value="No"> No</label></div></div>
 <div class="field full"><label>If No, give details (eg MHPM related, Incontinence Associated Dermatitis (IAD))</label><textarea name="skinDetails"></textarea></div>
 <div class="field"><label>Pressure area site / sites</label><textarea name="pressureSites"></textarea></div>
@@ -248,7 +248,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:12px}
 <div class="field full"><span class="legend">Skin care and integrity support selections</span><p class="help">Select only the actions and preferences confirmed for this service user. The Support Plan wording updates automatically from the selections and recorded assessment details.</p></div><div class="field full plan-checklist" data-plan-checklist="skin"><div class="check-group"><strong>Skin observation and prevention</strong><div class="check-options"><label><input type="checkbox" data-plan-group="skin" value="Observe visible skin for changes during agreed care"> Observe visible skin for changes during agreed care</label><label><input type="checkbox" data-plan-group="skin" value="Report new redness, broken skin or pressure damage promptly"> Report new redness, broken skin or pressure damage promptly</label><label><input type="checkbox" data-plan-group="skin" value="Support regular repositioning only as set out in the individual plan"> Support regular repositioning only as set out in the individual plan</label><label><input type="checkbox" data-plan-group="skin" value="Support pressure-relieving equipment use as documented"> Support pressure-relieving equipment use as documented</label></div></div><div class="check-group"><strong>Skin care and escalation</strong><div class="check-options"><label><input type="checkbox" data-plan-group="skin" value="Keep skin clean and dry"> Keep skin clean and dry</label><label><input type="checkbox" data-plan-group="skin" value="Provide continence-related skin care as documented"> Provide continence-related skin care as documented</label><label><input type="checkbox" data-plan-group="skin" value="Use only prescribed or authorised skin products"> Use only prescribed or authorised skin products</label><label><input type="checkbox" data-plan-group="skin" value="Do not apply or remove dressings unless specifically authorised and trained"> Do not apply or remove dressings unless specifically authorised and trained</label><label><input type="checkbox" data-plan-group="skin" value="Escalate concerns to the Home Support Manager"> Escalate concerns to the Home Support Manager</label></div></div></div><div class="field full"><label>Support plan / wills and preferences</label><textarea name="skinPlan"></textarea><div class="goal-action"><button type="button" onclick="generateSupportPlan('skin')">Update Skin Wills and Preferences</button></div><p class="help">Generated wording is editable. Confirm the selected actions and clinical instructions before finalising.</p></div>
 </div>
 <h3>Bowels / bladder</h3><div class="grid">
-<div class="field"><label>Goal — Bowels / bladder</label><textarea name="bowelGoal"></textarea><div class="goal-action"><button type="button" onclick="suggestGoal('bowelGoal')">Generate suggested goal</button></div></div>
+
 <div class="field"><label>Bowels / bladder — assessment</label><textarea name="bowelAssessment"></textarea></div>
 <div class="field"><label>Incontinence wear type</label><input name="incontinenceWear" type="text"></div>
 <div class="field"><label>Catheter type</label><input name="catheterType" type="text"></div>
@@ -264,7 +264,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:12px}
 <div class="logic-warning">Barthel scoring is a functional assessment aid. Confirm local scoring convention and professional assessment. The total alone does not determine the care package.</div></div></div>
 </div>
 <h3>Medication</h3><div class="grid">
-<div class="field full"><label>Goal — Medication</label><textarea name="medicationGoal"></textarea><div class="goal-action"><button type="button" onclick="suggestGoal('medicationGoal')">Generate suggested goal</button></div></div>
+
 <div class="field full"><span class="legend">Is the service user / family / designated supportive person aware of CareBright medication policy?</span><div class="inline"><label><input type="radio" name="medPolicyAware" value="Yes"> Yes</label><label><input type="radio" name="medPolicyAware" value="No"> No</label></div></div>
 <div class="field"><span class="legend">Is the service user self-medicating?</span><div class="inline"><label><input type="radio" name="selfMedicating" value="Yes"> Yes</label><label><input type="radio" name="selfMedicating" value="No"> No</label></div></div>
 <div class="field"><span class="legend">If yes, can they effectively manage their medication?</span><div class="inline"><label><input type="radio" name="manageMedication" value="Yes"> Yes</label><label><input type="radio" name="manageMedication" value="No"> No</label><label><input type="radio" name="manageMedication" value="N/A"> N/A</label></div></div>
@@ -343,7 +343,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:12px}
 <div class="field"><span class="legend">Needs minimal assistance / supervision / guidance</span><div class="inline"><label><input type="radio" name="mhRiskMinimal" value="High"> High</label><label><input type="radio" name="mhRiskMinimal" value="Medium"> Medium</label><label><input type="radio" name="mhRiskMinimal" value="Low"> Low</label></div></div>
 </div>
 <h3>Movement</h3><div class="grid">
-<div class="field full"><label>Movement goal</label><textarea name="mhMovementGoal" placeholder="Record the person's movement goal, abilities, preferences and agreed support approach."></textarea><div class="goal-action"><button type="button" onclick="suggestGoal('mhMovementGoal')">Generate suggested goal</button></div></div>
+<div class="field full"><label>Movement goal</label><textarea name="mhMovementGoal" placeholder="Record the person's movement goal, abilities, preferences and agreed support approach."></textarea></div>
 <div class="field full"><label>General Bed Mobility — handling problems / hazards encountered</label><textarea name="mhBedHazards" placeholder="e.g. Grab bar for bed; ensure footwear is on at all times for mobility."></textarea></div>
 <div class="field full"><label>General Bed Mobility — action required (equipment, number of handlers, etc.)</label><textarea name="mhBedActions"></textarea></div>
 <div class="field full"><label>Sit to Stand / Stand to Sit — handling problems / hazards encountered</label><textarea name="mhSitStandHazards"></textarea></div>
@@ -351,8 +351,8 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:12px}
 <div class="field full"><label>Showering and Bathing — handling problems / hazards encountered</label><textarea name="mhBathHazards"></textarea></div>
 <div class="field full"><label>Showering and Bathing — action required (equipment, number of handlers, etc.)</label><textarea name="mhBathActions"></textarea></div>
 <div class="field full"><label>Additional comments / information</label><textarea name="mhAdditionalComments"></textarea></div>
-<div class="field full"><label>Wills and preferences</label><textarea name="mhWillsPreferences"></textarea></div>
-<div class="field full"><label>Generated Manual Handling Support Summary</label><textarea name="mhGeneratedSummary" rows="8" placeholder="This summary will build automatically from the recorded Manual Handling assessment. Review and edit before finalising."></textarea><p class="help">Automatically summarises recorded findings, assessed support needs, equipment checks and actions. It does not prescribe a handling technique or staffing level.</p></div>
+<div class="field full"><label>Wills and preferences</label><textarea name="mhWillsPreferences"></textarea><p class="help">The generated Manual Handling narrative is appended here and remains editable alongside your own wording.</p></div>
+
 </div>
 <h3>Mobility Aids and Equipment</h3><div class="grid">
 <div class="field"><span class="legend">If stairs are used, is the client able to use them safely?</span><div class="inline"><label><input type="radio" name="mhStairsSafe" value="Yes"> Yes</label><label><input type="radio" name="mhStairsSafe" value="No"> No</label><label><input type="radio" name="mhStairsSafe" value="N/A"> N/A</label></div></div>
@@ -729,7 +729,7 @@ function generateManualHandlingSummary(){
  // Person-centred Manual Handling narrative: same structure for every service user, built only from what is recorded.
  const c=pcCtx(),R=readAssessmentValue,yes=k=>R(k)==='Yes',s=[],eq=[],f=[];
  const keys=['mhStature','mhWeight','mhSittingBalance','mhSensory','mhStandingBalance','mhPoorCommunication','mhPoorCooperation','mhStoma','mhCatheter','mhIVDrains','mhInitialActions','mhRiskUnable','mhRiskAssisted','mhRiskMinimal','mhMovementGoal','mhBedHazards','mhBedActions','mhSitStandHazards','mhSitStandActions','mhBathHazards','mhBathActions','mhAdditionalComments','mhWillsPreferences','mhStairsSafe','mhStairLift','mhSupportBelt','mhFootRests','mhWheelchair','mhHoist','mhGelCushion','mhProfileBed','mhBedSize','mhEquipmentActions','morseScore'];
- if(!keys.some(k=>R(k))){updatePlanField('mhGeneratedSummary','');return;}
+ if(!keys.some(k=>k==='mhWillsPreferences'?pcManual(k):R(k))){updatePlanField('mhWillsPreferences','');return;}
  // 1. Who the person is and how they move
  const st=R('mhStature'),wt=R('mhWeight');
  if(st||wt)s.push(`${c.N} is ${[st&&pcLc(st)+' in stature',wt&&(wt==='Normal'?'of normal weight':pcLc(wt))].filter(Boolean).join(' and ')}`);
@@ -751,7 +751,7 @@ function generateManualHandlingSummary(){
  if(yes('mhCatheter')&&!R('mhCatheterType'))f.push('A catheter is recorded but the catheter type has not been selected.');
  // 3. The person's own goal and wishes
  const goal=pcClean(R('mhMovementGoal'));if(goal&&!/^To support/i.test(goal))s.push(pcVoice(c,goal));
- if(pcClean(R('mhWillsPreferences')))s.push(pcVoice(c,pcClean(R('mhWillsPreferences'))));
+ const existingPreferences=pcManual('mhWillsPreferences');if(existingPreferences)s.push(pcVoice(c,existingPreferences));
  s.push(`${c.N} should be encouraged to do as much for ${c.v(c.obj==='him'?'himself':c.obj==='her'?'herself':'themselves','themselves')} as ${c.subj} safely can, and every move should be explained, agreed with ${c.obj}, and carried out at ${c.poss} pace, protecting ${c.poss} dignity and privacy`);
  // 4. Each activity: what was found and the agreed approach
  [['mhBedHazards','mhBedActions',`moves in bed`],['mhSitStandHazards','mhSitStandActions',`stands up from or sits down onto a bed, chair, or commode`],['mhBathHazards','mhBathActions',`is supported with showering or bathing`]].forEach(([h,a,act])=>{
@@ -778,7 +778,7 @@ function generateManualHandlingSummary(){
  s.push(`Home Support Workers should observe for any changes in ${c.Ns} mobility, balance, strength, pain, confidence, or ability to cooperate, and report any falls, near misses, or concerns to the office promptly`);
  ['mhSittingBalance','mhStandingBalance','mhSensory','mhPoorCommunication','mhPoorCooperation','mhStoma','mhIVDrains'].forEach(k=>{if(yes(k)&&!pcClean(R('mhInitialActions')))f.push('Risk factors are recorded as present but no initial action has been entered.');});
  const text=pcPara(c,s,['MH','FP','EN','CADM']);
- updatePlanField('mhGeneratedSummary',[text,f.length?'Clinical confirmation required: '+[...new Set(f)].join(' '):''].filter(Boolean).join('\n\n'));
+ updatePlanField('mhWillsPreferences',[text,f.length?'Clinical confirmation required: '+[...new Set(f)].join(' '):''].filter(Boolean).join('\n\n'));
 }
 function generateProfileBedSummary(){
  const lines=[],reviews=[],both=readAssessmentValue('envBedBothSides'),air=readAssessmentValue('envAirMattress'),rails=readAssessmentValue('envSideRails'),hazards=readAssessmentValue('envBedHazards'),railHazards=readAssessmentValue('envSideRailHazards');
@@ -850,6 +850,7 @@ function generateEnvironmentalSummary(){
  const named=[];if(R('env11')==='Yes'||R('env12'))named.push('Home Oxygen policy');if(R('env09')==='Yes')named.push('Smoking Policy');if(R('env24'))named.push('Restraint Policy');
  updatePlanField('envGeneratedSummary',[pcPara(c,s,R('env11')==='Yes'?['CS','OX']:['CS']),reviews.length?'Clinical confirmation required: '+reviews.join(' '):'',named.length?'Policies named in the checklist (document identifiers not supplied): '+named.join('; ')+'.':''].filter(Boolean).join('\n\n'));
 }
+let pcGoalsReady = false;
 function generateActionRequiredPlan(){
  const name=getPlanName(),parts=[],actions=[],policies=new Set();
  const add=(label,key)=>{const v=readAssessmentValue(key);if(v)parts.push(label+': '+v+'.');};
@@ -869,7 +870,7 @@ function generateActionRequiredPlan(){
   ['Medication',[['Medication management assessment','manageMedication'],['Medication support responsibility','medResponsible'],['Medication allergies','medAllergies'],['Allergy details','allergyDetails']]]
  ];
  domains.forEach(([heading,fields])=>{const found=[];fields.forEach(([label,key])=>{const v=readAssessmentValue(key);if(v)found.push(label+': '+v);});if(found.length)parts.push(heading+': '+found.join('; ')+'.');});
- const mh=readAssessmentValue('mhGeneratedSummary');if(mh){parts.push('Manual Handling and Patient Moving: '+mh);policies.add('CareBright Manual Handling and People Handling Policy V6.1 (March 2026), pp. 8–11');}
+ const mh=readAssessmentValue('mhWillsPreferences');if(mh){parts.push('Manual Handling and Patient Moving: '+mh);policies.add('CareBright Manual Handling and People Handling Policy V6.1 (March 2026), pp. 8–11');}
  const bed=readAssessmentValue('envBedGeneratedSummary');if(bed)parts.push('Profile bed environmental risk: '+bed);
  const env=readAssessmentValue('envGeneratedSummary');if(env)parts.push('General environmental risk: '+env);
  // Translate explicit assessment findings into practical review prompts without inventing techniques or staffing.
@@ -888,8 +889,9 @@ function generateActionRequiredPlan(){
  if(parts.length)all.push(name+' has the following relevant findings recorded in the assessment: '+parts.join(' '));
  if(actions.length)all.push('Action required for the care team: '+actions.join(' '));
  if(parts.length||actions.length)all.push('Home Support Workers should observe the service user’s usual presentation during each visit and promptly report falls, near misses, deterioration, new symptoms, equipment or environmental hazards, or any concern outside the agreed care plan to the office in accordance with escalation procedures.');
- if(policies.size)all.push('Policy references: '+Array.from(policies).join('; ')+'.');
- updatePlanField('actionRequiredPlan',all.join('\n\n'));}
+ if(policies.size)all.push('Policy references: '+Array.from(policies).join('; ')+'.'); if(pcGoalsReady){const summaryGoal=pcGoalText('summary',pcCtx(),true);if(summaryGoal)all.push('Overall goal: '+summaryGoal);}
+ updatePlanField('actionRequiredPlan',all.join('\n\n'));
+}
 function refreshAllSupportPlans(){generateNutritionPlan(true);Object.keys(supportPlanConfig).forEach(generateSupportPlan);generateManualHandlingSummary();generateProfileBedSummary();generateEnvironmentalSummary();generateActionRequiredPlan();}
 
 // ===== v12 PERSON-CENTRED NARRATIVE GENERATOR =====
@@ -986,9 +988,9 @@ const PC_PLANS={
   s.push(`Home Support Workers should monitor for signs of respiratory distress or deterioration, including shortness of breath, increased effort of breathing, wheezing, persistent cough, chest discomfort, swelling, unusual fatigue, or changes in ${c.poss} usual presentation`);
   if(c.dementia)s.push(`Communication should be clear and reassuring, taking into account ${c.Ns} dementia diagnosis`);
   s.push(`Any concerns regarding breathing, chest pain, changes in colour, increased fatigue, or deterioration in ${c.poss} overall condition should be reported to the office promptly`);
-  return {text:pcPara(c,s,k),flags:f};},
- sleep(c){const s=[],f=[],R=readAssessmentValue;const sw=planChoice('sleepWell'),com=pcManual('sleepComment'),sup=pcClean(planValue('sleepSupports'));
-  const nt=R('sleepNightToilet'),how=R('sleepNightToiletHow'),day=R('sleepDaytime');  if(sw==='Yes')s.push(`${c.N} reports that ${c.subj} generally ${c.v('sleeps','sleep')} well and ${c.v('prefers','prefer')} to keep to ${c.poss} usual sleep routine`);
+  return {text:pcPara(c,s,k),flags:f};}, sleep(c){const s=[],f=[],R=readAssessmentValue;const sw=planChoice('sleepWell'),com=pcManual('sleepComment'),sup=pcClean(planValue('sleepSupports'));
+  const nt=R('sleepNightToilet'),how=R('sleepNightToiletHow'),day=R('sleepDaytime');
+  if(sw==='Yes')s.push(`${c.N} reports that ${c.subj} generally ${c.v('sleeps','sleep')} well and ${c.v('prefers','prefer')} to keep to ${c.poss} usual sleep routine`);
   if(sw==='No')s.push(`${c.N} reports that ${c.subj} ${c.v('does','do')} not usually sleep well`);
   if(sw==='Sometimes')s.push(`${c.N} reports that ${c.poss} sleep varies from night to night`);
   s.push(...pcSleepRoutine(c));
@@ -1085,16 +1087,17 @@ const PC_PLANS={
   if(g('prescribedMedicationTypes'))s.push(`${c.Poss} prescribed medications include ${pcLc(g('prescribedMedicationTypes'))}`);
   if(g('medCollection'))s.push(g('medCollection'));
   if(c.dementia)s.push(`Due to ${c.poss} dementia diagnosis, ${c.N} may need reminders and reassurance with ${c.poss} medication routine`);
-  s.push(pcTasks(c,'medication'));
-  s.push(`Home Support Workers should observe for any signs of medication-related concerns, including dizziness, increased confusion, drowsiness, weakness, changes in mobility, increased falls risk${c.diabetes?', changes in blood glucose control':''}, or any deterioration in ${c.poss} general health`);
-  s.push(`Home Support Workers do not alter medication arrangements and should report any concerns regarding missed doses, side effects, difficulties taking medication, or changes in ${c.Ns} ability to manage ${c.poss} medication to the office${resp?' and family':''} promptly`);  return {text:pcPara(c,s,['CS','CADM','EN','DEM?']),flags:f};}
+  s.push(pcTasks(c,'medication'));  s.push(`Home Support Workers should observe for any signs of medication-related concerns, including dizziness, increased confusion, drowsiness, weakness, changes in mobility, increased falls risk${c.diabetes?', changes in blood glucose control':''}, or any deterioration in ${c.poss} general health`);
+  s.push(`Home Support Workers do not alter medication arrangements and should report any concerns regarding missed doses, side effects, difficulties taking medication, or changes in ${c.Ns} ability to manage ${c.poss} medication to the office${resp?' and family':''} promptly`);
+  return {text:pcPara(c,s,['CS','CADM','EN','DEM?']),flags:f};}
 };
 function pcWrite(field,r){updatePlanField(field,[r.text,r.flags&&r.flags.length?'Clinical confirmation required: '+r.flags.join(' '):''].filter(Boolean).join('\n\n'));}
 function generateSupportPlan(group){
  const cfg=supportPlanConfig[group],fn=PC_PLANS[group];if(!cfg||!fn)return;
  const started=selectedPlanTasks(group).length||cfg.assessment.some(k=>planValue(k)||planChoice(k));
  if(!started){updatePlanField(cfg.field,'');return;}
- pcWrite(cfg.field,fn(pcCtx()));
+ const c=pcCtx(),result=fn(c),goal=pcGoalText(group,c,false);
+ pcWrite(cfg.field,{text:pcAppendGoal(result.text,goal),flags:result.flags});
 }
 function generateNutritionPlan(){
  const c=pcCtx(),s=[],f=[],nc=nutritionChecked,g=k=>pcClean(planValue(k));
@@ -1122,7 +1125,7 @@ function generateNutritionPlan(){
  if(planChoice('fluidChart')==='Yes')s.push('A fluid chart is in place and should be completed at each visit');
  if(nc('domestic').length)s.push('Home Support Workers should '+joinNames(nc('domestic').map(pcLc)));
  s.push(`Home Support Workers should observe for any changes in appetite, weight, fluid intake, swallowing ability${c.diabetes?', blood glucose management':''}, food preferences, or overall nutritional wellbeing, and report concerns regarding reduced intake, weight loss, dehydration, or changes in eating habits to the office promptly`);
- pcWrite('nutritionPlan',{text:pcPara(c,s,['FN','CS','EN']),flags:f});
+ pcWrite('nutritionPlan',{text:pcAppendGoal(pcPara(c,s,['FN','CS','EN']),pcGoalText('nutrition',c,false)),flags:f});
 }
 const PC_GOALS={
  summary:c=>{const fam=planValue('familyNetwork'),m=fam.match(/lives[^.]*?with (?:her|his|their) (husband|wife|partner|son|daughter|family|children)/i),hist=pcCondList(c);
@@ -1140,6 +1143,9 @@ const PC_GOALS={
  mhMovement:c=>{const mob=c.conds.filter(x=>/mobility|fall|scolios|arthrit|parkinson|stroke|fractur|osteopor|joint|spinal|frail|dementia/i.test(x));return [[`To support ${c.N} to move safely and as independently as possible, promoting ${c.poss} dignity, comfort, confidence, and choice while reducing the risk of falls and injury to ${c.obj} and to Home Support Workers${mob.length?', taking account of '+c.poss+' '+joinNames(mob.map(pcLc)):''}`,(()=>{const own=pcClean(planValue('mhMovementGoal'));return own&&!/^To support/i.test(own)?`This reflects what matters to ${c.obj}: ${pcVoice(c,own)}`:'';})()],['MH','FP','EN','CADM']];},
  medication:c=>[[`To support ${c.N} to manage ${c.poss} medication safely and effectively while promoting independence, wellbeing, adherence to prescribed treatment plans, and monitoring for any medication-related concerns`],['CS','CADM','EN','DEM?']]
 };
+function pcGoalText(group,c,includePolicy){const fn=PC_GOALS[group];if(!fn)return '';const result=fn(c);return includePolicy?pcPara(c,result[0],result[1]):result[0].filter(Boolean).map(pcSent).join(' ');}
+function pcAppendGoal(text,goal){if(!goal)return text||'';const value=text||'',citationStart=value.lastIndexOf(' (CareBright');return citationStart>=0?value.slice(0,citationStart)+' '+goal+value.slice(citationStart):[value,goal].filter(Boolean).join('\n\n');}
+pcGoalsReady = true;
 function suggestGoal(field){
  const id=field.replace(/Goal$/,''),fn=PC_GOALS[id],target=document.querySelector('[name="'+field+'"]');if(!fn||!target)return;
  const c=pcCtx(),[s,k]=fn(c);target.value=pcPara(c,s,k);target.dispatchEvent(new Event('input',{bubbles:true}));
@@ -1180,13 +1186,13 @@ const barthelData=[
  {name:'Mobility on level surfaces',opts:[['Immobile',0],['Wheelchair independent (including corners)',5],['Walks with one-person assistance',10],['Independent (may use aid)',15]]},
  {name:'Stairs',opts:[['Unable',0],['Needs help / supervision',5],['Independent',10]]}
 ];
-let barthelValues=barthelData.map(()=>null);
-function renderBarthel(){const root=document.getElementById('barthelChoices');if(!root)return;root.innerHTML='';barthelData.forEach((cat,i)=>{const box=document.createElement('div');box.className='field';const label=document.createElement('label');label.textContent=cat.name;box.appendChild(label);cat.opts.forEach((o,j)=>{const l=document.createElement('label');l.className='logic-option';const r=document.createElement('input');r.type='radio';r.name='bh_'+i;r.value=o[1];r.addEventListener('change',()=>{barthelValues[i]=o[1];updateBarthel();});l.append(r,document.createTextNode(o[0]+' ('+o[1]+')'));box.appendChild(l);});root.appendChild(box);});updateBarthel();}
+let barthelValues=barthelData.map(()=>null);function renderBarthel(){const root=document.getElementById('barthelChoices');if(!root)return;root.innerHTML='';barthelData.forEach((cat,i)=>{const box=document.createElement('div');box.className='field';const label=document.createElement('label');label.textContent=cat.name;box.appendChild(label);cat.opts.forEach((o,j)=>{const l=document.createElement('label');l.className='logic-option';const r=document.createElement('input');r.type='radio';r.name='bh_'+i;r.value=o[1];r.addEventListener('change',()=>{barthelValues[i]=o[1];updateBarthel();});l.append(r,document.createTextNode(o[0]+' ('+o[1]+')'));box.appendChild(l);});root.appendChild(box);});updateBarthel();}
 function updateBarthel(){const answered=barthelValues.every(v=>v!==null);const t=barthelValues.reduce((a,b)=>a+(b||0),0);document.getElementById('barthelTotal').textContent=t;let level=answered?(t===100?'Independent (100)':t>=91?'Mild dependence (91–99)':t>=61?'Moderate dependence (61–90)':t>=21?'Severe dependence (21–60)':'Total dependence (0–20)'):'Complete all 10 activities for a total score';document.getElementById('barthelRisk').textContent=level;document.getElementById('barthelEquivalent').textContent=answered?'Equivalent 0–20 score: '+(t/5).toFixed(0)+' / 20':'Partial score only — not for final interpretation';}
 function resetBarthel(){barthelValues=barthelData.map(()=>null);renderBarthel();}
 function applyBarthel(){if(!barthelValues.every(v=>v!==null)){alert('Please score all 10 Barthel activities before applying the total.');return;}const t=barthelValues.reduce((a,b)=>a+b,0);document.querySelector('[name="barthelTotal"]').value='Barthel Index: '+t+'/100 ('+(t/5).toFixed(0)+'/20 equivalent). '+document.getElementById('barthelRisk').textContent;document.querySelector('[name="nutritionBarthel"]').value=barthelValues[0];document.querySelector('[name="bathingBarthel"]').value=barthelValues[1];document.querySelector('[name="dressingBarthel"]').value=barthelValues[3];document.querySelector('[name="bowelBarthel"]').value=barthelValues[4]+' (bowels), '+barthelValues[5]+' (bladder)';document.querySelector('[name="toiletBarthel"]').value=barthelValues[6];}
 
-const morseData=[{name:'History of falling; immediate or within 3 months',opts:[['No',0],['Yes',25]]},
+const morseData=[
+{name:'History of falling; immediate or within 3 months',opts:[['No',0],['Yes',25]]},
 {name:'Secondary diagnosis',opts:[['No',0],['Yes',15]]},
 {name:'Ambulatory aid',opts:[['Bed rest / nurse assist',0],['Crutches / cane / walker',15],['Furniture',30]]},
 {name:'IV / Heparin Lock',opts:[['No',0],['Yes',20]]},
@@ -1246,7 +1252,7 @@ document.addEventListener('change',function(event){if(!event.target)return;if(ev
 function refreshPlansFromAssessmentEvent(event){if(!event.target||!event.target.name)return;const field=event.target.name;if(field==='preferredName'||field==='serviceUser'){refreshAllSupportPlans();return;}Object.entries(supportPlanConfig).forEach(([group,cfg])=>{if(cfg.assessment.includes(field))generateSupportPlan(group);});if(['nutritionPreferences','nutritionDislikes','nutritionAssistance','dietRequirements','swallowing','swallowingDetails','thickener','fluidChart','saltUploaded','saltPlan'].includes(field))generateNutritionPlan(true);}
 document.addEventListener('input',function(event){
  refreshPlansFromAssessmentEvent(event);const name=event.target?.name||'';
- if(['mhGeneratedSummary','envBedGeneratedSummary','envGeneratedSummary','actionRequiredPlan'].includes(name))return;
+ if(['envBedGeneratedSummary','envGeneratedSummary','actionRequiredPlan'].includes(name))return;
  if(name.startsWith('mh')||name==='morseScore'||name==='morseRisk')generateManualHandlingSummary();
  if(name.startsWith('envBed'))generateProfileBedSummary();
  if(/^env(?:0[1-9]|1\d|2[0-4])/.test(name)&&!/^env(01Comment|02Comment|06Comment|18|23)$/.test(name))generateEnvironmentalSummary();
@@ -1254,7 +1260,7 @@ document.addEventListener('input',function(event){
 });
 document.addEventListener('change',function(event){
  refreshPlansFromAssessmentEvent(event);const name=event.target?.name||'';
- if(['mhGeneratedSummary','envBedGeneratedSummary','envGeneratedSummary','actionRequiredPlan'].includes(name))return;
+ if(['envBedGeneratedSummary','envGeneratedSummary','actionRequiredPlan'].includes(name))return;
  if(name.startsWith('mh')||name==='morseScore'||name==='morseRisk')generateManualHandlingSummary();
  if(name.startsWith('envBed'))generateProfileBedSummary();
  if(/^env(?:0[1-9]|1\d|2[0-4])/.test(name)&&!/^env(01Comment|02Comment|06Comment|18|23)$/.test(name))generateEnvironmentalSummary();
@@ -1279,13 +1285,13 @@ generateManualHandlingSummary();generateProfileBedSummary();generateEnvironmenta
   function collect() {
     const data = {};
     for (const el of form.querySelectorAll('input[name],select[name],textarea[name]')) {
-      if (el.type === 'file') continue;
-      const key = el.name;
+      if (el.type === 'file') continue;      const key = el.name;
       if (el.type === 'radio') {
         if (el.checked) data[key] = el.value;
       } else if (el.type === 'checkbox') {
         if (!Array.isArray(data[key])) data[key] = [];
-        if (el.checked) data[key].push(el.value);      } else {
+        if (el.checked) data[key].push(el.value);
+      } else {
         data[key] = el.value;
       }
     }
@@ -1378,13 +1384,13 @@ generateManualHandlingSummary();generateProfileBedSummary();generateEnvironmenta
         const row = conditionRoot.lastElementChild;
         if (row) {
           const name = row.querySelector('.condition-name');
-          const system = row.querySelector('.condition-system');
-          if (name) name.value = entry.name || '';
+          const system = row.querySelector('.condition-system');          if (name) name.value = entry.name || '';
           if (system && entry.system) system.value = entry.system;
         }
       });
       if (noCondition) noCondition.dispatchEvent(new Event('change', { bubbles: true }));
-    }    const medicationBody = form.querySelector('#medTable tbody');
+    }
+    const medicationBody = form.querySelector('#medTable tbody');
     if (medicationBody) {
       const rows = Array.isArray(answers.__medicationRows) && answers.__medicationRows.length
         ? answers.__medicationRows : [['', '', '', '', '']];
