@@ -28,6 +28,7 @@ describe('manager-only assessment workspace', () => {
     expect(assessment).toContain("answers.serviceUser = typeof answers.preferredName === \"string\" ? answers.preferredName : \"\"");
     expect(assessment).toContain("preferredNameField?.addEventListener('input'");
     expect(assessment).not.toContain('Service user full name / identifier');
+    expect(assessment).toContain("name.startsWith('mh')&&name!=='mhWillsPreferences'");
   });
 
 
