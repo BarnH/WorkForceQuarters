@@ -103,6 +103,7 @@
   .tab-btn.active[data-tab="am"]       { color: var(--accent-am);     border-bottom-color: var(--accent-am);     }
   .tab-btn.active[data-tab="lunch"]    { color: var(--accent-lunch);  border-bottom-color: var(--accent-lunch);  }
   .tab-btn.active[data-tab="eve"]      { color: var(--accent-eve);    border-bottom-color: var(--accent-eve);    }
+  .tab-btn.active[data-tab="goals"]    { color: var(--accent-bio);    border-bottom-color: var(--accent-bio);    }
   .tab-dot {
     display: inline-block; width: 7px; height: 7px; border-radius: 50%;
     margin-right: 6px; vertical-align: middle;
@@ -298,6 +299,246 @@
   .scroll-area::-webkit-scrollbar-track { background: transparent; }
   .scroll-area::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
 </style>
+  #cgApp{
+    --cg-cream:#FAF7F1;
+    --cg-paper:#FFFFFF;
+    --cg-ink:#26302E;
+    --cg-ink-soft:#5B655F;
+    --cg-teal:#14524F;
+    --cg-teal-deep:#0C3A38;
+    --cg-sage:#7C9C82;
+    --cg-sage-light:#E7EFE6;
+    --cg-clay:#B8714F;
+    --cg-line:#DEDCD2;
+    --cg-focus:#2E7D9A;
+    background:var(--cg-cream);
+    color:var(--cg-ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.5;
+    display:block;
+  }
+  #cgApp *{box-sizing:border-box;}
+  #cgApp a{color:var(--cg-teal);}
+  #cgApp .cg-header{
+    background:var(--cg-teal-deep);
+    color:#F3F1E8;
+    padding:28px 32px 24px;
+  }
+  #cgApp .cg-header .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    font-size:12px;
+    color:var(--cg-sage);
+    font-weight:600;
+    margin:0 0 6px;
+  }
+  #cgApp .cg-header h1{
+    margin:0;
+    font-size:26px;
+    font-weight:700;
+    letter-spacing:-.01em;
+  }
+  #cgApp .cg-header p.sub{
+    margin:8px 0 0;
+    color:#CBD7CE;
+    font-size:14px;
+    max-width:780px;
+  }
+  #cgApp .wrap{
+    max-width:980px;
+    margin:0 auto;
+    padding:28px 20px 80px;
+  }
+  #cgApp .panel{
+    background:var(--cg-paper);
+    border:1px solid var(--cg-line);
+    border-radius:10px;
+    padding:22px 24px;
+    margin-bottom:22px;
+  }
+  #cgApp .panel h2{
+    margin:0 0 14px;
+    font-size:15px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--cg-teal);
+    font-weight:700;
+  }
+  #cgApp .panel h2 .sub-label{
+    text-transform:none;
+    letter-spacing:normal;
+    font-weight:400;
+    color:var(--cg-ink-soft);
+    font-size:12px;
+  }
+  #cgApp label.field-label{
+    display:block;
+    font-size:13px;
+    font-weight:600;
+    color:var(--cg-ink-soft);
+    margin-bottom:6px;
+  }
+  #cgApp input[type="text"], #cgApp select{
+    width:100%;
+    padding:10px 12px;
+    border:1px solid var(--cg-line);
+    border-radius:6px;
+    font-size:15px;
+    font-family:inherit;
+    background:var(--cg-cream);
+    color:var(--cg-ink);
+  }
+  #cgApp input[type="text"]:focus, #cgApp select:focus, #cgApp button:focus{
+    outline:2px solid var(--cg-focus);
+    outline-offset:2px;
+  }
+  #cgApp .field-row{
+    display:grid;
+    grid-template-columns:1fr 220px;
+    gap:16px;
+  }
+  @media (max-width:560px){
+    #cgApp .field-row{grid-template-columns:1fr;}
+  }
+  #cgApp .checkbox-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:14px;
+    color:var(--cg-ink);
+    margin-bottom:14px;
+    cursor:pointer;
+  }
+  #cgApp .checkbox-row input{width:16px;height:16px;accent-color:var(--cg-teal);}
+  #cgApp .condition-row{
+    display:grid;
+    grid-template-columns:1fr 220px 34px;
+    gap:10px;
+    margin-bottom:10px;
+    align-items:center;
+  }
+  @media (max-width:620px){
+    #cgApp .condition-row{grid-template-columns:1fr;}
+  }
+  #cgApp .remove-condition-btn{
+    background:var(--cg-cream);
+    border:1px solid var(--cg-line);
+    border-radius:6px;
+    color:var(--cg-ink-soft);
+    font-size:16px;
+    line-height:1;
+    cursor:pointer;
+    height:38px;
+  }
+  #cgApp .remove-condition-btn:hover{background:#F3E3DC;color:var(--cg-clay);}
+  #cgApp #conditionEntries.disabled{opacity:.45;pointer-events:none;}
+  #cgApp .btn{
+    border:none;
+    border-radius:6px;
+    padding:10px 18px;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    font-family:inherit;
+  }
+  #cgApp .btn-primary{background:var(--cg-teal);color:#fff;}
+  #cgApp .btn-primary:hover{background:var(--cg-teal-deep);}
+  #cgApp .btn-secondary{background:var(--cg-sage-light);color:var(--cg-teal-deep);}
+  #cgApp .btn-secondary:hover{background:#DCE7DA;}
+  #cgApp .btn-ghost{background:transparent;color:var(--cg-teal);border:1px solid var(--cg-teal);}
+  #cgApp .btn-ghost:hover{background:var(--cg-sage-light);}
+  #cgApp .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;}
+  #cgApp #results{margin-top:6px;}
+  #cgApp .plan-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  #cgApp .plan-header h2{
+    margin:0;
+    font-size:19px;
+    color:var(--cg-teal-deep);
+    text-transform:none;
+    letter-spacing:normal;
+  }
+  #cgApp .plan-meta{font-size:13px;color:var(--cg-ink-soft);}
+  #cgApp .goal-card{
+    border:1px solid var(--cg-line);
+    border-left:4px solid var(--cg-sage);
+    border-radius:8px;
+    padding:16px 18px;
+    margin-bottom:14px;
+    background:var(--cg-paper);
+    position:relative;
+  }
+  #cgApp .goal-card h3{
+    margin:0 0 8px;
+    font-size:15px;
+    color:var(--cg-teal-deep);
+    padding-right:150px;
+  }
+  #cgApp .goal-card p.goal-text{
+    margin:0 0 8px;
+    font-size:14.5px;
+    border-radius:5px;
+    padding:4px 6px;
+    margin-left:-6px;
+    cursor:text;
+  }
+  #cgApp .goal-card p.goal-text:hover,
+  #cgApp .goal-card p.goal-text:focus{
+    background:var(--cg-sage-light);
+    outline:1px solid var(--cg-sage);
+  }
+  #cgApp .goal-card p.citation{
+    margin:0;
+    font-size:12px;
+    color:var(--cg-ink-soft);
+    font-style:italic;
+  }
+  #cgApp .copy-btn{
+    position:absolute;
+    top:12px;
+    right:14px;
+    background:var(--cg-cream);
+    border:1px solid var(--cg-line);
+    border-radius:5px;
+    font-size:11px;
+    padding:4px 9px;
+    cursor:pointer;
+    color:var(--cg-ink-soft);
+  }
+  #cgApp .copy-btn:hover{background:var(--cg-sage-light);color:var(--cg-teal-deep);}
+  #cgApp .rephrase-btn{
+    position:absolute;
+    top:12px;
+    right:64px;
+    background:var(--cg-cream);
+    border:1px solid var(--cg-line);
+    border-radius:5px;
+    font-size:11px;
+    padding:4px 9px;
+    cursor:pointer;
+    color:var(--cg-ink-soft);
+    white-space:nowrap;
+  }
+  #cgApp .rephrase-btn:hover{background:var(--cg-sage-light);color:var(--cg-teal-deep);}
+  #cgApp .disclaimer{
+    font-size:12.5px;
+    color:var(--cg-ink-soft);
+    background:var(--cg-sage-light);
+    border-radius:8px;
+    padding:14px 16px;
+    margin-top:22px;
+  }
+  @media print{
+    #cgApp .cg-header, #cgApp .panel:not(.print-plan), #cgApp .actions, #cgApp .copy-btn, #cgApp .rephrase-btn{display:none !important;}
+    #cgApp .goal-card{break-inside:avoid;}
+  }
+</style>
 </head>
 <body>
 
@@ -315,6 +556,7 @@
   <button class="tab-btn"        data-tab="am"     onclick="switchTab('am')">    <span class="tab-dot"></span>AM Call</button>
   <button class="tab-btn"        data-tab="lunch"  onclick="switchTab('lunch')"> <span class="tab-dot"></span>Lunchtime Call</button>
   <button class="tab-btn"        data-tab="eve"    onclick="switchTab('eve')">   <span class="tab-dot"></span>Evening Call</button>
+  <button class="tab-btn"        data-tab="goals"  onclick="switchTab('goals')"><span class="tab-dot"></span>Person-Centred Goals</button>
 </nav>
 
 <main class="main">
@@ -942,6 +1184,562 @@
   </div>
 </div>
 
+<div class="tab-panel" id="panel-goals">
+<div id="cgApp">
+<div class="cg-header">
+  <p class="eyebrow">CareBright</p>
+  <h1>Person-Centred Goals Generator</h1>
+  <p class="sub">Enter the individual's name and gender, and log any medical conditions, to generate a draft set of person-centred home support goals grounded in CareBright policy. Each goal offers several phrasings and is fully editable — review and personalise before adding to the care plan.</p>
+</div>
+
+<div class="wrap">
+
+  <div class="panel">
+    <h2>Service User</h2>
+    <div class="field-row">
+      <div>
+        <label class="field-label" for="userName">Name</label>
+        <input type="text" id="userName" placeholder="e.g. Mary O'Brien">
+      </div>
+      <div>
+        <label class="field-label" for="userGender">Gender</label>
+        <select id="userGender">
+          <option value="unspecified">Not specified</option>
+          <option value="female">Female (she/her)</option>
+          <option value="male">Male (he/him)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Medical Condition <span class="sub-label">(for reference on the plan)</span></h2>
+    <label class="checkbox-row">
+      <input type="checkbox" id="noConditionCheckbox">
+      No known / reported health condition
+    </label>
+    <div id="conditionEntries"></div>
+    <button class="btn btn-secondary" id="addConditionBtn" type="button">+ Add Medical Condition</button>
+    <datalist id="conditionOptions"></datalist>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="generateBtn" type="button">Generate Goals</button>
+      <button class="btn btn-ghost" id="clearBtn" type="button">Clear</button>
+    </div>
+  </div>
+
+  <div class="panel print-plan" id="resultsPanel" style="display:none;">
+    <div class="plan-header">
+      <h2 id="planTitle">Care Goals</h2>
+      <span class="plan-meta" id="planMeta"></span>
+    </div>
+    <p style="font-size:13px;color:var(--cg-ink-soft);margin:0 0 16px;">Each goal is written for home support, for this individual, and — where a medical condition is logged — references that condition directly. Click "⟳ Rephrase" to try another version, or click into any goal text to edit it and reflect this person's actual preferences and needs.</p>
+    <div id="results"></div>
+    <div class="actions" style="margin-top:6px;">
+      <button class="btn btn-secondary" id="copyAllBtn" type="button">Copy Full Plan</button>
+      <button class="btn btn-ghost" id="printBtn" type="button">Print</button>
+    </div>
+    <div class="disclaimer">
+      This is a drafting aid only. Starting text is generated from CareBright policy and a clinical-reasoning template — it must be reviewed, edited to reflect this individual's actual voice and assessed needs, and validated by a qualified member of the care team before being entered into their care plan.
+    </div>
+  </div>
+
+</div>
+</div>
+</div>
+
+<script>
+(function(){
+
+// =====================================================================
+// Base goals — policy-grounded, home-support-specific, with several
+// person-centred phrasings each. {NAME}/{Subj}/{subj}/{poss}/{obj} are
+// filled in from the name + gender fields.
+// =====================================================================
+const baseGoals = [
+  { id:'summary', title:'Summary',
+    citation:'CareBright Care Support Policy, Person-Centred Care & Delivery, pp. 3–5; CareBright Enablement Policy, Supporting Participation and Independence, pp. 4–6',
+    variants:[
+      "{NAME} should receive person-centred home support that promotes {poss} dignity, choice, safety, and wellbeing, delivered in a way that respects the routines and comforts of {poss} own home. Support should maintain {poss} existing abilities, reflect {poss} identified goals and preferences, and encourage {poss} continued participation in daily home life.",
+      "Support provided to {NAME} in {poss} own home should be person-centred, promoting dignity, choice, safety, and wellbeing at every visit. The Home Support Worker should respect the familiar routines of {poss} household, help {obj} maintain existing abilities, and actively support {poss} personal goals and preferences for daily living.",
+      "{NAME} should experience home support that is built around {poss} individual needs, respecting {poss} dignity, choices, safety, and general wellbeing within the comfort of {poss} own home. Support should preserve {poss} independence, encourage participation in everyday activities, and reflect {poss} personally identified goals.",
+      "Home support for {NAME} should be person-centred and delivered with sensitivity to the fact that this is {poss} own home. Support should uphold {poss} dignity and right to choice, protect {poss} safety, support {poss} emotional and physical wellbeing, and help {obj} maintain the skills and routines that matter to {obj}.",
+      "{NAME}'s home support should place {obj} at the centre of every decision, promoting dignity, choice, safety, and wellbeing while respecting the individuality of {poss} home environment. Support should focus on maintaining {poss} current abilities, encouraging active participation in home life, and working towards the goals {subj} has identified."
+    ]
+  },
+  { id:'communication', title:'Communication',
+    citation:'CareBright Care Support Policy, Person-Centred Care & Delivery, pp. 3–5; CareBright Consent and Assisted Decision-Making Policy (NMA-CADM), Supporting Will and Preferences, pp. 4–7',
+    variants:[
+      "{NAME} should be supported to communicate {poss} wishes, preferences, choices, and concerns in a way that is meaningful to {obj}, so {subj} can take an active role in decisions about {poss} care and daily life at home.",
+      "The Home Support Worker should support {NAME} to express {poss} wishes, preferences, and any concerns in a manner {obj} finds comfortable, allowing {obj} to participate fully in decisions about how support is delivered in {poss} own home.",
+      "{NAME} should be given the time, patience, and appropriate communication approach needed to share {poss} views, choices, and concerns, enabling {obj} to remain an active decision-maker in {poss} own care and home routine, in line with {poss} will and preferences.",
+      "Support for {NAME} should ensure {poss} voice is heard — whether through speech, gesture, written notes, or another preferred method — so {subj} can communicate {poss} wishes and concerns clearly and take part in decisions about {poss} home support.",
+      "{NAME} should be supported to communicate effectively with the Home Support Worker and family, in whatever form is most natural to {obj}, so that {poss} preferences, choices, and any worries are understood and reflected in the day-to-day support {obj} receives at home."
+    ]
+  },
+  { id:'breathing', title:'Breathing',
+    citation:'CareBright Care Support Policy, Person-Centred Care & Delivery, pp. 3–5; CareBright Oxygen and Dehumidifier Equipment in the Home Policy, Ref CL-11, pp. 3–5',
+    variants:[
+      "{NAME} should be supported to maintain {poss} baseline respiratory comfort and breathing rate while at home, with the Home Support Worker monitoring for any changes in {poss} breathing pattern, supporting {obj} with comfortable positioning, and reporting concerns promptly to the relevant healthcare professional.",
+      "Support for {NAME} should help {obj} maintain comfortable breathing within {poss} home environment, at a rate and pattern consistent with {poss} usual baseline, with the Home Support Worker alert to signs of breathlessness or respiratory distress and prepared to respond appropriately and report changes without delay.",
+      "{NAME}'s respiratory comfort and wellbeing should be supported at home through regular observation of {poss} breathing against {poss} known baseline, prompt reporting of any changes, and appropriate comfort measures such as positioning, in line with {poss} home support plan.",
+      "The Home Support Worker should monitor {NAME}'s breathing during home visits, checking that it remains consistent with {poss} usual baseline rate and pattern, ensuring {subj} is positioned comfortably, and escalating any concerns about {poss} breathing to the Home Support Manager or relevant healthcare contact.",
+      "{NAME} should receive support that safeguards {poss} respiratory wellbeing in the home, with the Home Support Worker recognising early signs of breathing difficulty or any change from {poss} baseline, offering reassurance and appropriate support, and reporting any changes swiftly to keep {obj} safe and comfortable."
+    ]
+  },
+  { id:'sleep', title:'Sleep',
+    citation:'CareBright Care Support Policy, Person-Centred Care & Delivery, pp. 3–5',
+    variants:[
+      "{NAME} should maintain a comfortable and restful sleep routine at home, with the Home Support Worker supporting {poss} preferred bedtime habits, ensuring the sleep environment is safe and comfortable, and reporting any ongoing sleep disturbance.",
+      "Support should help {NAME} settle into a restful night's sleep in {poss} own home, respecting {poss} usual bedtime routine and preferences, and monitoring for any changes in sleep pattern that may need to be reported.",
+      "{NAME}'s sleep routine should be supported in a way that promotes overall health, wellbeing, and daytime functioning, with the Home Support Worker maintaining consistency with {poss} preferred home bedtime habits and flagging any disruption.",
+      "Home support should help {NAME} achieve comfortable, restful sleep, with attention paid by the Home Support Worker to {poss} bedroom environment, preferred routine, and comfort, and any persistent sleep difficulties reported to the wider care team.",
+      "{NAME} should be supported to maintain a sleep pattern that suits {obj}, with the Home Support Worker respecting {poss} usual home bedtime routine, ensuring a comfortable sleeping environment, and noting any changes that could affect {poss} wellbeing."
+    ]
+  },
+  { id:'emotional', title:'Emotional Wellbeing',
+    citation:'CareBright Care Support Policy, Person-Centred Care & Delivery, pp. 3–5; CareBright Dignity and Respect Policy, Ref CL-5, pp. 3–5',
+    variants:[
+      "{NAME} should experience emotional wellbeing within {poss} own home through a supportive, respectful relationship with the Home Support Worker, meaningful conversation and engagement, and genuine opportunities to express {poss} thoughts, feelings, and any concerns about {poss} care.",
+      "Support at home should nurture {NAME}'s emotional wellbeing, with the Home Support Worker building a trusting relationship, taking time for meaningful engagement, and creating space for {obj} to share {poss} feelings and preferences openly.",
+      "{NAME} should feel emotionally supported at home, with the Home Support Worker showing warmth, respect, and genuine interest in {poss} life, offering companionship where welcomed, and listening to any concerns {obj} wishes to raise.",
+      "The Home Support Worker should support {NAME}'s emotional wellbeing by fostering a positive, respectful relationship, engaging {obj} in conversation and activities {obj} enjoys, and remaining attentive to changes in {poss} mood or wellbeing.",
+      "{NAME} should be supported to feel valued, heard, and emotionally well within {poss} own home, through a consistent, caring relationship with the Home Support Worker, meaningful daily interaction, and respect for {poss} personal preferences and feelings."
+    ]
+  },
+  { id:'nutrition', title:'Nutritional Intake',
+    citation:'CareBright Food and Nutrition Policy, Ref CL-5, Rev 3, pp. 3–6; CareBright Care Support Policy, Person-Centred Care & Delivery, pp. 3–5',
+    variants:[
+      "{NAME} should maintain adequate nutrition and hydration at home, with meals reflecting {poss} food preferences, cultural, religious, and dietary requirements, and the Home Support Worker offering assistance in a courteous, dignified manner and monitoring {poss} intake.",
+      "Support should help {NAME} eat and drink well at home, respecting {poss} preferences and any therapeutic or texture-modified dietary needs, with the Home Support Worker assisting at mealtimes and staying alert to signs of swallowing difficulty or reduced appetite.",
+      "{NAME}'s nutrition and hydration should be supported in a way that reflects {poss} personal tastes and assessed dietary needs, with the Home Support Worker helping create a relaxed, dignified mealtime environment and monitoring for any changes in eating or drinking patterns.",
+      "The Home Support Worker should support {NAME} to maintain good nutrition and hydration within {poss} home, offering meals and drinks in line with {poss} preferences and any dietary recommendations, and reporting concerns about appetite, weight, or fluid intake to the Home Support Manager.",
+      "{NAME} should receive support that ensures {subj} maintains adequate nutrition and hydration at home, with meals reflecting {poss} preferences and dietary requirements, appropriate assistance offered at a pace that suits {obj}, and any changes in appetite or swallowing reported promptly."
+    ]
+  },
+  { id:'bathing', title:'Bathing / Showering',
+    citation:'CareBright Care Support Policy, Person-Centred Care & Delivery, pp. 3–5; CareBright Dignity and Respect Policy, Ref CL-5, pp. 3–5',
+    variants:[
+      "{NAME} should maintain personal hygiene, comfort, and dignity at home through bathing or showering support that respects {poss} preferences, privacy, and individual care needs, with the Home Support Worker mindful of safety within the home bathroom environment.",
+      "Support with washing, bathing, or showering should help {NAME} maintain comfort and dignity, delivered by the Home Support Worker in a way that respects {poss} privacy and personal preferences, with care taken to ensure the home bathroom is safe to use.",
+      "{NAME} should be supported to maintain personal hygiene at home in a manner that upholds {poss} dignity and privacy, with the Home Support Worker respecting {poss} preferred routine and remaining alert to any safety hazards in the bathing area.",
+      "The Home Support Worker should support {NAME} with bathing or showering in a way that promotes independence where possible, respects {poss} privacy and preferences as a guest in {poss} home, and ensures the environment remains safe and comfortable throughout.",
+      "{NAME}'s personal hygiene needs should be met at home with dignity and respect, with the Home Support Worker supporting bathing or showering according to {poss} preferences, encouraging participation where {subj} is able, and maintaining a safe home bathroom environment."
+    ]
+  },
+  { id:'dressing', title:'Dressing',
+    citation:'CareBright Care Support Policy, Person-Centred Care & Delivery, pp. 3–5; CareBright Enablement Policy, Supporting Participation in Personal Care, pp. 4–6',
+    variants:[
+      "{NAME} should maintain comfort, dignity, and personal identity through support with dressing at home, with the Home Support Worker respecting {poss} clothing choices, offering assistance according to {poss} assessed needs, and encouraging {obj} to participate where possible.",
+      "Support with dressing should help {NAME} maintain {poss} personal style and self-esteem, with the Home Support Worker assisting as needed while respecting {poss} choice of clothing and encouraging independence within {poss} own home.",
+      "{NAME} should be supported to dress in a way that reflects {poss} personal preferences and identity, with the Home Support Worker offering assistance suited to {poss} assessed needs and allowing extra time where required.",
+      "The Home Support Worker should support {NAME} with dressing at home in a manner that respects {poss} dignity and clothing choices, encouraging {obj} to be as involved as possible and adapting support to {poss} changing needs.",
+      "{NAME}'s dressing needs should be met with sensitivity to {poss} comfort, dignity, and personal identity, with the Home Support Worker supporting clothing choices and offering practical assistance in line with {poss} assessed needs at home."
+    ]
+  },
+  { id:'skin', title:'Skin Care and Integrity',
+    citation:'CareBright Pressure Ulcer and Skin Integrity Policy – SSKIN Bundle, Ref CL-15, Rev 3, pp. 8–10; CareBright Care Support Policy, Person-Centred Care & Delivery, pp. 3–5',
+    variants:[
+      "{NAME} should maintain healthy skin at home, supported by the Home Support Worker following the SSKIN bundle — checking {poss} skin for redness or damage, supporting safe positioning and equipment (Surface), encouraging regular repositioning approximately every two hours where required (Keep moving), managing any incontinence-related skin risk (Incontinence), and supporting good nutrition and hydration (Nutrition) — with any concerns reported promptly.",
+      "Support should help {NAME} maintain skin integrity within {poss} home, with the Home Support Worker applying the SSKIN principles during personal care: observing {poss} skin, checking that any equipment or surfaces are suitable, supporting regular repositioning, addressing moisture from incontinence where relevant, and encouraging adequate nutrition — flagging any changes without delay.",
+      "{NAME}'s skin health should be protected through regular observation during home visits, in line with the SSKIN care bundle (Skin, Surface, Keep moving, Incontinence, Nutrition), with the Home Support Worker supporting repositioning and reporting any redness, soreness, or breakdown to the Home Support Manager promptly.",
+      "The Home Support Worker should support {NAME} to maintain healthy skin at home by following the SSKIN bundle — monitoring for signs of pressure damage, supporting suitable positioning and equipment, encouraging regular repositioning, managing moisture-related risk, and supporting good hydration and nutrition — and reporting concerns promptly. Home Support Workers are not permitted to apply or remove dressings.",
+      "{NAME} should receive care that minimises the risk of skin breakdown at home, with the Home Support Worker applying SSKIN bundle principles — Skin inspection, Surface and equipment checks, Keep moving through regular repositioning, Incontinence-related skin care, and Nutrition support — and escalating any concerns to the Home Support Manager without delay."
+    ]
+  },
+  { id:'bowel', title:'Bowels / Bladder',
+    citation:'CareBright Toilet Access and Management Policy, Ref CL-15, Rev 3, pp. 3–5; CareBright Continence Care Policy (NMA-CCP), pp. 4–13',
+    variants:[
+      "{NAME} should maintain comfort, dignity, and continence where possible at home, with the Home Support Worker supporting toileting needs promptly, discreetly, and with privacy, monitoring bowel and bladder patterns, and reporting any changes or red-flag symptoms to the Home Support Manager.",
+      "Support at home should help {NAME} maintain optimal bowel and bladder health, with the Home Support Worker assisting with toileting in a dignified, private manner, encouraging adequate fluid intake, and staying alert to any changes that should be reported.",
+      "{NAME} should be supported to access toileting facilities comfortably and with dignity at home, with the Home Support Worker respecting {poss} usual routine and wishes, monitoring for signs of continence difficulty or discomfort, and reporting concerns promptly.",
+      "The Home Support Worker should support {NAME}'s bowel and bladder health at home through timely, respectful toileting assistance, appropriate hand hygiene and infection prevention practices, and prompt reporting of any changes in pattern, comfort, or skin condition.",
+      "{NAME}'s continence and toileting needs should be supported with dignity and discretion at home, with the Home Support Worker assisting as required, observing bowel and bladder health, and flagging any concerns — including pain, bleeding, or a sudden change in habit — to the relevant healthcare contact."
+    ]
+  },
+  { id:'medication', title:'Medication',
+    citation:'CareBright Medication Policy, Ref CL-10, Rev 3, pp. 3–7; CareBright Care Support Policy, Person-Centred Care & Delivery, pp. 3–5',
+    variants:[
+      "{NAME} should receive safe, person-centred medication support at home, with the Home Support Worker prompting {obj} to take {poss} prescribed medication where specified in {poss} home support plan, respecting {poss} right to remain in control of {poss} own medicines, and recording all prompts.",
+      "Support with medication should help {NAME} stay on track with {poss} prescribed regime at home, with the Home Support Worker verbally prompting {obj} and, where agreed, assisting with simple tasks such as opening packaging — reporting any missed or refused doses to the Home Support Manager promptly.",
+      "{NAME}'s medication needs should be met through safe, person-centred prompting at home, in line with {poss} home support plan and with {poss} informed consent, with the Home Support Worker recording each prompt and escalating any concerns to the Home Support Manager or relevant healthcare professional.",
+      "The Home Support Worker should support {NAME} with medication in {poss} own home by prompting {obj} at the agreed times, respecting {poss} choice and level of involvement, and reporting any missed doses, refusals, or concerns without delay, in line with CareBright's Medication Policy.",
+      "{NAME} should be supported to manage {poss} medication safely at home, with the Home Support Worker prompting and, where agreed, assisting with practical tasks such as collecting prescriptions, while respecting that {NAME} remains in control of {poss} own medicines and recording all prompts accurately."
+    ]
+  },
+];
+
+// =====================================================================
+// Medical conditions — curated list, default body system, and system
+// options. Systems drive which goal(s) reference the condition directly.
+// =====================================================================
+const curatedConditions = [
+  "Arthritis","Asthma","Blood Pressure","Bowel","Cardiac / Vascular","Cancer",
+  "Cataract / Eyesight","Circulatory","COPD","Cranial / Brain","Dementia","Diabetes",
+  "Falls","Fractures","Hearing","Hernia","Joint Issue / Replacement",
+  "Macular Degeneration","Mental Health","Mobility","Motor Neuron Disease",
+  "Multiple Sclerosis","Parkinsons Disease","Prostate","Renal",
+  "Respiratory / Pulmonary","Skin Condition","Sleep","Spinal","Stroke","Thyroid","Vertigo"
+];
+
+const systemOptions = [
+  "Cardiovascular","Respiratory","Neurological","Musculoskeletal",
+  "Endocrine / Metabolic","Renal / Urinary","Gastrointestinal",
+  "Integumentary (Skin)","Sensory (Vision / Hearing)","Mental Health",
+  "Oncological","Other"
+];
+
+const conditionSystemMap = {
+  "arthritis":"Musculoskeletal","asthma":"Respiratory","blood pressure":"Cardiovascular",
+  "bowel":"Gastrointestinal","cardiac / vascular":"Cardiovascular","cancer":"Oncological",
+  "cataract / eyesight":"Sensory (Vision / Hearing)","circulatory":"Cardiovascular",
+  "copd":"Respiratory","cranial / brain":"Neurological","dementia":"Neurological",
+  "diabetes":"Endocrine / Metabolic","falls":"Musculoskeletal","fractures":"Musculoskeletal",
+  "hearing":"Sensory (Vision / Hearing)","hernia":"Gastrointestinal",
+  "joint issue / replacement":"Musculoskeletal","macular degeneration":"Sensory (Vision / Hearing)",
+  "mental health":"Mental Health","mobility":"Musculoskeletal","motor neuron disease":"Neurological",
+  "multiple sclerosis":"Neurological","parkinsons disease":"Neurological","prostate":"Renal / Urinary",
+  "renal":"Renal / Urinary","respiratory / pulmonary":"Respiratory","skin condition":"Integumentary (Skin)",
+  "sleep":"Other","spinal":"Musculoskeletal","stroke":"Neurological","thyroid":"Endocrine / Metabolic",
+  "vertigo":"Neurological"
+};
+
+// which goal(s) get a condition-specific clause for each system
+const systemGoalMap = {
+  "Cardiovascular":["breathing"],
+  "Respiratory":["breathing"],
+  "Neurological":["communication"],
+  "Musculoskeletal":["dressing"],
+  "Endocrine / Metabolic":["nutrition"],
+  "Renal / Urinary":["medication"],
+  "Gastrointestinal":["bowel"],
+  "Integumentary (Skin)":["skin"],
+  "Sensory (Vision / Hearing)":["communication"],
+  "Mental Health":["emotional"],
+  "Oncological":["emotional"],
+  "Other":[]
+};
+
+// one sentence appended to the Summary goal per system present
+const summaryClauses = {
+  "Cardiovascular":"This should take account of {poss} diagnosis of {DXLIST}, affecting {poss} cardiovascular system, including {poss} energy levels and tolerance for activity.",
+  "Respiratory":"This should take account of {poss} diagnosis of {DXLIST}, affecting {poss} respiratory system, including {poss} breathing and stamina during daily activity.",
+  "Neurological":"This should take account of {poss} diagnosis of {DXLIST}, affecting {poss} neurological system, including how {subj} processes information, communicates, and moves.",
+  "Musculoskeletal":"This should take account of {poss} diagnosis of {DXLIST}, affecting {poss} musculoskeletal system, including {poss} mobility, strength, and comfort with movement.",
+  "Endocrine / Metabolic":"This should take account of {poss} diagnosis of {DXLIST}, affecting {poss} endocrine system, including {poss} dietary needs and overall metabolic balance.",
+  "Renal / Urinary":"This should take account of {poss} diagnosis of {DXLIST}, affecting {poss} renal and urinary system, including {poss} fluid balance and medication needs.",
+  "Gastrointestinal":"This should take account of {poss} diagnosis of {DXLIST}, affecting {poss} gastrointestinal system, including {poss} diet, digestion, and bowel comfort.",
+  "Integumentary (Skin)":"This should take account of {poss} diagnosis of {DXLIST}, affecting {poss} skin, including the need for regular monitoring and preventative skin care in line with the SSKIN bundle.",
+  "Sensory (Vision / Hearing)":"This should take account of {poss} diagnosis of {DXLIST}, affecting {poss} sight or hearing, including how information and support are best communicated to {obj}.",
+  "Mental Health":"This should take account of {poss} diagnosis of {DXLIST}, affecting {poss} mental health, including {poss} mood, coping, and emotional support needs.",
+  "Oncological":"This should take account of {poss} diagnosis of {DXLIST}, including the impact this may have on {poss} energy, appetite, and emotional wellbeing.",
+  "Other":"This should take account of {poss} diagnosis of {DXLIST} and its impact on {poss} day-to-day support needs."
+};
+
+// secondary clause appended to the specific goal(s) mapped in systemGoalMap
+const secondaryClauses = {
+  "Cardiovascular":{ breathing:"As {NAME} has been diagnosed with {DXLIST}, the Home Support Worker should monitor for breathlessness, chest discomfort, or swelling of the ankles, and support {obj} to pace activity to protect {poss} cardiovascular health." },
+  "Respiratory":{ breathing:"As {NAME} has been diagnosed with {DXLIST}, the Home Support Worker should monitor {poss} breathing closely, support positioning that eases respiratory effort, and recognise early signs of a chest infection or flare-up, in line with CareBright's respiratory and oxygen therapy guidance." },
+  "Neurological":{ communication:"As {NAME} has been diagnosed with {DXLIST}, the Home Support Worker should allow extra time for {obj} to process and respond, use clear, simple language, and stay alert to any changes in {poss} cognition or communication." },
+  "Musculoskeletal":{ dressing:"As {NAME} has been diagnosed with {DXLIST}, the Home Support Worker should allow extra time when supporting {obj} with dressing, use adaptive aids where helpful, and be mindful of joint or movement limitations." },
+  "Endocrine / Metabolic":{ nutrition:"As {NAME} has been diagnosed with {DXLIST}, the Home Support Worker should support meal timing and food choices in line with {poss} condition, and stay alert to any signs that {poss} metabolic balance or weight needs attention." },
+  "Renal / Urinary":{ medication:"As {NAME} has been diagnosed with {DXLIST}, the Home Support Worker should be especially attentive when prompting medication linked to {poss} renal or urinary needs, and report any changes or concerns to the Home Support Manager." },
+  "Gastrointestinal":{ bowel:"As {NAME} has been diagnosed with {DXLIST}, the Home Support Worker should monitor {poss} bowel pattern and comfort closely, support dietary measures that ease symptoms, and report any changes promptly." },
+  "Integumentary (Skin)":{ skin:"As {NAME} has been diagnosed with {DXLIST}, the Home Support Worker should pay particular attention to {poss} skin during SSKIN checks, follow any prescribed treatment or skincare routine, and report changes without delay." },
+  "Sensory (Vision / Hearing)":{ communication:"As {NAME} has been diagnosed with {DXLIST}, the Home Support Worker should adapt how they communicate with {obj} — for example through clear speech, good lighting, or written cues — to support {poss} understanding and participation." },
+  "Mental Health":{ emotional:"As {NAME} has been diagnosed with {DXLIST}, the Home Support Worker should be especially attentive to {poss} mood and emotional wellbeing, offering consistent, reassuring support and responding sensitively to any signs of distress." },
+  "Oncological":{ emotional:"As {NAME} has been diagnosed with {DXLIST}, the Home Support Worker should offer additional emotional support, remain attentive to fatigue or low mood, and allow time and space for {obj} to talk about how {subj} is feeling." }
+};
+
+// =====================================================================
+// Pronoun handling
+// =====================================================================
+function getPronouns(gender){
+  if(gender === 'male') return { Subj:'He', subj:'he', poss:'his', obj:'him' };
+  if(gender === 'female') return { Subj:'She', subj:'she', poss:'her', obj:'her' };
+  return { Subj:'They', subj:'they', poss:'their', obj:'them' };
+}
+
+function personalize(template, name, gender, dxList){
+  const subject = name || 'The service user';
+  const p = getPronouns(gender);
+  return template
+    .replace(/\{NAME\}/g, subject)
+    .replace(/\{Subj\}/g, p.Subj)
+    .replace(/\{subj\}/g, p.subj)
+    .replace(/\{poss\}/g, p.poss)
+    .replace(/\{obj\}/g, p.obj)
+    .replace(/\{DXLIST\}/g, dxList || '');
+}
+
+function joinNames(list){
+  if(list.length === 0) return '';
+  if(list.length === 1) return list[0];
+  if(list.length === 2) return list[0] + ' and ' + list[1];
+  return list.slice(0,-1).join(', ') + ', and ' + list[list.length-1];
+}
+
+function hashString(str){
+  let h = 0;
+  for(let i=0;i<str.length;i++){ h = (h*31 + str.charCodeAt(i)) >>> 0; }
+  return h;
+}
+
+// =====================================================================
+// Medical condition entry rows
+// =====================================================================
+const conditionOptionsList = document.getElementById('conditionOptions');
+conditionOptionsList.innerHTML = curatedConditions.map(c => `<option value="${c}">`).join('');
+
+const conditionEntriesEl = document.getElementById('conditionEntries');
+let entryCounter = 0;
+
+function addConditionRow(prefillName){
+  entryCounter++;
+  const row = document.createElement('div');
+  row.className = 'condition-row';
+  row.setAttribute('data-idx', entryCounter);
+  row.innerHTML = `
+    <input type="text" class="condition-name" list="conditionOptions" placeholder="Add a Medical Condition not listed above" value="${prefillName ? prefillName.replace(/"/g,'&quot;') : ''}">
+    <select class="condition-system"></select>
+    <button class="remove-condition-btn" type="button" title="Remove">×</button>
+  `;
+  const select = row.querySelector('.condition-system');
+  select.innerHTML = systemOptions.map(s => `<option value="${s}">${s}</option>`).join('');
+
+  const nameInput = row.querySelector('.condition-name');
+  function autofillSystem(){
+    const key = nameInput.value.trim().toLowerCase();
+    if(conditionSystemMap[key] && select.getAttribute('data-user-touched') !== 'true'){
+      select.value = conditionSystemMap[key];
+    }
+  }
+  nameInput.addEventListener('input', autofillSystem);
+  nameInput.addEventListener('change', autofillSystem);
+  select.addEventListener('change', ()=> select.setAttribute('data-user-touched','true'));
+
+  row.querySelector('.remove-condition-btn').addEventListener('click', ()=> row.remove());
+
+  conditionEntriesEl.appendChild(row);
+  if(prefillName){ autofillSystem(); }
+}
+
+document.getElementById('addConditionBtn').addEventListener('click', ()=> addConditionRow());
+addConditionRow(); // start with one empty row
+
+const noConditionCheckbox = document.getElementById('noConditionCheckbox');
+const addConditionBtn = document.getElementById('addConditionBtn');
+noConditionCheckbox.addEventListener('change', ()=>{
+  const disabled = noConditionCheckbox.checked;
+  conditionEntriesEl.classList.toggle('disabled', disabled);
+  addConditionBtn.disabled = disabled;
+  addConditionBtn.style.opacity = disabled ? .45 : 1;});
+
+function getConditionEntries(){
+  if(noConditionCheckbox.checked) return [];
+  return Array.from(conditionEntriesEl.querySelectorAll('.condition-row')).map(row => ({
+    name: row.querySelector('.condition-name').value.trim(),
+    system: row.querySelector('.condition-system').value
+  })).filter(e => e.name.length > 0);
+}
+
+// =====================================================================
+// Clear
+// =====================================================================
+document.getElementById('clearBtn').addEventListener('click', ()=>{
+  document.getElementById('userName').value = '';
+  document.getElementById('userGender').value = 'unspecified';
+  noConditionCheckbox.checked = false;
+  conditionEntriesEl.classList.remove('disabled');
+  addConditionBtn.disabled = false;
+  addConditionBtn.style.opacity = 1;
+  conditionEntriesEl.innerHTML = '';
+  entryCounter = 0;
+  addConditionRow();
+  document.getElementById('resultsPanel').style.display = 'none';
+});
+
+// =====================================================================
+// Plan generation
+// =====================================================================
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function buildSystemsPresent(entries){
+  const systemsPresent = {}; // system -> [names]
+  entries.forEach(e => {
+    if(!systemsPresent[e.system]) systemsPresent[e.system] = [];
+    if(!systemsPresent[e.system].includes(e.name)) systemsPresent[e.system].push(e.name);
+  });
+  return systemsPresent;
+}
+
+function buildGoalText(goal, variantIndex, name, gender, systemsPresent){
+  let text = personalize(goal.variants[variantIndex], name, gender, '');
+  const extra = [];
+
+  if(goal.id === 'summary'){
+    Object.keys(systemsPresent).forEach(system => {
+      const dxList = joinNames(systemsPresent[system]);
+      const template = summaryClauses[system];
+      if(template) extra.push(personalize(template, name, gender, dxList));
+    });
+  } else {
+    Object.keys(systemsPresent).forEach(system => {
+      const goalsForSystem = systemGoalMap[system] || [];
+      if(goalsForSystem.includes(goal.id)){
+        const dxList = joinNames(systemsPresent[system]);
+        const template = secondaryClauses[system] && secondaryClauses[system][goal.id];
+        if(template) extra.push(personalize(template, name, gender, dxList));
+      }
+    });
+  }
+
+  if(extra.length) text += ' ' + extra.join(' ');
+  return text;
+}
+
+function generatePlan(){
+  const name = document.getElementById('userName').value.trim();
+  const gender = document.getElementById('userGender').value;
+  const entries = getConditionEntries();
+  const systemsPresent = buildSystemsPresent(entries);
+
+  const resultsPanel = document.getElementById('resultsPanel');
+  const results = document.getElementById('results');
+  const planTitle = document.getElementById('planTitle');
+  const planMeta = document.getElementById('planMeta');
+
+  planTitle.textContent = name ? `Care Goals — ${name}` : 'Care Goals';
+  if(noConditionCheckbox.checked){
+    planMeta.textContent = 'No known / reported health condition';
+  } else if(entries.length){
+    planMeta.textContent = 'Medical conditions on file: ' + entries.map(e => `${e.name} (${e.system})`).join(', ');
+  } else {
+    planMeta.textContent = '';
+  }
+
+  results.innerHTML = '';
+
+  baseGoals.forEach(goal => {
+    const card = document.createElement('div');
+    card.className = 'goal-card';
+    card.setAttribute('data-goalid', goal.id);
+
+    const variantIndex = hashString((name || 'no-name') + '::' + gender + '::' + goal.id) % goal.variants.length;
+    card.setAttribute('data-variant', variantIndex);
+
+    const text = buildGoalText(goal, variantIndex, name, gender, systemsPresent);
+
+    card.innerHTML = `
+      <button class="copy-btn" type="button">Copy</button>
+      <button class="rephrase-btn" type="button" title="Try alternate phrasing">⟳ Rephrase</button>
+      <h3>Goal – ${goal.title}</h3>
+      <p class="goal-text" contenteditable="true" spellcheck="false">${escapeHtml(text)}</p>
+      <p class="citation">(${escapeHtml(goal.citation)})</p>
+    `;
+    results.appendChild(card);
+  });
+
+  resultsPanel.style.display = 'block';
+  resultsPanel.scrollIntoView({ behavior:'smooth', block:'start' });
+
+  results.querySelectorAll('.copy-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const card = btn.closest('.goal-card');
+      copyToClipboard(buildGoalTextFromCard(card), btn);
+    });
+  });
+
+  results.querySelectorAll('.rephrase-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const card = btn.closest('.goal-card');
+      const goalId = card.getAttribute('data-goalid');
+      const goal = baseGoals.find(g => g.id === goalId);
+      const currentIndex = parseInt(card.getAttribute('data-variant'), 10);
+      const nextIndex = (currentIndex + 1) % goal.variants.length;
+      card.setAttribute('data-variant', nextIndex);
+
+      const nameNow = document.getElementById('userName').value.trim();
+      const genderNow = document.getElementById('userGender').value;
+      const entriesNow = getConditionEntries();
+      const systemsNow = buildSystemsPresent(entriesNow);
+      const newText = buildGoalText(goal, nextIndex, nameNow, genderNow, systemsNow);
+      card.querySelector('.goal-text').textContent = newText;
+    });
+  });
+}
+
+document.getElementById('generateBtn').addEventListener('click', generatePlan);
+
+function buildGoalTextFromCard(card){
+  const title = card.querySelector('h3').textContent;
+  const goalText = card.querySelector('.goal-text').innerText.trim();
+  const citation = card.querySelector('.citation').textContent;
+  return `${title}\n${goalText}\n${citation}`;
+}
+
+function buildFullPlanText(){
+  const name = document.getElementById('userName').value.trim();
+  let out = name ? `Care Goals — ${name}\n` : `Care Goals\n`;
+  const meta = document.getElementById('planMeta').textContent;
+  out += meta ? meta + '\n\n' : '\n';
+  document.querySelectorAll('#results .goal-card').forEach(card => {
+    out += buildGoalTextFromCard(card) + '\n\n';
+  });
+  out += 'This is a drafting aid only — review and individualise before adding to the care plan.';
+  return out;
+}
+
+document.getElementById('copyAllBtn').addEventListener('click', (e)=>{
+  copyToClipboard(buildFullPlanText(), e.target);
+});
+document.getElementById('printBtn').addEventListener('click', ()=> window.print());
+
+function copyToClipboard(text, btn){
+  navigator.clipboard.writeText(text).then(()=>{
+    const original = btn.textContent;
+    btn.textContent = 'Copied!';
+    setTimeout(()=>{ btn.textContent = original; }, 1500);
+  }).catch(()=>{
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    const original = btn.textContent;
+    btn.textContent = 'Copied!';
+    setTimeout(()=>{ btn.textContent = original; }, 1500);
+  });
+}
+
+
+window.__wfqGoalsSnapshot = function(){
+  return Array.from(document.querySelectorAll('#results .goal-card')).map(card=>({
+    id:card.getAttribute('data-goalid'),
+    title:card.querySelector('h3')?.textContent || '',
+    text:card.querySelector('.goal-text')?.textContent || '',
+    citation:card.querySelector('.citation')?.textContent || '',
+    variant:card.getAttribute('data-variant') || '0'
+  }));
+};
+window.__wfqRestoreGoals = function(items){
+  if(!Array.isArray(items) || !items.length) return;
+  generatePlan();
+  items.forEach(item=>{
+    const card=Array.from(document.querySelectorAll('#results .goal-card')).find(x=>x.getAttribute('data-goalid')===item.id);
+    if(!card) return;
+    const text=card.querySelector('.goal-text');
+    if(text && typeof item.text==='string') text.textContent=item.text;
+    if(item.variant!==undefined) card.setAttribute('data-variant',String(item.variant));
+  });
+};
+})();
+</script>
 </main>
 
 <script>
@@ -1335,10 +2133,10 @@ bioCarer(); bioPet(); bioKeybox(); genBio();
   function ageFromDob(dob){if(!dob)return '';const d=new Date(dob+'T00:00:00');if(Number.isNaN(d.getTime()))return '';const now=new Date();let age=now.getFullYear()-d.getFullYear();if(now.getMonth()<d.getMonth()||(now.getMonth()===d.getMonth()&&now.getDate()<d.getDate()))age--;return age>=0?String(age):'';}
   function deriveMobility(answers){const matches=Object.entries(answers||{}).filter(([k,v])=>/mobility|mobilis|transfer|ambulation|walkingAid/i.test(k)&&typeof v==='string'&&v.trim());const value=matches.map(([,v])=>v).join(' ').toLowerCase();if(/hoist/.test(value))return 'hoist';if(/steady/.test(value))return 'steady';if(/wheelchair/.test(value))return 'wheelchair';if(/walking frame|zimmer frame|walker/.test(value))return 'walking frame';if(/\bstick\b|cane/.test(value))return 'stick';return '';}
   function deriveDiagnoses(answers){const parts=[];if(typeof answers?.medicalCondition==='string'&&answers.medicalCondition.trim())parts.push(answers.medicalCondition.trim());if(Array.isArray(answers?.__conditionEntries))answers.__conditionEntries.forEach(x=>{if(typeof x==='string'&&x.trim())parts.push(x.trim());else if(x&&typeof x==='object'){const name=x.condition||x.name||x.conditionName||x.label;if(typeof name==='string'&&name.trim())parts.push(name.trim());}});return [...new Set(parts)].join('; ');}
-  function populateFromHsp(payload){const profile=payload.profile||{};const answers=payload.hspAnswers||{};const scores=payload.clinicalScores||{};window.__wfqClinicalScores=scores;setValue('b-name',profile.preferred_name||profile.full_name);setValue('b-age',ageFromDob(profile.date_of_birth));const gender=String(profile.gender||'').toLowerCase();const marital=String(profile.marital_status||'').toLowerCase();if(marital.includes('widow'))setValue('b-status','widow');else if(marital.includes('widower'))setValue('b-status','widower');else if(gender==='female')setValue('b-status','woman');else if(gender==='male')setValue('b-status','man');else setValue('b-status','person');setValue('b-diagnosis',deriveDiagnoses(answers));setValue('b-mobility',deriveMobility(answers));const measure=[];if(scores.morse)measure.push('Morse Fall Scale: '+scores.morse);if(scores.barthel)measure.push('Barthel Index: '+scores.barthel);if(scores.waterlow)measure.push('Waterlow: '+scores.waterlow);const out=document.getElementById('clinical-measures-output');if(out)out.textContent=measure.length?measure.join(' · ')+'. Values are sourced from this Health Support Plan version.':'No completed clinical scores are recorded in this Health Support Plan version.';genBio();}
-  function collectState(){const controls=Array.from(document.querySelectorAll('input,textarea,select')).map((el,index)=>({index,id:el.id||'',name:el.name||'',type:el.type||'',value:el.value,checked:el.type==='checkbox'||el.type==='radio'?!!el.checked:undefined}));const outputs={};['b-out','a-out','am-out','ln-out','ev-out'].forEach(id=>{const el=document.getElementById(id);if(el)outputs[id]=el.innerText||el.textContent||'';});return {controls,outputs};}
+  function populateFromHsp(payload){const profile=payload.profile||{};const answers=payload.hspAnswers||{};const scores=payload.clinicalScores||{};window.__wfqClinicalScores=scores;setValue('b-name',profile.preferred_name||profile.full_name);setValue('b-age',ageFromDob(profile.date_of_birth));const gender=String(profile.gender||'').toLowerCase();const marital=String(profile.marital_status||'').toLowerCase();if(marital.includes('widow'))setValue('b-status','widow');else if(marital.includes('widower'))setValue('b-status','widower');else if(gender==='female')setValue('b-status','woman');else if(gender==='male')setValue('b-status','man');else setValue('b-status','person');setValue('b-diagnosis',deriveDiagnoses(answers));setValue('b-mobility',deriveMobility(answers));setValue('userName',profile.preferred_name||profile.full_name);const pronouns=String(profile.pronouns||'').toLowerCase();setValue('userGender',gender==='female'||pronouns.includes('she')?'female':gender==='male'||pronouns.includes('he')?'male':'unspecified');const conditionRows=Array.isArray(answers.__conditionEntries)?answers.__conditionEntries:[];const conditionWrap=document.getElementById('conditionEntries');const addCondition=document.getElementById('addConditionBtn');if(conditionWrap&&addCondition&&!conditionWrap.dataset.hspPopulated){conditionWrap.innerHTML='';conditionRows.forEach(entry=>{addCondition.click();const row=conditionWrap.lastElementChild;if(!row)return;const name=row.querySelector('.condition-name');const system=row.querySelector('.condition-system');if(name)name.value=entry.name||entry.condition||'';if(system&&entry.system){const option=Array.from(system.options).find(o=>o.value===entry.system);if(option)system.value=entry.system;}});if(!conditionRows.length)addCondition.click();conditionWrap.dataset.hspPopulated='true';}const measure=[];if(scores.morse)measure.push('Morse Fall Scale: '+scores.morse);if(scores.barthel)measure.push('Barthel Index: '+scores.barthel);if(scores.waterlow)measure.push('Waterlow: '+scores.waterlow);const out=document.getElementById('clinical-measures-output');if(out)out.textContent=measure.length?measure.join(' · ')+'. Values are sourced from this Health Support Plan version.':'No completed clinical scores are recorded in this Health Support Plan version.';genBio();}
+  function collectState(){const controls=Array.from(document.querySelectorAll('input,textarea,select')).map((el,index)=>({index,id:el.id||'',name:el.name||'',type:el.type||'',value:el.value,checked:el.type==='checkbox'||el.type==='radio'?!!el.checked:undefined}));const outputs={};['b-out','a-out','am-out','ln-out','ev-out'].forEach(id=>{const el=document.getElementById(id);if(el)outputs[id]=el.innerText||el.textContent||'';});const goals=window.__wfqGoalsSnapshot?window.__wfqGoalsSnapshot():[];return {controls,outputs,goals};}
   function postState(){if(!initialised||locked||!window.parent||window.parent===window)return;window.parent.postMessage({channel:WFQ_CHANNEL,type:'WFQ_CLINICAL_DATA',payload:collectState()},window.location.origin);}
-  function restoreState(saved){if(!saved||!Array.isArray(saved.controls))return;const controls=Array.from(document.querySelectorAll('input,textarea,select'));saved.controls.forEach(item=>{const el=controls[item.index];if(!el)return;if(el.type==='checkbox'||el.type==='radio')el.checked=!!item.checked;else if(item.value!==undefined)el.value=item.value;});if(saved.outputs)Object.entries(saved.outputs).forEach(([id,value])=>{const el=document.getElementById(id);if(el&&typeof value==='string')el.textContent=value;});}
+  function restoreState(saved){if(!saved||!Array.isArray(saved.controls))return;const controls=Array.from(document.querySelectorAll('input,textarea,select'));saved.controls.forEach(item=>{const el=controls[item.index];if(!el)return;if(el.type==='checkbox'||el.type==='radio')el.checked=!!item.checked;else if(item.value!==undefined)el.value=item.value;});if(saved.outputs)Object.entries(saved.outputs).forEach(([id,value])=>{const el=document.getElementById(id);if(el&&typeof value==='string')el.textContent=value;});if(Array.isArray(saved.goals)&&window.__wfqRestoreGoals)window.__wfqRestoreGoals(saved.goals);}
   window.addEventListener('message',event=>{if(event.origin!==window.location.origin||event.source!==window.parent)return;const m=event.data;if(!m||m.channel!==WFQ_CHANNEL||m.type!=='WFQ_CLINICAL_INIT')return;populateFromHsp(m.payload||{});restoreState(m.payload?.saved||{});locked=!!m.payload?.locked;document.querySelectorAll('input,textarea,select').forEach(el=>el.disabled=locked);document.querySelectorAll('button').forEach(el=>{if(locked&&!el.classList.contains('btn-copy'))el.disabled=true;});initialised=true;postState();});
   document.addEventListener('input',()=>setTimeout(postState,0));document.addEventListener('change',()=>setTimeout(postState,0));document.addEventListener('click',event=>{if(event.target.closest('button'))setTimeout(postState,0);});
   if(window.parent!==window)window.parent.postMessage({channel:WFQ_CHANNEL,type:'WFQ_READY'},window.location.origin);
