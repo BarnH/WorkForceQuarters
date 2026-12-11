@@ -31,7 +31,7 @@ describe('CareBright Clinical Suite integration', () => {
   });
 
   it('contains syntactically valid inline JavaScript', () => {
-    const scripts = [...suite.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+    const scripts = [...suite.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
     expect(scripts.length).toBeGreaterThan(0);
     for (const match of scripts) {
       const source = match[1].trim();
