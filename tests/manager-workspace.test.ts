@@ -5,36 +5,51 @@ import { resolve } from 'node:path';
 const workspace = readFileSync(resolve(process.cwd(), 'components/ClinicalWorkspace.tsx'), 'utf8');
 const migration = readFileSync(resolve(process.cwd(), 'supabase/migrations/20261211210032_private_manager_assessment_storage.sql'), 'utf8');
 const layout = readFileSync(resolve(process.cwd(), 'app/(protected)/layout.tsx'), 'utf8');
+const dashboard = readFileSync(resolve(process.cwd(), 'app/(protected)/dashboard/page.tsx'), 'utf8');
 const assessment = readFileSync(resolve(process.cwd(), 'public/assessments/carebright-v12.html'), 'utf8');
 
 describe('manager-only assessment workspace', () => {
   it('stores assessment documents only in the private Storage bucket', () => {
-    expect(workspace).toContain(".upload(path, new Blob");
-    expect(workspace).toContain(".download(path)");
-    expect(workspace).toContain(".remove([savedPathRef.current])");
+    expect(workspace).toContain('.upload(path, new Blob');
+    expect(workspace).toContain('.download(path)');
+    expect(workspace).toContain('.remove([savedPathRef.current])');
     expect(workspace).not.toContain("from('support_plan_assessments')");
     expect(migration).toContain("values ('manager-assessments', 'manager-assessments', false");
   });
 
   it('restricts saved files to organisation managers and administrators', () => {
-    expect(migration).toContain("private.my_org()");
-    expect(migration).toContain("private.my_role()");
+    expect(migration).toContain('private.my_org()');
+    expect(migration).toContain('private.my_role()');
     expect(migration).toContain("in ('admin','manager')");
   });
 
   it('limits the interim assessment identifier to preferred name only', () => {
     expect(assessment).toContain('Preferred name (working label only)');
     expect(assessment).toContain('Do not enter a full name, client number or other identifying details');
-    expect(assessment).toContain("answers.serviceUser = typeof answers.preferredName === \"string\" ? answers.preferredName : \"\"");
+    expect(assessment).toContain('answers.serviceUser = typeof answers.preferredName === "string" ? answers.preferredName : ""');
     expect(assessment).toContain("preferredNameField?.addEventListener('input'");
     expect(assessment).not.toContain('Service user full name / identifier');
   });
 
-  it('makes the Clinical Suite the active workspace navigation', () => {
-    expect(layout).toContain('/clinical-suite');
-    expect(layout).toContain('CARE MANAGEMENT');
-    expect(layout).toContain('Weekly Schedule &amp; KPI');
-    expect(layout).toContain('Organisation settings');
-    expect(layout).not.toContain('> Service users</Link>');
+  it('exposes only the assessment workspace in navigation and dashboard', () => {
+    expect(layout).toContain('href="/clinical-suite"');
+    expect(layout).toContain('> Assessment</Link>');
+    expect(layout).not.toContain('CARE MANAGEMENT');
+    expect(layout).not.toContain('Weekly Schedule');
+    expect(layout).not.toContain('Organisation settings');
+    expect(dashboard).toContain('Open assessment workspace');
+    expect(dashboard).not.toContain('Monthly Report');
+    expect(workspace).not.toContain('care-plan-suite.html');
+    expect(workspace).not.toContain('Policies &amp; Procedures');
+  });
+
+  it('retains explicit save, reopen and delete controls', () => {
+    expect(workspace).toContain('Save for later');
+    expect(workspace).toContain('openSaved');
+    expect(workspace).toContain('Permanently delete this saved assessment file');
+  });
+
+  it('guards the Manual Handling Wills and Preferences generator against a self-trigger loop', () => {
+    expect(assessment).toContain("name.startsWith('mh')&&name!=='mhWillsPreferences'");
   });
 });
