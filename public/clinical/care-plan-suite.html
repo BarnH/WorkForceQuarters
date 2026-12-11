@@ -338,7 +338,7 @@
         <div class="fg-row cols-3">
           <div class="fg"><label>Status</label>
             <select id="b-status" onchange="genBio()">
-              <option value="man">man</option><option value="woman">woman</option>
+              <option value="person">person (not specified)</option><option value="man">man</option><option value="woman">woman</option>
               <option value="widow">widow</option><option value="widower">widower</option>
             </select></div>
           <div class="fg"><label>Living</label>
@@ -991,7 +991,7 @@ function bioPet() {
   document.getElementById('b-pet-group').classList.toggle('hidden', document.getElementById('b-pet').value !== 'has-pet');
 }
 function bioKeybox() {
-  document.getElementById('b-keybox-group').classList.toggle('hidden', document.getElementById('b-protocol').value !== 'keybox');
+  // Key-box codes are deliberately not collected or rendered in the Clinical Suite.
 }
 function genBio() {
   const name   = document.getElementById('b-name').value.trim();
@@ -1016,8 +1016,8 @@ function genBio() {
   const agency = document.getElementById('b-agency').value;
 
   const client = name || 'The client';
-  const she    = (status === 'woman' || status === 'widow') ? 'She' : 'He';
-  const her    = (status === 'woman' || status === 'widow') ? 'her' : 'his';
+  const she    = (status === 'woman' || status === 'widow') ? 'She' : status === 'person' ? 'They' : 'He';
+  const her    = (status === 'woman' || status === 'widow') ? 'her' : status === 'person' ? 'their' : 'his';
 
   let segs = [];
   if (name && age) segs.push(`${client} is a ${age}-year-old ${status} who ${living} in ${prop}.`);
@@ -1337,7 +1337,7 @@ bioCarer(); bioPet(); bioKeybox(); genBio();
   function ageFromDob(dob){if(!dob)return '';const d=new Date(dob+'T00:00:00');if(Number.isNaN(d.getTime()))return '';const now=new Date();let age=now.getFullYear()-d.getFullYear();if(now.getMonth()<d.getMonth()||(now.getMonth()===d.getMonth()&&now.getDate()<d.getDate()))age--;return age>=0?String(age):'';}
   function deriveMobility(answers){const matches=Object.entries(answers||{}).filter(([k,v])=>/mobility|mobilis|transfer|ambulation|walkingAid/i.test(k)&&typeof v==='string'&&v.trim());const value=matches.map(([,v])=>v).join(' ').toLowerCase();if(/hoist/.test(value))return 'hoist';if(/steady/.test(value))return 'steady';if(/wheelchair/.test(value))return 'wheelchair';if(/walking frame|zimmer frame|walker/.test(value))return 'walking frame';if(/\bstick\b|cane/.test(value))return 'stick';return '';}
   function deriveDiagnoses(answers){const parts=[];if(typeof answers?.medicalCondition==='string'&&answers.medicalCondition.trim())parts.push(answers.medicalCondition.trim());if(Array.isArray(answers?.__conditionEntries))answers.__conditionEntries.forEach(x=>{if(typeof x==='string'&&x.trim())parts.push(x.trim());else if(x&&typeof x==='object'){const name=x.condition||x.name||x.conditionName||x.label;if(typeof name==='string'&&name.trim())parts.push(name.trim());}});return [...new Set(parts)].join('; ');}
-  function populateFromHsp(payload){const profile=payload.profile||{};const answers=payload.hspAnswers||{};const scores=payload.clinicalScores||{};window.__wfqClinicalScores=scores;setValue('b-name',profile.preferred_name||profile.full_name);setValue('b-age',ageFromDob(profile.date_of_birth));const gender=String(profile.gender||'').toLowerCase();const marital=String(profile.marital_status||'').toLowerCase();setValue('b-status',marital.includes('widow')?'widow':marital.includes('widower')?'widower':gender==='female'?'woman':'man');setValue('b-diagnosis',deriveDiagnoses(answers));setValue('b-mobility',deriveMobility(answers));const measure=[];if(scores.morse)measure.push('Morse Fall Scale: '+scores.morse);if(scores.barthel)measure.push('Barthel Index: '+scores.barthel);if(scores.waterlow)measure.push('Waterlow: '+scores.waterlow);const out=document.getElementById('clinical-measures-output');if(out)out.textContent=measure.length?measure.join(' · ')+'. Values are sourced from this Health Support Plan version.':'No completed clinical scores are recorded in this Health Support Plan version.';genBio();}
+  function populateFromHsp(payload){const profile=payload.profile||{};const answers=payload.hspAnswers||{};const scores=payload.clinicalScores||{};window.__wfqClinicalScores=scores;setValue('b-name',profile.preferred_name||profile.full_name);setValue('b-age',ageFromDob(profile.date_of_birth));const gender=String(profile.gender||'').toLowerCase();const marital=String(profile.marital_status||'').toLowerCase();if(marital.includes('widow'))setValue('b-status','widow');else if(marital.includes('widower'))setValue('b-status','widower');else if(gender==='female')setValue('b-status','woman');else if(gender==='male')setValue('b-status','man');else setValue('b-status','person');setValue('b-diagnosis',deriveDiagnoses(answers));setValue('b-mobility',deriveMobility(answers));const measure=[];if(scores.morse)measure.push('Morse Fall Scale: '+scores.morse);if(scores.barthel)measure.push('Barthel Index: '+scores.barthel);if(scores.waterlow)measure.push('Waterlow: '+scores.waterlow);const out=document.getElementById('clinical-measures-output');if(out)out.textContent=measure.length?measure.join(' · ')+'. Values are sourced from this Health Support Plan version.':'No completed clinical scores are recorded in this Health Support Plan version.';genBio();}
   function collectState(){const controls=Array.from(document.querySelectorAll('input,textarea,select')).map((el,index)=>({index,id:el.id||'',name:el.name||'',type:el.type||'',value:el.value,checked:el.type==='checkbox'||el.type==='radio'?!!el.checked:undefined}));const outputs={};['b-out','a-out','am-out','ln-out','ev-out'].forEach(id=>{const el=document.getElementById(id);if(el)outputs[id]=el.innerText||el.textContent||'';});return {controls,outputs};}
   function postState(){if(!initialised||locked||!window.parent||window.parent===window)return;window.parent.postMessage({channel:WFQ_CHANNEL,type:'WFQ_CLINICAL_DATA',payload:collectState()},window.location.origin);}
   function restoreState(saved){if(!saved||!Array.isArray(saved.controls))return;const controls=Array.from(document.querySelectorAll('input,textarea,select'));saved.controls.forEach(item=>{const el=controls[item.index];if(!el)return;if(el.type==='checkbox'||el.type==='radio')el.checked=!!item.checked;else if(item.value!==undefined)el.value=item.value;});if(saved.outputs)Object.entries(saved.outputs).forEach(([id,value])=>{const el=document.getElementById(id);if(el&&typeof value==='string')el.textContent=value;});}
