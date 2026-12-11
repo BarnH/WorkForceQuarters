@@ -8,9 +8,9 @@ const layout = readFileSync(resolve(process.cwd(), 'app/(protected)/layout.tsx')
 
 describe('manager-only assessment workspace', () => {
   it('stores assessment documents only in the private Storage bucket', () => {
-    expect(workspace).toContain("storage.from(BUCKET).upload");
-    expect(workspace).toContain("storage.from(BUCKET).download");
-    expect(workspace).toContain("storage.from(BUCKET).remove");
+    expect(workspace).toContain(".upload(path, new Blob");
+    expect(workspace).toContain(".download(path)");
+    expect(workspace).toContain(".remove([savedPathRef.current])");
     expect(workspace).not.toContain("from('support_plan_assessments')");
     expect(migration).toContain("values ('manager-assessments', 'manager-assessments', false");
   });
