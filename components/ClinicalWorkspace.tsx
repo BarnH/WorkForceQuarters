@@ -205,7 +205,15 @@ export default function ClinicalWorkspace({ organisationId, assessorName }: { or
         <div><p className="eyebrow">STAFF WORKSPACE · CAREBRIGHT</p><h1>Clinical Suite</h1><p className="muted">Clinical assessments, risk tools, care plans, goals, policies and referral documentation.</p></div>
         <button type="button" className="quiet" onClick={newAssessment} disabled={busy}>New assessment</button>
       </section>
-      <section className="clinical-module-grid" aria-label="Clinical Suite modules">\n        <a className="clinical-module-card" href="#assessment-workspace"><strong>Service User Support Plan Assessment</strong><span>Parts 1 and 2 · Automated Wills and Preferences</span></a>\n        <a className="clinical-module-card" href="#assessment-workspace"><strong>Manual Handling &amp; Risk Assessments</strong><span>Moving and handling · Morse · Waterlow · Barthel · Environmental Risk</span></a>\n        <a className="clinical-module-card" href="#care-plan-workspace"><strong>Care Plans &amp; Goals</strong><span>Clinical notes · Person-centred goals · Daily call plans</span></a>\n        <a className="clinical-module-card" href="/clinical/policies"><strong>Policies &amp; Procedures</strong><span>CareBright policy library and references</span></a>\n        <div className="clinical-module-card unavailable" aria-disabled="true"><strong>PCCC Referral Form</strong><span>Fillable PDF template not yet supplied for integration</span></div>\n      </section>\n      <p className="workspace-privacy-note">Browser-based workspace. Use only on an approved, secure device. Data may be stored locally. Saved working files are stored only when an authorised manager selects Save for later.</p>\n      <section className="form-panel workspace-toolbar">
+      <section className="clinical-module-grid" aria-label="Clinical Suite modules">
+        <a className="clinical-module-card" href="#assessment-workspace"><strong>Service User Support Plan Assessment</strong><span>Parts 1 and 2 · Automated Wills and Preferences</span></a>
+        <a className="clinical-module-card" href="#assessment-workspace"><strong>Manual Handling &amp; Risk Assessments</strong><span>Moving and handling · Morse · Waterlow · Barthel · Environmental Risk</span></a>
+        <a className="clinical-module-card" href="#care-plan-workspace"><strong>Care Plans &amp; Goals</strong><span>Clinical notes · Person-centred goals · Daily call plans</span></a>
+        <a className="clinical-module-card" href="/clinical/policies"><strong>Policies &amp; Procedures</strong><span>CareBright policy library and references</span></a>
+        <div className="clinical-module-card unavailable" aria-disabled="true"><strong>PCCC Referral Form</strong><span>Fillable PDF template not yet supplied for integration</span></div>
+      </section>
+      <p className="workspace-privacy-note">Browser-based workspace. Use only on an approved, secure device. Data may be stored locally. Saved working files are stored only when an authorised manager selects Save for later.</p>
+      <section className="form-panel workspace-toolbar">
         <div className="field"><label htmlFor="preferred-name">Preferred name only</label><input id="preferred-name" type="text" maxLength={80} autoComplete="off" value={preferredName} onChange={e => { setPreferredName(e.target.value); markDirty(); window.setTimeout(() => { sendHspInit(); sendClinicalInit(); }, 0); }} placeholder="Enter preferred name" /></div>
         <div className="workspace-actions">
           <button type="button" onClick={saveForLater} disabled={busy || !preferredName.trim()}>Save for later</button>
@@ -228,7 +236,8 @@ export default function ClinicalWorkspace({ organisationId, assessorName }: { or
             <button type="button" className="quiet" onClick={() => { sendClinicalInit(); setTab('clinical'); }}>Refresh Clinical Suite from HSP</button>
           </div>
           <iframe ref={hspFrame} title="CareBright Health Support Plans 1 and 2, Manual Handling and Environmental Risk Assessment" src="/assessments/carebright-v12.html" onLoad={sendHspInit} style={{ display: tab === 'hsp' ? 'block' : 'none', width: '100%', minHeight: 1250, height: 'calc(100vh - 360px)', border: '1px solid #cbd5df', borderRadius: 10, background: '#fff' }} />
-          <div id="care-plan-workspace" />\n          <iframe ref={clinicalFrame} title="Care plans, person-centred goals, clinical notes and daily call plans" src="/clinical/care-plan-suite.html" onLoad={sendClinicalInit} style={{ display: tab === 'clinical' ? 'block' : 'none', width: '100%', minHeight: 1250, height: 'calc(100vh - 360px)', border: '1px solid #cbd5df', borderRadius: 10, background: '#fff' }} />
+          <div id="care-plan-workspace" />
+          <iframe ref={clinicalFrame} title="Care plans, person-centred goals, clinical notes and daily call plans" src="/clinical/care-plan-suite.html" onLoad={sendClinicalInit} style={{ display: tab === 'clinical' ? 'block' : 'none', width: '100%', minHeight: 1250, height: 'calc(100vh - 360px)', border: '1px solid #cbd5df', borderRadius: 10, background: '#fff' }} />
         </div>
       </section>
     </main>
