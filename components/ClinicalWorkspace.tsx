@@ -58,7 +58,7 @@ export default function ClinicalWorkspace({ organisationId, assessorName }: { or
         profile: { full_name: preferredName, preferred_name: preferredName },
         hspAnswers: hspRef.current,
         clinicalScores: scoreValues(hspRef.current),
-        assessmentDate: new Date().toISOString().slice(0, 10),
+        assessmentDate: assessmentDateRef.current,
         assessorName,
         saved: clinicalRef.current,
         locked: false,
@@ -188,6 +188,8 @@ export default function ClinicalWorkspace({ organisationId, assessorName }: { or
     else {
       savedPathRef.current = null;
       setActiveFile('');
+      dirtyRef.current = false;
+      setDirty(false);
       newAssessment();
       setMessage('Saved assessment permanently deleted.');
       await refreshSaved();
