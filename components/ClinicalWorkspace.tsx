@@ -83,6 +83,7 @@ export default function ClinicalWorkspace({ organisationId, assessorName }: { or
       if (event.source === hspFrame.current?.contentWindow && event.data?.channel === HSP_CHANNEL && event.data?.type === 'WFQ_DATA' && event.data.payload) {
         hspRef.current = event.data.payload as Data;
         markDirty();
+        window.setTimeout(sendClinicalInit, 0);
       }
       if (event.source === clinicalFrame.current?.contentWindow && event.data?.channel === CLINICAL_CHANNEL && event.data?.type === 'WFQ_CLINICAL_DATA' && event.data.payload) {
         clinicalRef.current = event.data.payload as Data;
@@ -91,7 +92,7 @@ export default function ClinicalWorkspace({ organisationId, assessorName }: { or
     };
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
-  }, [markDirty]);
+  }, [markDirty, sendClinicalInit]);
 
   useEffect(() => {
     const warn = (event: BeforeUnloadEvent) => {
@@ -137,7 +138,6 @@ export default function ClinicalWorkspace({ organisationId, assessorName }: { or
       const { error: uploadError } = await supabaseBrowser().storage.from(BUCKET)
         .upload(path, new Blob([JSON.stringify(document)], { type: 'application/json' }), {
           contentType: 'application/json', upsert: Boolean(savedPathRef.current),
-          metadata: { preferredName: preferredName.trim(), schemaVersion: 1 },
         });
       if (uploadError) throw uploadError;
       savedPathRef.current = path;
