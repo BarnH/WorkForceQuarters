@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareBright — Care Plan Suite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0f4f8;
+    --surface: #ffffff;
+    --surface2: #f7fafc;
+    --border: #dde3eb;
+    --border-light: #edf2f7;
+    --text: #1a2332;
+    --text-2: #4a5568;
+    --text-3: #8896ab;
+    --accent-bio: #2563eb;
+    --accent-assess: #0891b2;
+    --accent-am: #059669;
+    --accent-lunch: #d97706;
+    --accent-eve: #7c3aed;
+    --accent-bio-light: #dbeafe;
+    --accent-assess-light: #cffafe;
+    --accent-am-light: #d1fae5;
+    --accent-lunch-light: #fef3c7;
+    --accent-eve-light: #ede9fe;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+    --shadow-lg: 0 12px 32px rgba(0,0,0,0.1);
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* ─── Header ─── */
+  .app-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+  }
+  .logo-mark {
+    width: 34px; height: 34px;
+    background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 16px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .app-title { font-size: 17px; font-weight: 700; letter-spacing: -0.3px; }
+  .app-sub { font-size: 12px; color: var(--text-3); font-weight: 400; margin-left: 4px; }
+
+  /* ─── Tab Navigation ─── */
+  .tab-nav {
+    display: flex;
+    gap: 4px;
+    padding: 16px 28px 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tab-nav::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    padding: 9px 16px;
+    border: none;
+    background: none;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-3);
+    white-space: nowrap;
+    position: relative;
+    transition: color 0.15s, background 0.15s;
+    border-bottom: 2px solid transparent;
+  }
+  .tab-btn:hover { color: var(--text-2); background: var(--bg); }
+  .tab-btn.active { color: var(--text); font-weight: 600; }
+  .tab-btn.active[data-tab="bio"]      { color: var(--accent-bio);    border-bottom-color: var(--accent-bio);    }
+  .tab-btn.active[data-tab="assess"]   { color: var(--accent-assess); border-bottom-color: var(--accent-assess); }
+  .tab-btn.active[data-tab="am"]       { color: var(--accent-am);     border-bottom-color: var(--accent-am);     }
+  .tab-btn.active[data-tab="lunch"]    { color: var(--accent-lunch);  border-bottom-color: var(--accent-lunch);  }
+  .tab-btn.active[data-tab="eve"]      { color: var(--accent-eve);    border-bottom-color: var(--accent-eve);    }
+  .tab-dot {
+    display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+    margin-right: 6px; vertical-align: middle;
+  }
+  [data-tab="bio"]    .tab-dot { background: var(--accent-bio);    }
+  [data-tab="assess"] .tab-dot { background: var(--accent-assess); }
+  [data-tab="am"]     .tab-dot { background: var(--accent-am);     }
+  [data-tab="lunch"]  .tab-dot { background: var(--accent-lunch);  }
+  [data-tab="eve"]    .tab-dot { background: var(--accent-eve);    }
+
+  /* ─── Main Layout ─── */
+  .main { padding: 24px 28px; max-width: 1300px; margin: 0 auto; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ─── Two-col grid for bio & checklist tools ─── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ─── Cards ─── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  .card-header {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border-light);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px;
+  }
+  .card-title {
+    font-size: 13px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.6px; color: var(--text-2);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card-title-bar {
+    width: 3px; height: 14px; border-radius: 2px;
+  }
+  .card-body { padding: 18px; }
+
+  /* ─── Section heading inside forms ─── */
+  .section-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.8px; color: var(--text-3);
+    padding: 10px 0 6px;
+    border-bottom: 1px solid var(--border-light);
+    margin-bottom: 12px;
+    margin-top: 18px;
+  }
+  .section-label:first-child { margin-top: 0; }
+
+  /* ─── Form controls ─── */
+  .fg { margin-bottom: 12px; }
+  .fg label { display: block; font-size: 12px; font-weight: 600; color: var(--text-2); margin-bottom: 4px; }
+  .fg-row { display: grid; gap: 10px; }
+  .fg-row.cols-2 { grid-template-columns: 1fr 1fr; }
+  .fg-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .fg-row.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+
+  input[type="text"], input[type="number"], input[type="date"], select, textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    background: var(--surface);
+    transition: border-color 0.15s, box-shadow 0.15s;
+    appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none; border-color: #93c5fd;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+  }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238896ab' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 10px center;
+    padding-right: 28px;
+  }
+  textarea { resize: vertical; min-height: 72px; }
+  .hidden { display: none !important; }
+
+  /* ─── Output pane ─── */
+  .output-pane {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    display: flex; flex-direction: column;
+    position: sticky; top: 80px;
+  }
+  .output-header {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border-light);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px;
+  }
+  .output-label { font-size: 12px; font-weight: 600; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.6px; }
+  .output-body {
+    padding: 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text);
+    white-space: pre-wrap;
+    min-height: 200px;
+    flex: 1;
+  }
+  .output-empty { color: var(--text-3); font-style: italic; font-family: 'DM Sans', sans-serif; }
+
+  /* ─── Buttons ─── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 14px; border: none; border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all 0.15s; white-space: nowrap;
+  }
+  .btn-primary-bio    { background: var(--accent-bio);    color: #fff; }
+  .btn-primary-bio:hover    { background: #1d4ed8; }
+  .btn-primary-assess { background: var(--accent-assess); color: #fff; }
+  .btn-primary-assess:hover { background: #0e7490; }
+  .btn-primary-am     { background: var(--accent-am);     color: #fff; }
+  .btn-primary-am:hover     { background: #047857; }
+  .btn-primary-lunch  { background: var(--accent-lunch);  color: #fff; }
+  .btn-primary-lunch:hover  { background: #b45309; }
+  .btn-primary-eve    { background: var(--accent-eve);    color: #fff; }
+  .btn-primary-eve:hover    { background: #6d28d9; }
+  .btn-copy { background: var(--surface2); border: 1px solid var(--border); color: var(--text-2); }
+  .btn-copy:hover { background: var(--bg); }
+  .btn-generate { width: 100%; justify-content: center; margin-top: 12px; padding: 11px; }
+  .btn svg { flex-shrink: 0; }
+
+  /* ─── Checkbox group ─── */
+  .check-group { margin: 8px 0; }
+  .check-item {
+    display: flex; align-items: flex-start; gap: 9px;
+    padding: 5px 8px; border-radius: 5px;
+    cursor: pointer; transition: background 0.1s;
+  }
+  .check-item:hover { background: var(--bg); }
+  .check-item input[type="checkbox"], .check-item input[type="radio"] {
+    width: 15px; height: 15px; flex-shrink: 0; margin-top: 2px;
+    accent-color: var(--accent-am); cursor: pointer;
+  }
+  .check-item label { cursor: pointer; font-size: 13px; line-height: 1.4; color: var(--text); }
+  .check-item.danger label { color: var(--danger); font-weight: 600; }
+  .sub-checks {
+    margin-left: 24px; padding: 8px 10px;
+    background: var(--bg); border-radius: var(--radius-sm);
+    border-left: 2px solid var(--border); margin-bottom: 6px;
+  }
+  .sub-checks .check-item { padding: 3px 6px; }
+  .inline-checks { display: flex; flex-wrap: wrap; gap: 2px; }
+  .hoist-input {
+    margin: 6px 0 4px 24px;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .hoist-input label { font-size: 12px; color: var(--text-3); white-space: nowrap; }
+  .hoist-input input { max-width: 240px; }
+
+  /* ─── Score badge ─── */
+  .score-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 28px; height: 22px; border-radius: 4px; padding: 0 6px;
+    font-size: 11px; font-weight: 700; font-family: 'DM Mono', monospace;
+  }
+  .score-high { background: var(--danger-light); color: var(--danger); }
+  .score-med  { background: #fef9c3; color: #854d0e; }
+  .score-low  { background: #dcfce7; color: #166534; }
+
+  /* ─── Assessment note card ─── */
+  .assess-form { max-width: 620px; margin: 0 auto; }
+
+  /* ─── Divider ─── */
+  .divider { height: 1px; background: var(--border-light); margin: 14px 0; }
+
+  /* ─── Tooltip chip ─── */
+  .chip {
+    display: inline-block; padding: 2px 7px;
+    background: var(--border-light); border-radius: 20px;
+    font-size: 11px; font-weight: 600; color: var(--text-3);
+    margin-left: 6px; vertical-align: middle;
+  }
+  .chip.preset { background: #dbeafe; color: #1d4ed8; }
+
+  /* Scrollable checklist area */
+  .scroll-area { max-height: 70vh; overflow-y: auto; padding-right: 4px; }
+  .scroll-area::-webkit-scrollbar { width: 4px; }
+  .scroll-area::-webkit-scrollbar-track { background: transparent; }
+  .scroll-area::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="logo-mark">CB</div>
+  <div>
+    <span class="app-title">CareBright</span>
+    <span class="app-sub">Care Documentation Suite</span>
+  </div>
+</header>
+
+<nav class="tab-nav">
+  <button class="tab-btn active" data-tab="bio"    onclick="switchTab('bio')">   <span class="tab-dot"></span>Client Biography</button>
+  <button class="tab-btn"        data-tab="assess" onclick="switchTab('assess')"><span class="tab-dot"></span>Assessment Note</button>
+  <button class="tab-btn"        data-tab="am"     onclick="switchTab('am')">    <span class="tab-dot"></span>AM Call</button>
+  <button class="tab-btn"        data-tab="lunch"  onclick="switchTab('lunch')"> <span class="tab-dot"></span>Lunchtime Call</button>
+  <button class="tab-btn"        data-tab="eve"    onclick="switchTab('eve')">   <span class="tab-dot"></span>Evening Call</button>
+</nav>
+
+<main class="main">
+
+<!-- ══════════════════════════════════════════
+     TAB 1 — CLIENT BIO
+══════════════════════════════════════════ -->
+<div id="panel-bio" class="tab-panel active">
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="card-title-bar" style="background:var(--accent-bio)"></span>Client Biography Generator</div>
+      </div>
+      <div class="card-body">
+
+        <div class="section-label">Identity & Household</div>
+        <div class="fg-row cols-2">
+          <div class="fg"><label>Full Name</label><input type="text" id="b-name" placeholder="e.g. Margaret Higgins" oninput="genBio()"></div>
+          <div class="fg"><label>Age</label><input type="number" id="b-age" placeholder="84" oninput="genBio()"></div>
+        </div>
+        <div class="fg-row cols-3">
+          <div class="fg"><label>Status</label>
+            <select id="b-status" onchange="genBio()">
+              <option value="man">man</option><option value="woman">woman</option>
+              <option value="widow">widow</option><option value="widower">widower</option>
+            </select></div>
+          <div class="fg"><label>Living</label>
+            <select id="b-living" onchange="genBio()">
+              <option value="lives alone">Lives alone</option>
+              <option value="lives with family">Lives with family</option>
+              <option value="lives with a live-in carer">Lives with live-in carer</option>
+            </select></div>
+          <div class="fg"><label>Property</label>
+            <select id="b-property" onchange="genBio()">
+              <option value="a bungalow">Bungalow</option>
+              <option value="a two story building">Two storey</option>
+              <option value="a detached building">Detached</option>
+              <option value="a semi-detached building">Semi-detached</option>
+            </select></div>
+        </div>
+
+        <div class="section-label">Carer & Mobility</div>
+        <div class="fg-row cols-2">
+          <div class="fg"><label>Care Configuration</label>
+            <select id="b-carertype" onchange="bioCarer(); genBio()">
+              <option value="fa">Family/Friend Carer (FA)</option>
+              <option value="live-in">Live-in Carer</option>
+              <option value="none">No regular carer</option>
+            </select></div>
+          <div class="fg" id="b-carer-group"><label id="b-carer-label">Main Carer Name (FA)</label>
+            <input type="text" id="b-carer" placeholder="e.g. Mary (Daughter)" oninput="genBio()"></div>
+        </div>
+        <div class="fg"><label>Mobilisation Method</label>
+          <select id="b-mobility" onchange="genBio()">
+            <option value="">— Not specified —</option>
+            <option value="walking frame">Walking frame</option>
+            <option value="stick">Stick</option>
+            <option value="wheelchair">Wheelchair</option>
+            <option value="hoist">Hoist</option>
+            <option value="steady">Steady transfer aid</option>
+          </select></div>
+
+        <div class="section-label">Medical Profile</div>
+        <div class="fg"><label>Diagnoses</label>
+          <textarea id="b-diagnosis" placeholder="e.g. Type 2 Diabetes, COPD, Osteoporosis" oninput="genBio()"></textarea></div>
+        <div class="section-label">Clinical measures from Health Support Plan</div>
+        <div class="fg" id="clinical-measures"><p id="clinical-measures-output">Scores and interpretations will be populated from the latest Health Support Plan. Do not enter duplicate scores here.</p></div>
+
+        <div class="section-label">Environment & Access</div>
+        <div class="fg-row cols-2">
+          <div class="fg"><label>Pet Status</label>
+            <select id="b-pet" onchange="bioPet(); genBio()">
+              <option value="none">No pet</option>
+              <option value="has-pet">Has a pet</option>
+            </select></div>
+          <div class="fg hidden" id="b-pet-group"><label>Pet Name & Details</label>
+            <input type="text" id="b-petname" placeholder="e.g. Bella (cat)" oninput="genBio()"></div>
+        </div>
+        <div class="fg-row cols-2">
+          <div class="fg"><label>Door Status</label>
+            <select id="b-door" onchange="genBio()">
+              <option value="Door is left opened.">Door left open</option>
+              <option value="">No specified status</option>
+            </select></div>
+          <div class="fg"><label>HSW Entry Door</label>
+            <select id="b-entrydoor" onchange="genBio()">
+              <option value="front door">Front door</option>
+              <option value="back door">Back door</option>
+              <option value="side door">Side door</option>
+            </select></div>
+        </div>
+        <div class="fg"><label>Access Protocol</label>
+          <select id="b-protocol" onchange="bioKeybox(); genBio()">
+            <option value="su-opens">Client opens door on arrival / secures on departure</option>
+            <option value="carer-opens">Live-in carer provides entry and secures property</option>
+            <option value="keybox">Key box code access</option>
+          </select></div>
+        
+        <div class="fg"><label>Staff Deployment</label>
+          <select id="b-agency" onchange="genBio()">
+            <option value="Single agency call.">Single agency call</option>
+            <option value="Two agency call.">Two agency call</option>
+          </select></div>
+      </div>
+    </div>
+
+    <div class="output-pane">
+      <div class="output-header">
+        <span class="output-label">Live Biography Output</span>
+        <button class="btn btn-copy" onclick="copyOut('b-out')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <div class="output-body" id="b-out"><span class="output-empty">Fill in the fields and the biography will appear here automatically.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB 2 — ASSESSMENT NOTE
+══════════════════════════════════════════ -->
+<div id="panel-assess" class="tab-panel">
+  <div class="assess-form">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="card-title-bar" style="background:var(--accent-assess)"></span>Initial Assessment Note Generator</div>
+      </div>
+      <div class="card-body">
+        <div class="fg-row cols-2">
+          <div class="fg"><label>Service User Name</label><input type="text" id="a-su" placeholder="e.g. John Doe"></div>
+          <div class="fg"><label>HSW Name</label><input type="text" id="a-hsw" placeholder="e.g. Jane Smith"></div>
+        </div>
+        <div class="fg"><label>Family Members in Attendance</label><input type="text" id="a-family" placeholder="e.g. Mary (wife) and David (son)"></div>
+        <div class="fg"><label>Date of Service Commencement</label><input type="date" id="a-date"></div>
+        <div class="fg"><label>Notable Concerns <span class="chip">optional</span></label>
+          <textarea id="a-concerns" placeholder="e.g. Minor trip hazard identified in hallway..."></textarea></div>
+        <button class="btn btn-primary-assess btn-generate" onclick="genAssess()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Generate Assessment Note
+        </button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <div class="card-header">
+        <span class="output-label">Generated Note</span>
+        <button class="btn btn-copy" onclick="copyOut('a-out')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <div class="output-body" id="a-out"><span class="output-empty">Click "Generate Assessment Note" to produce the output.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB 3 — AM CALL
+══════════════════════════════════════════ -->
+<div id="panel-am" class="tab-panel">
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="card-title-bar" style="background:var(--accent-am)"></span>AM Call — Task Checklist</div>
+      </div>
+      <div class="card-body">
+        <div class="fg-row cols-2">
+          <div class="fg"><label>Patient Name <span class="chip">replaces "SU"</span></label>
+            <input type="text" id="am-name" placeholder="e.g. Mary"></div>
+        </div>
+        <div class="scroll-area">
+
+        <div class="section-label">Core Tasks</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="am-t1" data-text="Consent gained for task to be completed" checked><label for="am-t1">Consent gained for task to be completed <span class="chip preset">preset</span></label></div>
+          <div class="check-item"><input type="checkbox" id="am-t2" data-text="Ensure all care provided with dignity preserved" checked><label for="am-t2">Ensure all care provided with dignity preserved <span class="chip preset">preset</span></label></div>
+          <div class="check-item"><input type="checkbox" id="am-t3" data-text="Assist SU with showering two times a week"><label for="am-t3">Assist SU with showering — twice a week</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t4" data-text="Assist SU with shower three times a week"><label for="am-t4">Assist SU with showering — three times a week</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t5" data-text="shower-days"><label for="am-t5">Assist SU with shower on specific days:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="am-shower-day" value="Monday"><label>Mon</label></div>
+            <div class="check-item"><input type="checkbox" class="am-shower-day" value="Tuesday"><label>Tue</label></div>
+            <div class="check-item"><input type="checkbox" class="am-shower-day" value="Wednesday"><label>Wed</label></div>
+            <div class="check-item"><input type="checkbox" class="am-shower-day" value="Thursday"><label>Thu</label></div>
+            <div class="check-item"><input type="checkbox" class="am-shower-day" value="Friday"><label>Fri</label></div>
+            <div class="check-item"><input type="checkbox" class="am-shower-day" value="Saturday"><label>Sat</label></div>
+            <div class="check-item"><input type="checkbox" class="am-shower-day" value="Sunday"><label>Sun</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="am-wash-alt" name="am-bath" type="radio" value="Assist SU with sink bed bath wash on alternate days"><label for="am-wash-alt">Sink/bed bath wash — alternate days</label></div>
+          <div class="check-item"><input type="checkbox" id="am-wash-days" name="am-bath2" value="bath-days"><label for="am-wash-days">Sink/bed bath wash on specific days:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="am-bath-day" value="Monday"><label>Mon</label></div>
+            <div class="check-item"><input type="checkbox" class="am-bath-day" value="Tuesday"><label>Tue</label></div>
+            <div class="check-item"><input type="checkbox" class="am-bath-day" value="Wednesday"><label>Wed</label></div>
+            <div class="check-item"><input type="checkbox" class="am-bath-day" value="Thursday"><label>Thu</label></div>
+            <div class="check-item"><input type="checkbox" class="am-bath-day" value="Friday"><label>Fri</label></div>
+            <div class="check-item"><input type="checkbox" class="am-bath-day" value="Saturday"><label>Sat</label></div>
+            <div class="check-item"><input type="checkbox" class="am-bath-day" value="Sunday"><label>Sun</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="am-t8" data-text="Ensure SU is seated on shower chair during shower"><label for="am-t8">Ensure SU seated on shower chair during shower</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t9" data-text="Ensure floor is dry after shower before stepping out"><label for="am-t9">Ensure floor is dry after shower before stepping out</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t10" data-text="Prompt oral care"><label for="am-t10">Prompt oral care</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t11" data-text="Prompt hair care"><label for="am-t11">Prompt hair care</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t12" data-text="Prompt shaving"><label for="am-t12">Prompt shaving</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t13" data-text="Skin care routine"><label for="am-t13">Skin care routine</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t14" data-text="Assist SU with dressing"><label for="am-t14">Assist SU with dressing</label></div>
+        </div>
+
+        <div class="section-label">Nutrition & Hydration</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="am-bfast"><label for="am-bfast">Prepare breakfast consisting of:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="am-bfast-opt" value="toast"><label>Toast</label></div>
+            <div class="check-item"><input type="checkbox" class="am-bfast-opt" value="porridge"><label>Porridge</label></div>
+            <div class="check-item"><input type="checkbox" class="am-bfast-opt" value="cereal"><label>Cereal</label></div>
+            <div class="check-item"><input type="checkbox" class="am-bfast-opt" value="scrambled eggs"><label>Scrambled eggs</label></div>
+            <div class="check-item"><input type="checkbox" class="am-bfast-opt" value="boiled eggs"><label>Boiled eggs</label></div>
+            <div class="check-item"><input type="checkbox" class="am-bfast-opt" value="fruit"><label>Fruit</label></div>
+            <div class="check-item"><input type="checkbox" class="am-bfast-opt" value="yoghurt"><label>Yoghurt</label></div>
+            <div class="check-item"><input type="checkbox" class="am-bfast-opt" value="pastries"><label>Pastries</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="am-t15" data-text="Prepare breakfast as per preference"><label for="am-t15">Prepare breakfast as per preference</label></div>
+          <div class="check-item"><input type="checkbox" id="am-chop" data-text="Chop food into tiny bits to avoid choking risk"><label for="am-chop">Chop food to avoid choking risk</label></div>
+          <div class="check-item"><input type="checkbox" id="am-super" data-text="Provide meal supervision due to choking risk"><label for="am-super">Provide meal supervision — choking risk</label></div>
+          <div class="check-item"><input type="checkbox" id="am-tea"><label for="am-tea">Prepare tea if requested with:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="am-tea-opt" value="no sugar"><label>No sugar</label></div>
+            <div class="check-item"><input type="checkbox" class="am-tea-opt" value="no milk"><label>No milk</label></div>
+            <div class="check-item"><input type="checkbox" class="am-tea-opt" value="1 teaspoon of sugar"><label>1 tsp sugar</label></div>
+            <div class="check-item"><input type="checkbox" class="am-tea-opt" value="2 teaspoons of sugar"><label>2 tsp sugar</label></div>
+            <div class="check-item"><input type="checkbox" class="am-tea-opt" value="drop of milk"><label>Drop of milk</label></div>
+            <div class="check-item danger"><input type="checkbox" id="am-tea-thick" value="thickener added to fluid"><label for="am-tea-thick">+ Thickener</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="am-coffee"><label for="am-coffee">Prepare coffee if requested with:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="am-cof-opt" value="no sugar"><label>No sugar</label></div>
+            <div class="check-item"><input type="checkbox" class="am-cof-opt" value="no milk"><label>No milk</label></div>
+            <div class="check-item"><input type="checkbox" class="am-cof-opt" value="1 teaspoon of sugar"><label>1 tsp sugar</label></div>
+            <div class="check-item"><input type="checkbox" class="am-cof-opt" value="2 teaspoons of sugar"><label>2 tsp sugar</label></div>
+            <div class="check-item"><input type="checkbox" class="am-cof-opt" value="drop of milk"><label>Drop of milk</label></div>
+            <div class="check-item danger"><input type="checkbox" id="am-cof-thick" value="thickener added to fluid"><label for="am-cof-thick">+ Thickener</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="am-drink"><label for="am-drink">Prepare cold drink:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="am-drink-opt" value="glass of water"><label>Water</label></div>
+            <div class="check-item"><input type="checkbox" class="am-drink-opt" value="squash"><label>Squash</label></div>
+            <div class="check-item"><input type="checkbox" class="am-drink-opt" value="fruit juice"><label>Fruit juice</label></div>
+            <div class="check-item danger"><input type="checkbox" id="am-drink-thick" value="thickener added to fluid"><label for="am-drink-thick">+ Thickener</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="am-t16" data-text="Wash up breakfast dishes and clear the kitchen area"><label for="am-t16">Wash up breakfast dishes and clear kitchen</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t17" data-text="Ensure fresh water is left within reach before leaving"><label for="am-t17">Leave fresh water within reach before leaving</label></div>
+        </div>
+
+        <div class="section-label">Health & Medication</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="am-t18" data-text="Prompt morning medication"><label for="am-t18">Prompt morning medication</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t19" data-text="Prompt nebuliser use"><label for="am-t19">Prompt nebuliser use</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t20" data-text="Check and record blood sugar level if requested"><label for="am-t20">Check and record blood sugar level</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t21" data-text="Apply prescribed medical creams patches as directed"><label for="am-t21">Apply prescribed medical creams/patches</label></div>
+        </div>
+
+        <div class="section-label">Mobility & Transfers</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="am-mob"><label for="am-mob">Assist SU with transferring from bed using:</label></div>
+          <div class="sub-checks">
+            <div class="check-item"><input type="checkbox" class="am-mob-opt" value="slide sheet"><label>Slide sheet</label></div>
+            <div class="check-item"><input type="checkbox" class="am-mob-opt" id="am-hoist" value="hoist"><label>Hoist</label></div>
+            <div class="hoist-input"><label>Strap colours:</label><input type="text" id="am-hoist-col" placeholder="e.g. blue loop top, red loop bottom"></div>
+            <div class="check-item"><input type="checkbox" class="am-mob-opt" value="steady"><label>Steady</label></div>
+            <div class="check-item"><input type="checkbox" class="am-mob-opt" value="steady with 1 carer"><label>Steady with 1 carer</label></div>
+            <div class="check-item"><input type="checkbox" class="am-mob-opt" value="steady with 2 carers"><label>Steady with 2 carers</label></div>
+            <div class="check-item"><input type="checkbox" class="am-mob-opt" value="steady with Family as second carer"><label>Steady — family as second carer</label></div>
+            <div class="check-item"><input type="checkbox" class="am-mob-opt" value="wheelchair"><label>Wheelchair</label></div>
+            <div class="check-item"><input type="checkbox" class="am-mob-opt" value="stair lift ensuring SU is able to start and stop the lift themselves"><label>Stair lift (SU able to start/stop)</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="am-t22" data-text="Ensure proper footwear is worn before standing"><label for="am-t22">Ensure proper footwear before standing</label></div>
+          <div class="check-item"><input type="checkbox" id="am-walk"><label for="am-walk">Assist SU with walking using:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="am-walk-opt" value="walking frame"><label>Walking frame</label></div>
+            <div class="check-item"><input type="checkbox" class="am-walk-opt" value="stick"><label>Stick</label></div>
+            <div class="check-item"><input type="checkbox" class="am-walk-opt" value="rollator"><label>Rollator</label></div>
+            <div class="check-item"><input type="checkbox" class="am-walk-opt" value="physical support"><label>Physical support</label></div>
+          </div>
+        </div>
+
+        <div class="section-label">Continence & Toileting</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="am-t23" data-text="Assist SU with morning toileting routine"><label for="am-t23">Assist SU with morning toileting routine</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t24" data-text="Assist SU with changing incontinence pad pull up in the morning"><label for="am-t24">Change morning incontinence pad/pull-up</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t25" data-text="Empty and clean commode urinal catheter bag from overnight"><label for="am-t25">Empty and clean overnight commode/urinal/catheter bag</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t26" data-text="Apply barrier cream if required during morning care"><label for="am-t26">Apply barrier cream if required</label></div>
+        </div>
+
+        <div class="section-label">Grooming & Appearance</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="am-t27" data-text="Assist SU with cleaning and inserting dentures"><label for="am-t27">Clean and insert dentures</label></div>
+          <div class="check-item"><input type="checkbox" id="am-hearing-gen" data-text="Prompt hearing aid use"><label for="am-hearing-gen">Prompt hearing aid use</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t28" data-text="Assist SU with cleaning and fitting spectacles"><label for="am-t28">Clean and fit spectacles</label></div>
+          <div class="check-item"><input type="checkbox" id="am-hear"><label for="am-hear">Insert hearing aid into:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="am-hear-opt" value="left ear"><label>Left ear</label></div>
+            <div class="check-item"><input type="checkbox" class="am-hear-opt" value="right ear"><label>Right ear</label></div>
+            <div class="check-item"><input type="checkbox" class="am-hear-opt" value="both ears"><label>Both ears</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="am-t29" data-text="Assist SU with styling hair brushing hair"><label for="am-t29">Assist with styling / brushing hair</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t30" data-text="Assist SU with makeup application if requested"><label for="am-t30">Assist with makeup application if requested</label></div>
+        </div>
+
+        <div class="section-label">Environment & Safety</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="am-t31" data-text="Assist with making the bed"><label for="am-t31">Make the bed</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t32" data-text="Open curtains blinds in living areas and bedroom"><label for="am-t32">Open curtains/blinds</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t37" data-text="Ensure SU is wearing personal alarm"><label for="am-t37">Ensure SU is wearing personal alarm</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t33" data-text="Empty morning bedroom bathroom waste bins"><label for="am-t33">Empty bedroom/bathroom waste bins</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t34" data-text="Check the property is secure and hazards are cleared before leaving"><label for="am-t34">Check property secure and hazards cleared before leaving</label></div>
+        </div>
+
+        <div class="section-label">Documentation</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="am-t38" data-text="Provide company to SU"><label for="am-t38">Provide company to SU</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t35" data-text="Sign the HSE white folder"><label for="am-t35">Sign the HSE white folder</label></div>
+          <div class="check-item"><input type="checkbox" id="am-t36" data-text="Record tasks completed on OneTouch system" checked><label for="am-t36">Record tasks on OneTouch system <span class="chip preset">preset</span></label></div>
+        </div>
+
+        </div><!-- end scroll-area -->
+        <button class="btn btn-primary-am btn-generate" onclick="genAM()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Generate AM Call Tasks
+        </button>
+      </div>
+    </div>
+
+    <div class="output-pane">
+      <div class="output-header">
+        <span class="output-label">AM Call Output</span>
+        <button class="btn btn-copy" onclick="copyOut('am-out')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <div class="output-body" id="am-out"><span class="output-empty">Select tasks and click Generate to produce the care plan text.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB 4 — LUNCHTIME CALL
+══════════════════════════════════════════ -->
+<div id="panel-lunch" class="tab-panel">
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="card-title-bar" style="background:var(--accent-lunch)"></span>Lunchtime Call — Task Checklist</div>
+      </div>
+      <div class="card-body">
+        <div class="fg-row cols-2">
+          <div class="fg"><label>Patient Name <span class="chip">replaces "SU"</span></label>
+            <input type="text" id="ln-name" placeholder="e.g. Mary"></div>
+        </div>
+        <div class="scroll-area">
+
+        <div class="section-label">Core Tasks</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="ln-t1" data-text="Consent gained for task to be completed" checked><label for="ln-t1">Consent gained <span class="chip preset">preset</span></label></div>
+          <div class="check-item"><input type="checkbox" id="ln-t2" data-text="Ensure all care provided with dignity preserved" checked><label for="ln-t2">Dignity preserved <span class="chip preset">preset</span></label></div>
+          <div class="check-item"><input type="checkbox" id="ln-t3" data-text="Assist SU to wash hands and freshen up before lunch"><label for="ln-t3">Assist SU to wash hands and freshen up before lunch</label></div>
+        </div>
+
+        <div class="section-label">Nutrition & Hydration</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="ln-meal"><label for="ln-meal">Prepare lunch consisting of:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="ln-meal-opt" value="soup"><label>Soup</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-meal-opt" value="sandwich"><label>Sandwich</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-meal-opt" value="light snack"><label>Light snack</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-meal-opt" value="heated meal"><label>Heated meal</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-meal-opt" value="dessert"><label>Dessert</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="ln-t4" data-text="Prepare lunch as per preference"><label for="ln-t4">Prepare lunch as per preference</label></div>
+          <div class="check-item"><input type="checkbox" id="ln-chop" data-text="Chop food into tiny bits to avoid choking risk"><label for="ln-chop">Chop food to avoid choking risk</label></div>
+          <div class="check-item"><input type="checkbox" id="ln-super" data-text="Provide meal supervision due to choking risk"><label for="ln-super">Provide meal supervision — choking risk</label></div>
+          <div class="check-item"><input type="checkbox" id="ln-tea"><label for="ln-tea">Make tea with:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="ln-tea-opt" value="no sugar"><label>No sugar</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-tea-opt" value="no milk"><label>No milk</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-tea-opt" value="1 teaspoon of sugar"><label>1 tsp sugar</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-tea-opt" value="2 teaspoons of sugar"><label>2 tsp sugar</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-tea-opt" value="drop of milk"><label>Drop of milk</label></div>
+            <div class="check-item danger"><input type="checkbox" id="ln-tea-thick"><label for="ln-tea-thick">+ Thickener</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="ln-drink"><label for="ln-drink">Prepare cold drink:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="ln-drink-opt" value="glass of water"><label>Water</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-drink-opt" value="squash"><label>Squash</label></div>
+            <div class="check-item danger"><input type="checkbox" id="ln-drink-thick"><label for="ln-drink-thick">+ Thickener</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="ln-t5" data-text="Wash up lunch dishes and clear the kitchen area"><label for="ln-t5">Wash lunch dishes and clear kitchen</label></div>
+          <div class="check-item"><input type="checkbox" id="ln-t6" data-text="Ensure fresh water is left within reach of the bed or chair before leaving"><label for="ln-t6">Leave fresh water within reach before leaving</label></div>
+        </div>
+
+        <div class="section-label">Health & Medication</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="ln-t7" data-text="Prompt afternoon medication"><label for="ln-t7">Prompt afternoon medication</label></div>
+          <div class="check-item"><input type="checkbox" id="ln-t8" data-text="Apply prescribed midday creams or patches as directed"><label for="ln-t8">Apply prescribed midday creams/patches</label></div>
+        </div>
+
+        <div class="section-label">Mobility & Transfers</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="ln-mob"><label for="ln-mob">Assist SU with transfers using:</label></div>
+          <div class="sub-checks">
+            <div class="check-item"><input type="checkbox" class="ln-mob-opt" value="slide sheet"><label>Slide sheet</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-mob-opt" id="ln-hoist" value="hoist"><label>Hoist</label></div>
+            <div class="hoist-input"><label>Strap colours:</label><input type="text" id="ln-hoist-col" placeholder="e.g. blue loop top, red loop bottom"></div>
+            <div class="check-item"><input type="checkbox" class="ln-mob-opt" value="steady"><label>Steady</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-mob-opt" value="steady with 1 carer"><label>Steady with 1 carer</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-mob-opt" value="steady with 2 carers"><label>Steady with 2 carers</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-mob-opt" value="wheelchair"><label>Wheelchair</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="ln-walk"><label for="ln-walk">Assist SU with walking using:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="ln-walk-opt" value="walking frame"><label>Walking frame</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-walk-opt" value="stick"><label>Stick</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-walk-opt" value="rollator"><label>Rollator</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-walk-opt" value="physical support"><label>Physical support</label></div>
+          </div>
+        </div>
+
+        <div class="section-label">Continence & Toileting</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="ln-t9" data-text="Assist SU with lunchtime toileting routine"><label for="ln-t9">Lunchtime toileting routine</label></div>
+          <div class="check-item"><input type="checkbox" id="ln-t10" data-text="Assist SU with checking and changing day time incontinence pad or pull up if required"><label for="ln-t10">Check/change daytime incontinence pad/pull-up</label></div>
+          <div class="check-item"><input type="checkbox" id="ln-waste"><label for="ln-waste">Empty and clean:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="ln-waste-opt" value="commode"><label>Commode</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-waste-opt" value="urinal"><label>Urinal</label></div>
+            <div class="check-item"><input type="checkbox" class="ln-waste-opt" value="catheter bag"><label>Catheter bag</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="ln-t11" data-text="Apply barrier cream if required during lunchtime care"><label for="ln-t11">Apply barrier cream if required</label></div>
+        </div>
+
+        <div class="section-label">Environment & Safety</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="ln-t12" data-text="Ensure SU is left comfortable with personal alarm or call bell within easy reach"><label for="ln-t12">SU comfortable, alarm/call bell within reach</label></div>
+          <div class="check-item"><input type="checkbox" id="ln-alarm" data-text="Ensure SU is wearing personal alarm"><label for="ln-alarm">Ensure SU wearing personal alarm</label></div>
+          <div class="check-item"><input type="checkbox" id="ln-t13" data-text="Empty lunchtime waste bins"><label for="ln-t13">Empty lunchtime waste bins</label></div>
+        </div>
+
+        <div class="section-label">Documentation</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="ln-t14" data-text="Provide lunchtime company to SU"><label for="ln-t14">Provide lunchtime company</label></div>
+          <div class="check-item"><input type="checkbox" id="ln-t15" data-text="Sign the HSE white folder"><label for="ln-t15">Sign the HSE white folder</label></div>
+          <div class="check-item"><input type="checkbox" id="ln-t16" data-text="Record tasks completed on OneTouch system" checked><label for="ln-t16">Record tasks on OneTouch system <span class="chip preset">preset</span></label></div>
+        </div>
+
+        </div><!-- end scroll-area -->
+        <button class="btn btn-primary-lunch btn-generate" onclick="genLunch()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Generate Lunchtime Call Tasks
+        </button>
+      </div>
+    </div>
+
+    <div class="output-pane">
+      <div class="output-header">
+        <span class="output-label">Lunchtime Call Output</span>
+        <button class="btn btn-copy" onclick="copyOut('ln-out')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <div class="output-body" id="ln-out"><span class="output-empty">Select tasks and click Generate to produce the care plan text.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB 5 — EVENING CALL
+══════════════════════════════════════════ -->
+<div id="panel-eve" class="tab-panel">
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="card-title-bar" style="background:var(--accent-eve)"></span>Evening Call — Task Checklist</div>
+      </div>
+      <div class="card-body">
+        <div class="fg-row cols-2">
+          <div class="fg"><label>Patient Name <span class="chip">replaces "SU"</span></label>
+            <input type="text" id="ev-name" placeholder="e.g. Mary"></div>
+        </div>
+        <div class="scroll-area">
+
+        <div class="section-label">Core Tasks</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="ev-t1" data-text="Consent gained for task to be completed" checked><label for="ev-t1">Consent gained <span class="chip preset">preset</span></label></div>
+          <div class="check-item"><input type="checkbox" id="ev-t2" data-text="Ensure all care provided with dignity preserved" checked><label for="ev-t2">Dignity preserved <span class="chip preset">preset</span></label></div>
+          <div class="check-item"><input type="checkbox" id="ev-t3" data-text="Assist SU with evening wash and refresh"><label for="ev-t3">Evening wash and refresh</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-t4" data-text="Prompt oral care before bed"><label for="ev-t4">Prompt oral care before bed</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-t5" data-text="Assist SU with changing into sleepwear"><label for="ev-t5">Assist with changing into sleepwear</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-t6" data-text="Skin care routine and apply evening creams"><label for="ev-t6">Skin care routine and apply evening creams</label></div>
+        </div>
+
+        <div class="section-label">Nutrition & Hydration</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="ev-dinner"><label for="ev-dinner">Prepare evening meal consisting of:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="ev-dinner-opt" value="soup"><label>Soup</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-dinner-opt" value="sandwich"><label>Sandwich</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-dinner-opt" value="light snack"><label>Light snack</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-dinner-opt" value="heated meal"><label>Heated meal</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-dinner-opt" value="dessert"><label>Dessert</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="ev-t7" data-text="Prepare evening meal as per preference"><label for="ev-t7">Prepare evening meal as per preference</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-chop" data-text="Chop food into tiny bits to avoid choking risk"><label for="ev-chop">Chop food to avoid choking risk</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-super" data-text="Provide meal supervision due to choking risk"><label for="ev-super">Provide meal supervision — choking risk</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-tea"><label for="ev-tea">Make tea with:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="ev-tea-opt" value="no sugar"><label>No sugar</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-tea-opt" value="no milk"><label>No milk</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-tea-opt" value="1 teaspoon of sugar"><label>1 tsp sugar</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-tea-opt" value="2 teaspoons of sugar"><label>2 tsp sugar</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-tea-opt" value="drop of milk"><label>Drop of milk</label></div>
+            <div class="check-item danger"><input type="checkbox" id="ev-tea-thick"><label for="ev-tea-thick">+ Thickener</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="ev-drink"><label for="ev-drink">Prepare overnight cold drink:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="ev-drink-opt" value="glass of water"><label>Water</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-drink-opt" value="squash"><label>Squash</label></div>
+            <div class="check-item danger"><input type="checkbox" id="ev-drink-thick"><label for="ev-drink-thick">+ Thickener</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="ev-t8" data-text="Wash up evening dishes and clear the kitchen area"><label for="ev-t8">Wash evening dishes and clear kitchen</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-t9" data-text="Ensure fresh water is left within reach of the bed or chair before leaving"><label for="ev-t9">Leave fresh water within reach before leaving</label></div>
+        </div>
+
+        <div class="section-label">Health & Medication</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="ev-t10" data-text="Prompt evening medication"><label for="ev-t10">Prompt evening medication</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-t11" data-text="Apply prescribed evening medical creams or patches as directed"><label for="ev-t11">Apply prescribed evening creams/patches</label></div>
+        </div>
+
+        <div class="section-label">Mobility & Transfers</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="ev-mob"><label for="ev-mob">Assist SU with transferring into bed using:</label></div>
+          <div class="sub-checks">
+            <div class="check-item"><input type="checkbox" class="ev-mob-opt" value="slide sheet"><label>Slide sheet</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-mob-opt" id="ev-hoist" value="hoist"><label>Hoist</label></div>
+            <div class="hoist-input"><label>Strap colours:</label><input type="text" id="ev-hoist-col" placeholder="e.g. blue loop top, red loop bottom"></div>
+            <div class="check-item"><input type="checkbox" class="ev-mob-opt" value="steady"><label>Steady</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-mob-opt" value="steady with 1 carer"><label>Steady with 1 carer</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-mob-opt" value="steady with 2 carers"><label>Steady with 2 carers</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-mob-opt" value="steady with Family as second carer"><label>Steady — family as second carer</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-mob-opt" value="wheelchair"><label>Wheelchair</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-mob-opt" value="stair lift ensuring SU is able to start and stop the lift themselves"><label>Stair lift (SU able to start/stop)</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="ev-walk"><label for="ev-walk">Assist SU with walking to bathroom/bedroom using:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="ev-walk-opt" value="walking frame"><label>Walking frame</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-walk-opt" value="stick"><label>Stick</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-walk-opt" value="rollator"><label>Rollator</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-walk-opt" value="physical support"><label>Physical support</label></div>
+          </div>
+        </div>
+
+        <div class="section-label">Continence & Toileting</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="ev-t12" data-text="Assist SU with evening toileting routine before bed"><label for="ev-t12">Evening toileting routine before bed</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-t13" data-text="Assist SU with changing into night time incontinence pad or pull up"><label for="ev-t13">Change into night-time incontinence pad/pull-up</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-waste"><label for="ev-waste">Empty and set up overnight:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="ev-waste-opt" value="commode"><label>Commode</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-waste-opt" value="urinal"><label>Urinal</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-waste-opt" value="catheter bag"><label>Catheter bag</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="ev-t15" data-text="Apply barrier cream if required during evening care"><label for="ev-t15">Apply barrier cream if required</label></div>
+        </div>
+
+        <div class="section-label">Grooming & End of Day</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="ev-t16" data-text="Assist SU with removing and cleaning dentures overnight"><label for="ev-t16">Remove and clean dentures overnight</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-hear"><label for="ev-hear">Remove hearing aid from:</label></div>
+          <div class="sub-checks inline-checks">
+            <div class="check-item"><input type="checkbox" class="ev-hear-opt" value="left ear"><label>Left ear</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-hear-opt" value="right ear"><label>Right ear</label></div>
+            <div class="check-item"><input type="checkbox" class="ev-hear-opt" value="both ears"><label>Both ears</label></div>
+          </div>
+          <div class="check-item"><input type="checkbox" id="ev-t17" data-text="Ensure hearing aids are switched off and safely stored"><label for="ev-t17">Switch off and safely store hearing aids</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-t18" data-text="Safely store spectacles overnight"><label for="ev-t18">Safely store spectacles overnight</label></div>
+        </div>
+
+        <div class="section-label">Environment & Safety</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="ev-t19" data-text="Close curtains or blinds in living areas and bedroom"><label for="ev-t19">Close curtains/blinds</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-t20" data-text="Ensure SU is tucked safely into bed with personal alarm or call bell within easy reach"><label for="ev-t20">SU tucked safely into bed, alarm/call bell within reach</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-alarm" data-text="Ensure SU is wearing personal alarm"><label for="ev-alarm">Ensure SU wearing personal alarm</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-t21" data-text="Turn off unnecessary lights and set night lights if required"><label for="ev-t21">Turn off unnecessary lights / set night lights</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-t22" data-text="Empty evening waste bins"><label for="ev-t22">Empty evening waste bins</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-t23" data-text="Check external doors and windows are locked and property is secure before leaving" checked><label for="ev-t23">Check doors, windows locked and property secure <span class="chip preset">preset</span></label></div>
+        </div>
+
+        <div class="section-label">Documentation</div>
+        <div class="check-group">
+          <div class="check-item"><input type="checkbox" id="ev-t24" data-text="Provide evening company to SU"><label for="ev-t24">Provide evening company</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-t25" data-text="Sign the HSE white folder"><label for="ev-t25">Sign the HSE white folder</label></div>
+          <div class="check-item"><input type="checkbox" id="ev-t26" data-text="Record tasks completed on OneTouch system" checked><label for="ev-t26">Record tasks on OneTouch system <span class="chip preset">preset</span></label></div>
+        </div>
+
+        </div><!-- end scroll-area -->
+        <button class="btn btn-primary-eve btn-generate" onclick="genEve()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Generate Evening Call Tasks
+        </button>
+      </div>
+    </div>
+
+    <div class="output-pane">
+      <div class="output-header">
+        <span class="output-label">Evening Call Output</span>
+        <button class="btn btn-copy" onclick="copyOut('ev-out')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <div class="output-body" id="ev-out"><span class="output-empty">Select tasks and click Generate to produce the care plan text.</span></div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ─── Tab switching ───
+function switchTab(tab) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+  document.querySelector('.tab-btn[data-tab="' + tab + '"]').classList.add('active');
+}
+
+// ─── Clipboard helper ───
+function copyOut(id) {
+  const el = document.getElementById(id);
+  const txt = el.innerText || el.textContent;
+  if (!txt.trim() || el.querySelector('.output-empty')) return;
+  navigator.clipboard.writeText(txt).then(() => {
+    const btn = el.closest('.output-pane, .card').querySelector('.btn-copy');
+    const orig = btn.innerHTML;
+    btn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg> Copied!';
+    btn.style.background = '#dcfce7'; btn.style.color = '#166534';
+    setTimeout(() => { btn.innerHTML = orig; btn.style.background=''; btn.style.color=''; }, 1800);
+  });
+}
+
+// ─── Array helpers ───
+function joinAnd(arr) {
+  if (!arr.length) return '';
+  if (arr.length === 1) return arr[0];
+  if (arr.length === 2) return arr[0] + ' and ' + arr[1];
+  return arr.slice(0, -1).join(', ') + ' and ' + arr[arr.length - 1];
+}
+function vals(selector) {
+  return [...document.querySelectorAll(selector + ':checked')].map(c => c.value);
+}
+
+// ─── BIO GENERATOR ───
+function bioCaret() { bioCarer(); }
+function bioCarer() {
+  const t = document.getElementById('b-carertype').value;
+  const g = document.getElementById('b-carer-group');
+  const l = document.getElementById('b-carer-label');
+  g.classList.toggle('hidden', t === 'none');
+  l.textContent = t === 'live-in' ? 'Live-in Carer Name (optional)' : 'Main Carer Name (FA)';
+}
+function bioPet() {
+  document.getElementById('b-pet-group').classList.toggle('hidden', document.getElementById('b-pet').value !== 'has-pet');
+}
+function bioKeybox() {
+  document.getElementById('b-keybox-group').classList.toggle('hidden', document.getElementById('b-protocol').value !== 'keybox');
+}
+function genBio() {
+  const name   = document.getElementById('b-name').value.trim();
+  const age    = document.getElementById('b-age').value.trim();
+  const status = document.getElementById('b-status').value;
+  const living = document.getElementById('b-living').value;
+  const prop   = document.getElementById('b-property').value;
+  const diag   = document.getElementById('b-diagnosis').value.trim();
+  const mob    = document.getElementById('b-mobility').value;
+  const ctype  = document.getElementById('b-carertype').value;
+  const cname  = document.getElementById('b-carer').value.trim();
+  const clinicalScores = window.__wfqClinicalScores || {};
+  const morse = clinicalScores.morse || '';
+  const barthel = clinicalScores.barthel || '';
+  const waterl = clinicalScores.waterlow || '';
+  const pet    = document.getElementById('b-pet').value;
+  const petNm  = document.getElementById('b-petname').value.trim();
+  const door   = document.getElementById('b-door').value;
+  const entryD = document.getElementById('b-entrydoor').value;
+  const proto  = document.getElementById('b-protocol').value;
+  const kcode = '';
+  const agency = document.getElementById('b-agency').value;
+
+  const client = name || 'The client';
+  const she    = (status === 'woman' || status === 'widow') ? 'She' : 'He';
+  const her    = (status === 'woman' || status === 'widow') ? 'her' : 'his';
+
+  let segs = [];
+  if (name && age) segs.push(`${client} is a ${age}-year-old ${status} who ${living} in ${prop}.`);
+  else if (name)   segs.push(`${client} is a ${status} who ${living} in ${prop}.`);
+  else if (age)    segs.push(`The client is a ${age}-year-old ${status} who ${living} in ${prop}.`);
+  else             segs.push(`The client is a ${status} who ${living} in ${prop}.`);
+
+  if (mob) {
+    if (mob === 'hoist')  segs.push(`${client} requires a hoist for all mobility adjustments and structural transfers.`);
+    else if (mob === 'steady') segs.push(`${client} requires a Steady transfer aid for all mobility adjustments.`);
+    else segs.push(`${client} mobilises with a ${mob}.`);
+  }
+
+  if (diag) segs.push(`${she} has a diagnosis of ${diag}.`);
+
+  if (ctype === 'fa') {
+    segs.push(cname ? `${cname} is ${her} main carer.` : `A family member (FA) serves as the main carer.`);
+  } else if (ctype === 'live-in') {
+    segs.push(cname ? `A live-in carer named ${cname} is present in the home to provide continuous support.` : `A live-in carer is present in the home to provide continuous support.`);
+  }
+
+  const metrics = [];
+  if (morse)  metrics.push(`a Morse Scale score of ${morse}`);
+  if (barthel) metrics.push(`a Barthel score of ${barthel}`);
+  if (waterl) metrics.push(`a Waterlow score of ${waterl}`);
+  if (metrics.length) {
+    let mt = `${she} has been assessed with ${joinAnd(metrics)}`;
+    if (morse && parseInt(morse) >= 45) mt += `. Due to these metrics, ${she.toLowerCase()} presents with a high fall risk profile`;
+    segs.push(mt + '.');
+  }
+
+  if (pet === 'none') segs.push('No pet in the house.');
+  else if (pet === 'has-pet' && petNm) segs.push(`There is a pet called ${petNm}. The pet is managed in a safe manner and has a friendly temperament.`);
+  else if (pet === 'has-pet') segs.push('There is a pet in the home which is managed in a safe manner and has a friendly temperament.');
+
+  if (door) segs.push(door);
+  segs.push(`HSW to enter through the ${entryD}.`);
+
+  if (proto === 'su-opens')     segs.push(`${client} to open door when HSW arrives and secures door when HSW leaves.`);
+  else if (proto === 'carer-opens') segs.push(`The live-in carer will open the door when HSW arrives and secure the door upon departure.`);
+  else if (proto === 'keybox') segs.push('Entry is managed via the secure key box system. Access codes are held separately in an approved restricted-access record and must not be included in this biography.');
+
+  if (agency) segs.push(agency);
+
+  const out = document.getElementById('b-out');
+  out.innerHTML = '';
+  out.textContent = segs.join(' ');
+}
+
+// ─── ASSESSMENT NOTE ───
+function genAssess() {
+  const su     = document.getElementById('a-su').value.trim() || '[SU Name]';
+  const fam    = document.getElementById('a-family').value.trim() || '[Family Members]';
+  const hsw    = document.getElementById('a-hsw').value.trim() || '[HSW Name]';
+  const dval   = document.getElementById('a-date').value;
+  const conc   = document.getElementById('a-concerns').value.trim();
+
+  let date = '[Date]';
+  if (dval) {
+    const d = new Date(dval + 'T12:00:00');
+    date = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  let note = `Initial assessment completed for ${su}, with ${fam} in attendance. ${su} and their family expressed satisfaction with the proposed CareBright support plan. Service is scheduled to commence on ${date}. Manual Handling Assessment will be accomplished prior to commencement of service, with the HSP and Environmental Assessments to be finalised as soon as possible. HSW ${hsw} was introduced to ${su}, and the home visit task list has been updated accordingly.`;
+  note += conc ? ` Notable concerns: ${conc}` : ` No concerns noted at this time.`;
+
+  const out = document.getElementById('a-out');
+  out.innerHTML = '';
+  out.textContent = note;
+}
+
+// ─── AM CALL ───
+function genAM() {
+  const pName = document.getElementById('am-name').value.trim() || 'SU';
+  let tasks = [];
+
+  const simpleAM = ['am-t1','am-t2','am-t3','am-t4'];
+  simpleAM.forEach(id => { const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text); });
+
+  if (document.getElementById('am-t5').checked) {
+    const days = vals('.am-shower-day');
+    tasks.push('Assist SU with shower on ' + (days.length ? joinAnd(days) : ''));
+  }
+  if (document.getElementById('am-wash-alt').checked) tasks.push('Assist SU with sink bed bath wash on alternate days');
+  if (document.getElementById('am-wash-days').checked) {
+    const days = vals('.am-bath-day');
+    tasks.push('Assist SU with sink wash bed bath on ' + (days.length ? joinAnd(days) : ''));
+  }
+
+  ['am-t8','am-t9','am-t10','am-t11','am-t12','am-t13','am-t14'].forEach(id => {
+    const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text);
+  });
+
+  if (document.getElementById('am-bfast').checked) {
+    const opts = vals('.am-bfast-opt');
+    tasks.push('Prepare breakfast which could consist of' + (opts.length ? ' ' + joinAnd(opts) : ''));
+  }
+  const e15 = document.getElementById('am-t15'); if (e15 && e15.checked) tasks.push(e15.dataset.text);
+  const ec = document.getElementById('am-chop'); if (ec && ec.checked) tasks.push(ec.dataset.text);
+  const es = document.getElementById('am-super'); if (es && es.checked) tasks.push(es.dataset.text);
+
+  if (document.getElementById('am-tea').checked) {
+    const opts = vals('.am-tea-opt');
+    let t = 'Prepare tea if requested with';
+    if (opts.length) t += ' ' + joinAnd(opts);
+    if (document.getElementById('am-tea-thick').checked) t += ' with thickener added to fluid';
+    tasks.push(t);
+  }
+  if (document.getElementById('am-coffee').checked) {
+    const opts = vals('.am-cof-opt');
+    let t = 'Prepare coffee if requested with';
+    if (opts.length) t += ' ' + joinAnd(opts);
+    if (document.getElementById('am-cof-thick').checked) t += ' with thickener added to fluid';
+    tasks.push(t);
+  }
+  if (document.getElementById('am-drink').checked) {
+    const opts = vals('.am-drink-opt');
+    let t = 'Prepare cold drink';
+    if (opts.length) t += ' consisting of ' + joinAnd(opts);
+    if (document.getElementById('am-drink-thick').checked) t += ' with thickener added to fluid';
+    tasks.push(t);
+  }
+
+  ['am-t16','am-t17','am-t18','am-t19','am-t20','am-t21'].forEach(id => {
+    const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text);
+  });
+
+  if (document.getElementById('am-mob').checked) {
+    const opts = [];
+    document.querySelectorAll('.am-mob-opt:checked').forEach(cb => {
+      if (cb.id === 'am-hoist') {
+        const col = document.getElementById('am-hoist-col').value.trim();
+        opts.push(col ? 'hoist with strap colours config ' + col : 'hoist');
+      } else opts.push(cb.value);
+    });
+    tasks.push('Assist SU with transferring from bed using ' + (opts.length ? joinAnd(opts) : ''));
+  }
+
+  const et22 = document.getElementById('am-t22'); if(et22 && et22.checked) tasks.push(et22.dataset.text);
+
+  if (document.getElementById('am-walk').checked) {
+    const opts = vals('.am-walk-opt');
+    tasks.push('Assist SU with walking to the bathroom/kitchen using ' + (opts.length ? joinAnd(opts) : ''));
+  }
+
+  ['am-t23','am-t24','am-t25','am-t26','am-t27'].forEach(id => {
+    const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text);
+  });
+
+  const ehg = document.getElementById('am-hearing-gen'); if(ehg && ehg.checked) tasks.push(ehg.dataset.text);
+  const et28 = document.getElementById('am-t28'); if(et28 && et28.checked) tasks.push(et28.dataset.text);
+
+  if (document.getElementById('am-hear').checked) {
+    const opts = vals('.am-hear-opt');
+    tasks.push('Assist SU with cleaning and inserting hearing aid into ' + (opts.length ? joinAnd(opts) : ''));
+  }
+
+  ['am-t29','am-t30','am-t31','am-t32'].forEach(id => {
+    const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text);
+  });
+  const et37 = document.getElementById('am-t37'); if(et37 && et37.checked) tasks.push(et37.dataset.text);
+  ['am-t33','am-t34','am-t35','am-t36','am-t38'].forEach(id => {
+    const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text);
+  });
+
+  const out = document.getElementById('am-out');
+  out.innerHTML = '';
+  if (tasks.length) {
+    out.textContent = 'AM Call:\n' + tasks.join(', ').replace(/\bSU\b/g, pName);
+  } else out.innerHTML = '<span class="output-empty">No tasks selected yet.</span>';
+}
+
+// ─── LUNCH CALL ───
+function genLunch() {
+  const pName = document.getElementById('ln-name').value.trim() || 'SU';
+  let tasks = [];
+
+  ['ln-t1','ln-t2','ln-t3'].forEach(id => { const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text); });
+
+  if (document.getElementById('ln-meal').checked) {
+    const opts = vals('.ln-meal-opt');
+    tasks.push('Prepare lunch meal consisting of ' + (opts.length ? joinAnd(opts) : ''));
+  }
+  const lt4 = document.getElementById('ln-t4'); if(lt4 && lt4.checked) tasks.push(lt4.dataset.text);
+  const lch = document.getElementById('ln-chop'); if(lch && lch.checked) tasks.push(lch.dataset.text);
+  const lsu = document.getElementById('ln-super'); if(lsu && lsu.checked) tasks.push(lsu.dataset.text);
+
+  if (document.getElementById('ln-tea').checked) {
+    const opts = vals('.ln-tea-opt');
+    let t = 'Make tea';
+    if (opts.length) t += ' with ' + joinAnd(opts);
+    if (document.getElementById('ln-tea-thick').checked) t += ' with thickener added to fluid';
+    tasks.push(t);
+  }
+  if (document.getElementById('ln-drink').checked) {
+    const opts = vals('.ln-drink-opt');
+    let t = 'Prepare refreshing cold drink';
+    if (opts.length) t += ' consisting of ' + joinAnd(opts);
+    if (document.getElementById('ln-drink-thick').checked) t += ' with thickener added to fluid';
+    tasks.push(t);
+  }
+
+  ['ln-t5','ln-t6','ln-t7','ln-t8'].forEach(id => { const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text); });
+
+  if (document.getElementById('ln-mob').checked) {
+    const opts = [];
+    document.querySelectorAll('.ln-mob-opt:checked').forEach(cb => {
+      if (cb.id === 'ln-hoist') {
+        const col = document.getElementById('ln-hoist-col').value.trim();
+        opts.push(col ? 'hoist with strap colours config ' + col : 'hoist');
+      } else opts.push(cb.value);
+    });
+    tasks.push('Assist SU with transfers using ' + (opts.length ? joinAnd(opts) : ''));
+  }
+  if (document.getElementById('ln-walk').checked) {
+    const opts = vals('.ln-walk-opt');
+    tasks.push('Assist SU with walking using ' + (opts.length ? joinAnd(opts) : ''));
+  }
+
+  ['ln-t9','ln-t10'].forEach(id => { const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text); });
+
+  if (document.getElementById('ln-waste').checked) {
+    const opts = vals('.ln-waste-opt');
+    tasks.push('Empty and clean ' + (opts.length ? joinAnd(opts) : 'equipment'));
+  }
+
+  ['ln-t11','ln-t12'].forEach(id => { const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text); });
+  const la = document.getElementById('ln-alarm'); if(la && la.checked) tasks.push(la.dataset.text);
+  ['ln-t13','ln-t14','ln-t15','ln-t16'].forEach(id => { const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text); });
+
+  const out = document.getElementById('ln-out');
+  out.innerHTML = '';
+  if (tasks.length) {
+    out.textContent = 'Lunchtime Call:\n' + tasks.join(', ').replace(/\bSU\b/g, pName);
+  } else out.innerHTML = '<span class="output-empty">No tasks selected yet.</span>';
+}
+
+// ─── EVENING CALL ───
+function genEve() {
+  const pName = document.getElementById('ev-name').value.trim() || 'SU';
+  let tasks = [];
+
+  ['ev-t1','ev-t2','ev-t3','ev-t4','ev-t5','ev-t6'].forEach(id => { const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text); });
+
+  if (document.getElementById('ev-dinner').checked) {
+    const opts = vals('.ev-dinner-opt');
+    tasks.push('Prepare evening meal consisting of ' + (opts.length ? joinAnd(opts) : ''));
+  }
+  const et7 = document.getElementById('ev-t7'); if(et7 && et7.checked) tasks.push(et7.dataset.text);
+  const ec = document.getElementById('ev-chop'); if(ec && ec.checked) tasks.push(ec.dataset.text);
+  const es = document.getElementById('ev-super'); if(es && es.checked) tasks.push(es.dataset.text);
+
+  if (document.getElementById('ev-tea').checked) {
+    const opts = vals('.ev-tea-opt');
+    let t = 'Make tea';
+    if (opts.length) t += ' with ' + joinAnd(opts);
+    if (document.getElementById('ev-tea-thick').checked) t += ' with thickener added to fluid';
+    tasks.push(t);
+  }
+  if (document.getElementById('ev-drink').checked) {
+    const opts = vals('.ev-drink-opt');
+    let t = 'Prepare overnight cold drink';
+    if (opts.length) t += ' consisting of ' + joinAnd(opts);
+    if (document.getElementById('ev-drink-thick').checked) t += ' with thickener added to fluid';
+    tasks.push(t);
+  }
+
+  ['ev-t8','ev-t9','ev-t10','ev-t11'].forEach(id => { const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text); });
+
+  if (document.getElementById('ev-mob').checked) {
+    const opts = [];
+    document.querySelectorAll('.ev-mob-opt:checked').forEach(cb => {
+      if (cb.id === 'ev-hoist') {
+        const col = document.getElementById('ev-hoist-col').value.trim();
+        opts.push(col ? 'hoist with strap colours config ' + col : 'hoist');
+      } else opts.push(cb.value);
+    });
+    tasks.push('Assist SU with transferring into bed using ' + (opts.length ? joinAnd(opts) : ''));
+  }
+  if (document.getElementById('ev-walk').checked) {
+    const opts = vals('.ev-walk-opt');
+    tasks.push('Assist SU with walking to the bathroom or bedroom using ' + (opts.length ? joinAnd(opts) : ''));
+  }
+
+  ['ev-t12','ev-t13'].forEach(id => { const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text); });
+
+  if (document.getElementById('ev-waste').checked) {
+    const opts = vals('.ev-waste-opt');
+    tasks.push('Empty and set up overnight ' + (opts.length ? joinAnd(opts) : 'equipment'));
+  }
+
+  ['ev-t15','ev-t16'].forEach(id => { const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text); });
+
+  if (document.getElementById('ev-hear').checked) {
+    const opts = vals('.ev-hear-opt');
+    tasks.push('Assist SU with removing hearing aid from ' + (opts.length ? joinAnd(opts) : ''));
+  }
+
+  ['ev-t17','ev-t18','ev-t19','ev-t20'].forEach(id => { const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text); });
+  const ea = document.getElementById('ev-alarm'); if(ea && ea.checked) tasks.push(ea.dataset.text);
+  ['ev-t21','ev-t22','ev-t23','ev-t24','ev-t25','ev-t26'].forEach(id => { const e = document.getElementById(id); if(e && e.checked) tasks.push(e.dataset.text); });
+
+  const out = document.getElementById('ev-out');
+  out.innerHTML = '';
+  if (tasks.length) {
+    out.textContent = 'Evening Call:\n' + tasks.join(', ').replace(/\bSU\b/g, pName);
+  } else out.innerHTML = '<span class="output-empty">No tasks selected yet.</span>';
+}
+
+// Init
+bioCarer(); bioPet(); bioKeybox(); genBio();
+
+/* WorkForceQuarters integration: same-origin parent bridge and HSP-derived biography */
+(function(){
+  const WFQ_CHANNEL='WFQ_CLINICAL_SUITE'; let initialised=false;
+  function setValue(id,value){const el=document.getElementById(id);if(!el||value===undefined||value===null||value==='')return;if(el.tagName==='SELECT'){const match=Array.from(el.options).find(o=>o.value===String(value));if(match)el.value=match.value;}else el.value=String(value);}
+  function ageFromDob(dob){if(!dob)return '';const d=new Date(dob+'T00:00:00');if(Number.isNaN(d.getTime()))return '';const now=new Date();let age=now.getFullYear()-d.getFullYear();if(now.getMonth()<d.getMonth()||(now.getMonth()===d.getMonth()&&now.getDate()<d.getDate()))age--;return age>=0?String(age):'';}
+  function deriveMobility(answers){const matches=Object.entries(answers||{}).filter(([k,v])=>/mobility|mobilis|transfer|ambulation|walkingAid/i.test(k)&&typeof v==='string'&&v.trim());const value=matches.map(([,v])=>v).join(' ').toLowerCase();if(/hoist/.test(value))return 'hoist';if(/steady/.test(value))return 'steady';if(/wheelchair/.test(value))return 'wheelchair';if(/walking frame|zimmer frame|walker/.test(value))return 'walking frame';if(/\bstick\b|cane/.test(value))return 'stick';return '';}
+  function deriveDiagnoses(answers){const parts=[];if(typeof answers?.medicalCondition==='string'&&answers.medicalCondition.trim())parts.push(answers.medicalCondition.trim());if(Array.isArray(answers?.__conditionEntries))answers.__conditionEntries.forEach(x=>{if(typeof x==='string'&&x.trim())parts.push(x.trim());else if(x&&typeof x==='object'){const name=x.condition||x.name||x.conditionName||x.label;if(typeof name==='string'&&name.trim())parts.push(name.trim());}});return [...new Set(parts)].join('; ');}
+  function populateFromHsp(payload){const profile=payload.profile||{};const answers=payload.hspAnswers||{};const scores=payload.clinicalScores||{};window.__wfqClinicalScores=scores;setValue('b-name',profile.preferred_name||profile.full_name);setValue('b-age',ageFromDob(profile.date_of_birth));const gender=String(profile.gender||'').toLowerCase();const marital=String(profile.marital_status||'').toLowerCase();setValue('b-status',marital.includes('widow')?'widow':marital.includes('widower')?'widower':gender==='female'?'woman':'man');setValue('b-diagnosis',deriveDiagnoses(answers));setValue('b-mobility',deriveMobility(answers));const measure=[];if(scores.morse)measure.push('Morse Fall Scale: '+scores.morse);if(scores.barthel)measure.push('Barthel Index: '+scores.barthel);if(scores.waterlow)measure.push('Waterlow: '+scores.waterlow);const out=document.getElementById('clinical-measures-output');if(out)out.textContent=measure.length?measure.join(' · ')+'. Values are sourced from this Health Support Plan version.':'No completed clinical scores are recorded in this Health Support Plan version.';genBio();}
+  function collectState(){const controls=Array.from(document.querySelectorAll('input,textarea,select')).map((el,index)=>({index,id:el.id||'',name:el.name||'',type:el.type||'',value:el.value,checked:el.type==='checkbox'||el.type==='radio'?!!el.checked:undefined}));const outputs={};['b-out','a-out','am-out','ln-out','ev-out'].forEach(id=>{const el=document.getElementById(id);if(el)outputs[id]=el.innerText||el.textContent||'';});return {controls,outputs};}
+  function postState(){if(!initialised||!window.parent||window.parent===window)return;window.parent.postMessage({channel:WFQ_CHANNEL,type:'WFQ_CLINICAL_DATA',payload:collectState()},window.location.origin);}
+  function restoreState(saved){if(!saved||!Array.isArray(saved.controls))return;const controls=Array.from(document.querySelectorAll('input,textarea,select'));saved.controls.forEach(item=>{const el=controls[item.index];if(!el)return;if(el.type==='checkbox'||el.type==='radio')el.checked=!!item.checked;else if(item.value!==undefined)el.value=item.value;});if(saved.outputs)Object.entries(saved.outputs).forEach(([id,value])=>{const el=document.getElementById(id);if(el&&typeof value==='string')el.textContent=value;});}
+  window.addEventListener('message',event=>{if(event.origin!==window.location.origin||event.source!==window.parent)return;const m=event.data;if(!m||m.channel!==WFQ_CHANNEL||m.type!=='WFQ_CLINICAL_INIT')return;populateFromHsp(m.payload||{});restoreState(m.payload?.saved||{});populateFromHsp(m.payload||{});initialised=true;postState();});
+  document.addEventListener('input',()=>setTimeout(postState,0));document.addEventListener('change',()=>setTimeout(postState,0));document.addEventListener('click',event=>{if(event.target.closest('button'))setTimeout(postState,0);});
+})();
+
+</script>
+</body>
+</html>
