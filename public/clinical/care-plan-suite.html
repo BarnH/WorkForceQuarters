@@ -585,12 +585,14 @@
             </select></div>
           <div class="fg"><label>Living</label>
             <select id="b-living" onchange="genBio()">
+              <option value="">Not specified</option>
               <option value="lives alone">Lives alone</option>
               <option value="lives with family">Lives with family</option>
               <option value="lives with a live-in carer">Lives with live-in carer</option>
             </select></div>
           <div class="fg"><label>Property</label>
             <select id="b-property" onchange="genBio()">
+              <option value="">Not specified</option>
               <option value="a bungalow">Bungalow</option>
               <option value="a two story building">Two storey</option>
               <option value="a detached building">Detached</option>
@@ -602,6 +604,7 @@
         <div class="fg-row cols-2">
           <div class="fg"><label>Care Configuration</label>
             <select id="b-carertype" onchange="bioCarer(); genBio()">
+              <option value="">Not specified</option>
               <option value="fa">Family/Friend Carer (FA)</option>
               <option value="live-in">Live-in Carer</option>
               <option value="none">No regular carer</option>
@@ -638,6 +641,7 @@
         <div class="fg-row cols-2">
           <div class="fg"><label>Pet Status</label>
             <select id="b-pet" onchange="bioPet(); genBio()">
+              <option value="">Not specified</option>
               <option value="none">No pet</option>
               <option value="has-pet">Has a pet</option>
             </select></div>
@@ -647,11 +651,13 @@
         <div class="fg-row cols-2">
           <div class="fg"><label>Door Status</label>
             <select id="b-door" onchange="genBio()">
+              <option value="">Not specified</option>
               <option value="Door is left opened.">Door left open</option>
               <option value="">No specified status</option>
             </select></div>
           <div class="fg"><label>HSW Entry Door</label>
             <select id="b-entrydoor" onchange="genBio()">
+              <option value="">Not specified</option>
               <option value="front door">Front door</option>
               <option value="back door">Back door</option>
               <option value="side door">Side door</option>
@@ -659,6 +665,7 @@
         </div>
         <div class="fg"><label>Access Protocol</label>
           <select id="b-protocol" onchange="bioKeybox(); genBio()">
+            <option value="">Not specified</option>
             <option value="su-opens">Client opens door on arrival / secures on departure</option>
             <option value="carer-opens">Live-in carer provides entry and secures property</option>
             <option value="keybox">Key box code access</option>
@@ -666,6 +673,7 @@
         
         <div class="fg"><label>Staff Deployment</label>
           <select id="b-agency" onchange="genBio()">
+            <option value="">Not specified</option>
             <option value="Single agency call.">Single agency call</option>
             <option value="Two agency call.">Two agency call</option>
           </select></div>
@@ -1827,10 +1835,9 @@ function genBio() {
   const her    = (status === 'woman' || status === 'widow') ? 'her' : status === 'person' ? 'their' : 'his';
 
   let segs = [];
-  if (name && age) segs.push(`${client} is a ${age}-year-old ${status} who ${living} in ${prop}.`);
-  else if (name)   segs.push(`${client} is a ${status} who ${living} in ${prop}.`);
-  else if (age)    segs.push(`The client is a ${age}-year-old ${status} who ${living} in ${prop}.`);
-  else             segs.push(`The client is a ${status} who ${living} in ${prop}.`);
+  const identity = name && age ? `${client} is a ${age}-year-old ${status}` : name ? `${client} is a ${status}` : age ? `The client is a ${age}-year-old ${status}` : `The client is a ${status}`;
+  const residence = [living, prop].filter(Boolean);
+  segs.push(identity + (residence.length ? ' who ' + residence.join(' in ') + '.' : '.'));
 
   if (mob) {
     if (mob === 'hoist')  segs.push(`${client} requires a hoist for all mobility adjustments and structural transfers.`);
@@ -1844,6 +1851,8 @@ function genBio() {
     segs.push(cname ? `${cname} is ${her} main carer.` : `A family member (FA) serves as the main carer.`);
   } else if (ctype === 'live-in') {
     segs.push(cname ? `A live-in carer named ${cname} is present in the home to provide continuous support.` : `A live-in carer is present in the home to provide continuous support.`);
+  } else if (ctype === 'none') {
+    segs.push('No regular carer is recorded in the Health Support Plan.');
   }
 
   const metrics = [];
@@ -1869,7 +1878,7 @@ function genBio() {
   else if (pet === 'has-pet') segs.push('There is a pet in the home which is managed in a safe manner and has a friendly temperament.');
 
   if (door) segs.push(door);
-  segs.push(`HSW to enter through the ${entryD}.`);
+  if (entryD) segs.push(`HSW to enter through the ${entryD}.`);
 
   if (proto === 'su-opens')     segs.push(`${client} to open door when HSW arrives and secures door when HSW leaves.`);
   else if (proto === 'carer-opens') segs.push(`The live-in carer will open the door when HSW arrives and secure the door upon departure.`);
@@ -2186,6 +2195,7 @@ bioCarer(); bioPet(); bioKeybox(); genBio();
     if(/live-in carer/i.test(family))setValue('b-carertype','live-in');
     else if(/no regular carer|no carer/i.test(family))setValue('b-carertype','none');
     else if(/main carer|family carer|informal carer/i.test(family))setValue('b-carertype','fa');
+    bioCarer();
 
     const property=String(answers.env04||'').toLowerCase();
     if(property.includes('bungalow'))setValue('b-property','a bungalow');
