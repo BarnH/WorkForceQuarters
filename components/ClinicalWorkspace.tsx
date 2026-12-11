@@ -34,7 +34,7 @@ export default function ClinicalWorkspace({ organisationId, assessorName }: { or
       channel: HSP_CHANNEL,
       type: 'WFQ_INIT',
       payload: {
-        answers: hspRef.current,
+        answers: { ...hspRef.current, serviceUser: preferredName, preferredName, mhClient: preferredName },
         profile: { preferred_name: preferredName },
         assessmentDate: assessmentDateRef.current,
         assessorName,
