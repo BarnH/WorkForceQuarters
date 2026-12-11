@@ -24,6 +24,7 @@ export default function ClinicalWorkspace({ organisationId, assessorName }: { or
   const hspRef = useRef<Data>({});
   const clinicalRef = useRef<Data>({});
   const savedPathRef = useRef<string | null>(null);
+  const assessmentDateRef = useRef(new Date().toISOString().slice(0, 10));
   const dirtyRef = useRef(false);
   const [preferredName, setPreferredName] = useState('');
   const [tab, setTab] = useState<'hsp' | 'clinical'>('hsp');
@@ -43,7 +44,7 @@ export default function ClinicalWorkspace({ organisationId, assessorName }: { or
       payload: {
         answers: hspRef.current,
         profile: { full_name: preferredName, preferred_name: preferredName },
-        assessmentDate: new Date().toISOString().slice(0, 10),
+        assessmentDate: assessmentDateRef.current,
         assessorName,
         locked: false,
       },
@@ -106,6 +107,7 @@ export default function ClinicalWorkspace({ organisationId, assessorName }: { or
     if (dirtyRef.current && !window.confirm('Discard the current unsaved assessment and start a new one?')) return;
     hspRef.current = {};
     clinicalRef.current = {};
+    assessmentDateRef.current = new Date().toISOString().slice(0, 10);
     savedPathRef.current = null;
     setActiveFile('');
     setPreferredName('');
@@ -128,12 +130,14 @@ export default function ClinicalWorkspace({ organisationId, assessorName }: { or
         preferredName: preferredName.trim(),
         assessorName,
         savedAt: new Date().toISOString(),
+        assessmentDate: assessmentDateRef.current,
         hspAnswers: hspRef.current,
         clinicalSuite: clinicalRef.current,
       };
       const { error: uploadError } = await supabaseBrowser().storage.from(BUCKET)
         .upload(path, new Blob([JSON.stringify(document)], { type: 'application/json' }), {
           contentType: 'application/json', upsert: Boolean(savedPathRef.current),
+          metadata: { preferredName: preferredName.trim(), schemaVersion: 1 },
         });
       if (uploadError) throw uploadError;
       savedPathRef.current = path;
@@ -158,6 +162,7 @@ export default function ClinicalWorkspace({ organisationId, assessorName }: { or
       if (parsed.schemaVersion !== 1 || typeof parsed.preferredName !== 'string') throw new Error('This saved assessment has an unsupported format.');
       hspRef.current = parsed.hspAnswers ?? {};
       clinicalRef.current = parsed.clinicalSuite ?? {};
+      assessmentDateRef.current = parsed.assessmentDate || parsed.savedAt?.slice(0, 10) || new Date().toISOString().slice(0, 10);
       savedPathRef.current = path;
       setPreferredName(parsed.preferredName);
       setActiveFile(file.name);
@@ -172,8 +177,11 @@ export default function ClinicalWorkspace({ organisationId, assessorName }: { or
   }
 
   async function deleteCurrent() {
-    if (!window.confirm('Permanently delete this saved assessment? This cannot be undone.')) return;
-    if (!savedPathRef.current) { newAssessment(); return; }
+    if (!savedPathRef.current) {
+      if (window.confirm('Discard this unsaved assessment? It has not been stored.')) newAssessment();
+      return;
+    }
+    if (!window.confirm('Permanently delete this saved assessment file? This cannot be undone.')) return;
     setBusy(true); setError('');
     const { error: deleteError } = await supabaseBrowser().storage.from(BUCKET).remove([savedPathRef.current]);
     if (deleteError) setError('Unable to delete assessment: ' + deleteError.message);
@@ -187,18 +195,7 @@ export default function ClinicalWorkspace({ organisationId, assessorName }: { or
     setBusy(false);
   }
 
-  function copyAll() {
-    const text = [
-      'CAREBRIGHT HEALTH SUPPORT PLAN AND RISK ASSESSMENT',
-      'Preferred name: ' + preferredName,
-      'ASSESSMENT DATA',
-      JSON.stringify(hspRef.current, null, 2),
-      'CLINICAL SUITE DATA',
-      JSON.stringify(clinicalRef.current, null, 2),
-    ].join('\n\n');
-    void navigator.clipboard.writeText(text).then(() => setMessage('Assessment data copied. Use the generated sections and copy controls within each assessment for the OneTouch record.'))
-      .catch(() => setError('Clipboard access was unavailable.'));
-  }
+
 
   return (
     <main className="page-shell clinical-workspace">
@@ -207,11 +204,11 @@ export default function ClinicalWorkspace({ organisationId, assessorName }: { or
         <button type="button" className="quiet" onClick={newAssessment} disabled={busy}>New assessment</button>
       </section>
       <section className="form-panel workspace-toolbar">
-        <div className="field"><label htmlFor="preferred-name">Preferred name only</label><input id="preferred-name" type="text" maxLength={80} autoComplete="off" value={preferredName} onChange={e => { setPreferredName(e.target.value); markDirty(); }} placeholder="Enter preferred name" /></div>
+        <div className="field"><label htmlFor="preferred-name">Preferred name only</label><input id="preferred-name" type="text" maxLength={80} autoComplete="off" value={preferredName} onChange={e => { setPreferredName(e.target.value); markDirty(); window.setTimeout(() => { sendHspInit(); sendClinicalInit(); }, 0); }} placeholder="Enter preferred name" /></div>
         <div className="workspace-actions">
           <button type="button" onClick={saveForLater} disabled={busy || !preferredName.trim()}>Save for later</button>
-          <button type="button" className="quiet" onClick={copyAll} disabled={!preferredName.trim()}>Copy assessment data</button>
-          <button type="button" className="danger-button" onClick={deleteCurrent} disabled={busy}>Delete assessment</button>
+          
+          <button type="button" className="danger-button" onClick={deleteCurrent} disabled={busy}>{savedPathRef.current ? "Delete saved file" : "Discard assessment"}</button>
         </div>
         <p className="muted" role="status">{busy ? 'Working…' : message || (dirty ? 'Unsaved changes' : 'Nothing is stored until you select Save for later.')}</p>
         {activeFile && <p className="muted">Saved file: {activeFile}</p>}
