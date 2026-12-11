@@ -151,3 +151,21 @@ textarea { min-height:5.5rem; resize:vertical; }
 .profile-record-heading { display:flex; align-items:center; justify-content:space-between; gap:.6rem; flex-wrap:wrap; }
 .profile-record-heading strong { font-size:.82rem; text-transform:capitalize; }
 .profile-record-heading > span:not(.state-pill) { color:var(--ink-soft); font-size:.68rem; }
+
+
+/* Manager-only Clinical Suite workspace */
+.workspace-toolbar { margin-bottom:1rem; }
+.workspace-toolbar .field { max-width:34rem; margin-bottom:.6rem; }
+.workspace-actions { display:flex; flex-wrap:wrap; gap:.55rem; margin:.7rem 0; }
+button.danger-button { background:#a83b35; }
+.workspace-layout { display:grid; grid-template-columns:260px minmax(0,1fr); gap:1rem; align-items:start; }
+.saved-panel { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:1rem; position:sticky; top:1rem; }
+.saved-list { list-style:none; padding:0; margin:.6rem 0 0; }
+.saved-list li { border-top:1px solid var(--line); }
+.saved-file { width:100%; background:transparent; color:var(--ink); text-align:left; display:grid; padding:.7rem .2rem; }
+.saved-file small { color:var(--ink-soft); font-weight:400; }
+.workspace-editor { min-width:0; }
+.workspace-tabs { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:.7rem; }
+.workspace-tabs button.active { background:var(--navy); }
+.workspace-editor iframe { display:block; }
+@media (max-width:820px) { .workspace-layout { grid-template-columns:1fr; } .saved-panel { position:static; } }
