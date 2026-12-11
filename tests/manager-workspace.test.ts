@@ -30,6 +30,18 @@ describe('manager-only assessment workspace', () => {
     expect(assessment).not.toContain('Service user full name / identifier');
   });
 
+
+  it('keeps the Clinical Suite goals and HSP-derived context synchronised', () => {
+    const clinical = readFileSync(resolve(process.cwd(), 'public/clinical/care-plan-suite.html'), 'utf8');
+    expect(clinical).toContain('refreshGoalsWhenContextChanges');
+    expect(clinical).toContain("target.id === 'userName'");
+    expect(clinical).toContain("target.id === 'userGender'");
+    expect(clinical).toContain('conditionRows.forEach(entry=>');
+    expect(clinical).toContain('restoreState(saved);');
+    expect(clinical).toContain('populateFromHsp(m.payload||{});');
+    expect(clinical.indexOf('restoreState(saved);')).toBeLessThan(clinical.indexOf('populateFromHsp(m.payload||{});'));
+  });
+
   it('makes the Clinical Suite the active workspace navigation', () => {
     expect(layout).toContain('/clinical-suite');
     expect(layout).toContain('CARE MANAGEMENT');
