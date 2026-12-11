@@ -41,6 +41,7 @@ describe('manager-only assessment workspace', () => {
     expect(dashboard).not.toContain('Monthly Report');
     expect(workspace).not.toContain('care-plan-suite.html');
     expect(workspace).not.toContain('Policies &amp; Procedures');
+    expect(workspace).toContain('serviceUser: preferredName, preferredName, mhClient: preferredName');
   });
 
   it('retains explicit save, reopen and delete controls', () => {
