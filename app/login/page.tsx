@@ -13,7 +13,7 @@ export default function Login() {
     const { error } = mode === 'in' ? await sb.auth.signInWithPassword({ email, password }) : await sb.auth.signUp({ email, password });
     if (error) return setMsg(error.message);
     if (mode === 'up') return setMsg('Account created. Check your email to confirm it, then ask your administrator to give you access.');
-    router.replace('/service-users'); router.refresh();
+    router.replace('/dashboard'); router.refresh();
   }
   return (
     <main className="wrap" style={{ maxWidth: 460, paddingTop: '4rem' }}>
