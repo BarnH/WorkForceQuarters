@@ -729,7 +729,7 @@ function generateManualHandlingSummary(){
  // Person-centred Manual Handling narrative: same structure for every service user, built only from what is recorded.
  const c=pcCtx(),R=readAssessmentValue,yes=k=>R(k)==='Yes',s=[],eq=[],f=[];
  const keys=['mhStature','mhWeight','mhSittingBalance','mhSensory','mhStandingBalance','mhPoorCommunication','mhPoorCooperation','mhStoma','mhCatheter','mhIVDrains','mhInitialActions','mhRiskUnable','mhRiskAssisted','mhRiskMinimal','mhMovementGoal','mhBedHazards','mhBedActions','mhSitStandHazards','mhSitStandActions','mhBathHazards','mhBathActions','mhAdditionalComments','mhWillsPreferences','mhStairsSafe','mhStairLift','mhSupportBelt','mhFootRests','mhWheelchair','mhHoist','mhGelCushion','mhProfileBed','mhBedSize','mhEquipmentActions','morseScore'];
- if(!keys.some(k=>k==='mhWillsPreferences'?pcManual(k):R(k))){updatePlanField('mhWillsPreferences','');return;}
+ if(!keys.some(k=>k!=='mhWillsPreferences'&&R(k))){updatePlanField('mhWillsPreferences','');return;}
  // 1. Who the person is and how they move
  const st=R('mhStature'),wt=R('mhWeight');
  if(st||wt)s.push(`${c.N} is ${[st&&pcLc(st)+' in stature',wt&&(wt==='Normal'?'of normal weight':pcLc(wt))].filter(Boolean).join(' and ')}`);
@@ -751,7 +751,6 @@ function generateManualHandlingSummary(){
  if(yes('mhCatheter')&&!R('mhCatheterType'))f.push('A catheter is recorded but the catheter type has not been selected.');
  // 3. The person's own goal and wishes
  const goal=pcClean(R('mhMovementGoal'));if(goal&&!/^To support/i.test(goal))s.push(pcVoice(c,goal));
- const existingPreferences=pcManual('mhWillsPreferences');if(existingPreferences)s.push(pcVoice(c,existingPreferences));
  s.push(`${c.N} should be encouraged to do as much for ${c.v(c.obj==='him'?'himself':c.obj==='her'?'herself':'themselves','themselves')} as ${c.subj} safely can, and every move should be explained, agreed with ${c.obj}, and carried out at ${c.poss} pace, protecting ${c.poss} dignity and privacy`);
  // 4. Each activity: what was found and the agreed approach
  [['mhBedHazards','mhBedActions',`moves in bed`],['mhSitStandHazards','mhSitStandActions',`stands up from or sits down onto a bed, chair, or commode`],['mhBathHazards','mhBathActions',`is supported with showering or bathing`]].forEach(([h,a,act])=>{
@@ -790,8 +789,8 @@ function generateProfileBedSummary(){
  if(railHazards&&railHazards!=='N/A')reviews.push('Side rail hazards have been selected; confirm the required action and whether use remains appropriate.');
  if(air==='Yes'&&!readAssessmentValue('envAirMattressSetting'))reviews.push('An air mattress is recorded as present, but its control setting has not been entered.');
  updatePlanField('envBedGeneratedSummary',[lines.length?'Profile bed environmental assessment summary: '+lines.join(' '):'',reviews.length?'Items requiring review or action: '+reviews.join(' '):''].filter(Boolean).join('\n\n'));
-}// ===== Environmental checklist: person-centred comments and summary =====
-function pcEnvSections(c){
+}
+// ===== Environmental checklist: person-centred comments and summary =====function pcEnvSections(c){
  const R=readAssessmentValue,ch=k=>R(k),S={access:[],pets:[],alarms:[],home:[],fire:[]};
  // Access and lighting
  const ap=R('env01Approach'),en=R('env01Entry');
@@ -889,8 +888,8 @@ function generateActionRequiredPlan(){
  if(parts.length)all.push(name+' has the following relevant findings recorded in the assessment: '+parts.join(' '));
  if(actions.length)all.push('Action required for the care team: '+actions.join(' '));
  if(parts.length||actions.length)all.push('Home Support Workers should observe the service user’s usual presentation during each visit and promptly report falls, near misses, deterioration, new symptoms, equipment or environmental hazards, or any concern outside the agreed care plan to the office in accordance with escalation procedures.');
- if(policies.size)all.push('Policy references: '+Array.from(policies).join('; ')+'.'); if(pcGoalsReady){const summaryGoal=pcGoalText('summary',pcCtx(),true);if(summaryGoal)all.push('Overall goal: '+summaryGoal);}
- updatePlanField('actionRequiredPlan',all.join('\n\n'));
+ if(policies.size)all.push('Policy references: '+Array.from(policies).join('; ')+'.');
+ if(pcGoalsReady){const summaryGoal=pcGoalText('summary',pcCtx(),true);if(summaryGoal)all.push('Overall goal: '+summaryGoal);} updatePlanField('actionRequiredPlan',all.join('\n\n'));
 }
 function refreshAllSupportPlans(){generateNutritionPlan(true);Object.keys(supportPlanConfig).forEach(generateSupportPlan);generateManualHandlingSummary();generateProfileBedSummary();generateEnvironmentalSummary();generateActionRequiredPlan();}
 
@@ -988,8 +987,8 @@ const PC_PLANS={
   s.push(`Home Support Workers should monitor for signs of respiratory distress or deterioration, including shortness of breath, increased effort of breathing, wheezing, persistent cough, chest discomfort, swelling, unusual fatigue, or changes in ${c.poss} usual presentation`);
   if(c.dementia)s.push(`Communication should be clear and reassuring, taking into account ${c.Ns} dementia diagnosis`);
   s.push(`Any concerns regarding breathing, chest pain, changes in colour, increased fatigue, or deterioration in ${c.poss} overall condition should be reported to the office promptly`);
-  return {text:pcPara(c,s,k),flags:f};}, sleep(c){const s=[],f=[],R=readAssessmentValue;const sw=planChoice('sleepWell'),com=pcManual('sleepComment'),sup=pcClean(planValue('sleepSupports'));
-  const nt=R('sleepNightToilet'),how=R('sleepNightToiletHow'),day=R('sleepDaytime');
+  return {text:pcPara(c,s,k),flags:f};},
+ sleep(c){const s=[],f=[],R=readAssessmentValue;const sw=planChoice('sleepWell'),com=pcManual('sleepComment'),sup=pcClean(planValue('sleepSupports'));  const nt=R('sleepNightToilet'),how=R('sleepNightToiletHow'),day=R('sleepDaytime');
   if(sw==='Yes')s.push(`${c.N} reports that ${c.subj} generally ${c.v('sleeps','sleep')} well and ${c.v('prefers','prefer')} to keep to ${c.poss} usual sleep routine`);
   if(sw==='No')s.push(`${c.N} reports that ${c.subj} ${c.v('does','do')} not usually sleep well`);
   if(sw==='Sometimes')s.push(`${c.N} reports that ${c.poss} sleep varies from night to night`);
@@ -1087,8 +1086,8 @@ const PC_PLANS={
   if(g('prescribedMedicationTypes'))s.push(`${c.Poss} prescribed medications include ${pcLc(g('prescribedMedicationTypes'))}`);
   if(g('medCollection'))s.push(g('medCollection'));
   if(c.dementia)s.push(`Due to ${c.poss} dementia diagnosis, ${c.N} may need reminders and reassurance with ${c.poss} medication routine`);
-  s.push(pcTasks(c,'medication'));  s.push(`Home Support Workers should observe for any signs of medication-related concerns, including dizziness, increased confusion, drowsiness, weakness, changes in mobility, increased falls risk${c.diabetes?', changes in blood glucose control':''}, or any deterioration in ${c.poss} general health`);
-  s.push(`Home Support Workers do not alter medication arrangements and should report any concerns regarding missed doses, side effects, difficulties taking medication, or changes in ${c.Ns} ability to manage ${c.poss} medication to the office${resp?' and family':''} promptly`);
+  s.push(pcTasks(c,'medication'));
+  s.push(`Home Support Workers should observe for any signs of medication-related concerns, including dizziness, increased confusion, drowsiness, weakness, changes in mobility, increased falls risk${c.diabetes?', changes in blood glucose control':''}, or any deterioration in ${c.poss} general health`);  s.push(`Home Support Workers do not alter medication arrangements and should report any concerns regarding missed doses, side effects, difficulties taking medication, or changes in ${c.Ns} ability to manage ${c.poss} medication to the office${resp?' and family':''} promptly`);
   return {text:pcPara(c,s,['CS','CADM','EN','DEM?']),flags:f};}
 };
 function pcWrite(field,r){updatePlanField(field,[r.text,r.flags&&r.flags.length?'Clinical confirmation required: '+r.flags.join(' '):''].filter(Boolean).join('\n\n'));}
@@ -1186,8 +1185,8 @@ const barthelData=[
  {name:'Mobility on level surfaces',opts:[['Immobile',0],['Wheelchair independent (including corners)',5],['Walks with one-person assistance',10],['Independent (may use aid)',15]]},
  {name:'Stairs',opts:[['Unable',0],['Needs help / supervision',5],['Independent',10]]}
 ];
-let barthelValues=barthelData.map(()=>null);function renderBarthel(){const root=document.getElementById('barthelChoices');if(!root)return;root.innerHTML='';barthelData.forEach((cat,i)=>{const box=document.createElement('div');box.className='field';const label=document.createElement('label');label.textContent=cat.name;box.appendChild(label);cat.opts.forEach((o,j)=>{const l=document.createElement('label');l.className='logic-option';const r=document.createElement('input');r.type='radio';r.name='bh_'+i;r.value=o[1];r.addEventListener('change',()=>{barthelValues[i]=o[1];updateBarthel();});l.append(r,document.createTextNode(o[0]+' ('+o[1]+')'));box.appendChild(l);});root.appendChild(box);});updateBarthel();}
-function updateBarthel(){const answered=barthelValues.every(v=>v!==null);const t=barthelValues.reduce((a,b)=>a+(b||0),0);document.getElementById('barthelTotal').textContent=t;let level=answered?(t===100?'Independent (100)':t>=91?'Mild dependence (91–99)':t>=61?'Moderate dependence (61–90)':t>=21?'Severe dependence (21–60)':'Total dependence (0–20)'):'Complete all 10 activities for a total score';document.getElementById('barthelRisk').textContent=level;document.getElementById('barthelEquivalent').textContent=answered?'Equivalent 0–20 score: '+(t/5).toFixed(0)+' / 20':'Partial score only — not for final interpretation';}
+let barthelValues=barthelData.map(()=>null);
+function renderBarthel(){const root=document.getElementById('barthelChoices');if(!root)return;root.innerHTML='';barthelData.forEach((cat,i)=>{const box=document.createElement('div');box.className='field';const label=document.createElement('label');label.textContent=cat.name;box.appendChild(label);cat.opts.forEach((o,j)=>{const l=document.createElement('label');l.className='logic-option';const r=document.createElement('input');r.type='radio';r.name='bh_'+i;r.value=o[1];r.addEventListener('change',()=>{barthelValues[i]=o[1];updateBarthel();});l.append(r,document.createTextNode(o[0]+' ('+o[1]+')'));box.appendChild(l);});root.appendChild(box);});updateBarthel();}function updateBarthel(){const answered=barthelValues.every(v=>v!==null);const t=barthelValues.reduce((a,b)=>a+(b||0),0);document.getElementById('barthelTotal').textContent=t;let level=answered?(t===100?'Independent (100)':t>=91?'Mild dependence (91–99)':t>=61?'Moderate dependence (61–90)':t>=21?'Severe dependence (21–60)':'Total dependence (0–20)'):'Complete all 10 activities for a total score';document.getElementById('barthelRisk').textContent=level;document.getElementById('barthelEquivalent').textContent=answered?'Equivalent 0–20 score: '+(t/5).toFixed(0)+' / 20':'Partial score only — not for final interpretation';}
 function resetBarthel(){barthelValues=barthelData.map(()=>null);renderBarthel();}
 function applyBarthel(){if(!barthelValues.every(v=>v!==null)){alert('Please score all 10 Barthel activities before applying the total.');return;}const t=barthelValues.reduce((a,b)=>a+b,0);document.querySelector('[name="barthelTotal"]').value='Barthel Index: '+t+'/100 ('+(t/5).toFixed(0)+'/20 equivalent). '+document.getElementById('barthelRisk').textContent;document.querySelector('[name="nutritionBarthel"]').value=barthelValues[0];document.querySelector('[name="bathingBarthel"]').value=barthelValues[1];document.querySelector('[name="dressingBarthel"]').value=barthelValues[3];document.querySelector('[name="bowelBarthel"]').value=barthelValues[4]+' (bowels), '+barthelValues[5]+' (bladder)';document.querySelector('[name="toiletBarthel"]').value=barthelValues[6];}
 
@@ -1285,8 +1284,8 @@ generateManualHandlingSummary();generateProfileBedSummary();generateEnvironmenta
   function collect() {
     const data = {};
     for (const el of form.querySelectorAll('input[name],select[name],textarea[name]')) {
-      if (el.type === 'file') continue;      const key = el.name;
-      if (el.type === 'radio') {
+      if (el.type === 'file') continue;
+      const key = el.name;      if (el.type === 'radio') {
         if (el.checked) data[key] = el.value;
       } else if (el.type === 'checkbox') {
         if (!Array.isArray(data[key])) data[key] = [];
@@ -1384,8 +1383,8 @@ generateManualHandlingSummary();generateProfileBedSummary();generateEnvironmenta
         const row = conditionRoot.lastElementChild;
         if (row) {
           const name = row.querySelector('.condition-name');
-          const system = row.querySelector('.condition-system');          if (name) name.value = entry.name || '';
-          if (system && entry.system) system.value = entry.system;
+          const system = row.querySelector('.condition-system');
+          if (name) name.value = entry.name || '';          if (system && entry.system) system.value = entry.system;
         }
       });
       if (noCondition) noCondition.dispatchEvent(new Event('change', { bubbles: true }));
