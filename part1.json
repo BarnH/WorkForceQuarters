@@ -1,0 +1,445 @@
+{
+ "fields": [
+  {
+   "section": "Summary",
+   "name": "referralSource",
+   "label": "Summary referral report received from",
+   "type": "text"
+  },
+  {
+   "section": "Summary",
+   "name": "summaryGoal",
+   "label": "Goal — Summary",
+   "type": "generated"
+  },
+  {
+   "section": "Summary",
+   "name": "medicalCondition",
+   "label": "Main medical conditions",
+   "type": "conditions",
+   "options": []
+  },
+  {
+   "section": "Communication",
+   "name": "communicationGoal",
+   "label": "Goal — Communication",
+   "type": "generated"
+  },
+  {
+   "section": "Communication",
+   "name": "speaksEnglish",
+   "label": "Speaks English",
+   "type": "radio",
+   "options": []
+  },
+  {
+   "section": "Communication",
+   "name": "speech",
+   "label": "Speech",
+   "type": "text"
+  },
+  {
+   "section": "Communication",
+   "name": "hearing",
+   "label": "Hearing",
+   "type": "text"
+  },
+  {
+   "section": "Communication",
+   "name": "hearingAids",
+   "label": "Hearing aids",
+   "type": "text"
+  },
+  {
+   "section": "Communication",
+   "name": "sight",
+   "label": "Sight",
+   "type": "text"
+  },
+  {
+   "section": "Communication",
+   "name": "wearsGlasses",
+   "label": "Wears glasses",
+   "type": "radio",
+   "options": []
+  },
+  {
+   "section": "Communication",
+   "name": "communicationSupports",
+   "label": "Communication: any supports needed (white board / picture cards)",
+   "type": "textarea"
+  },
+  {
+   "section": "Communication",
+   "name": "communicationPlan",
+   "label": "Communication support plan / wills and preferences",
+   "type": "generated"
+  },
+  {
+   "section": "Orientation, cognition and safety",
+   "name": "orientationStatus",
+   "label": "Orientation — cognitive status",
+   "type": "textarea"
+  },
+  {
+   "section": "Orientation, cognition and safety",
+   "name": "cognitiveObservations",
+   "label": "Orientated — cognitive status / observations",
+   "type": "textarea"
+  },
+  {
+   "section": "Orientation, cognition and safety",
+   "name": "safetyAwareness",
+   "label": "Service user safety and awareness of environment",
+   "type": "textarea"
+  },
+  {
+   "section": "Orientation, cognition and safety",
+   "name": "personalAlarm",
+   "label": "Does the service user have a personal alarm?",
+   "type": "radio",
+   "options": [
+    "Yes",
+    "No"
+   ]
+  },
+  {
+   "section": "Orientation, cognition and safety",
+   "name": "alarmWorking",
+   "label": "Is the personal alarm working?",
+   "type": "radio",
+   "options": [
+    "Yes",
+    "No",
+    "N/A"
+   ]
+  },
+  {
+   "section": "Orientation, cognition and safety",
+   "name": "stressTriggers",
+   "label": "Additional situations that may cause undue stress / upset",
+   "type": "textarea"
+  },
+  {
+   "section": "Breathing",
+   "name": "breathingGoal",
+   "label": "Goal — Breathing",
+   "type": "generated"
+  },
+  {
+   "section": "Breathing",
+   "name": "breathingDifficulties",
+   "label": "Does the service user have breathing difficulties?",
+   "type": "radio",
+   "options": [
+    "Yes",
+    "No"
+   ]
+  },
+  {
+   "section": "Breathing",
+   "name": "smokes",
+   "label": "Do you smoke?",
+   "type": "radio",
+   "options": [
+    "Yes",
+    "No"
+   ]
+  },
+  {
+   "section": "Breathing",
+   "name": "smokingPolicy",
+   "label": "Aware of Smoking Policy",
+   "type": "radio",
+   "options": [
+    "Yes",
+    "No",
+    "N/A"
+   ]
+  },
+  {
+   "section": "Breathing",
+   "name": "oxygen",
+   "label": "Is oxygen required?",
+   "type": "radio",
+   "options": [
+    "Yes",
+    "No"
+   ]
+  },
+  {
+   "section": "Breathing",
+   "name": "oxygenLitres",
+   "label": "If yes, how many litres?",
+   "type": "text"
+  },
+  {
+   "section": "Breathing",
+   "name": "oxygenDetails",
+   "label": "If yes — details",
+   "type": "text"
+  },
+  {
+   "section": "Breathing",
+   "name": "nebulisation",
+   "label": "Nebilisation required",
+   "type": "radio",
+   "options": [
+    "Yes",
+    "No"
+   ]
+  },
+  {
+   "section": "Breathing",
+   "name": "inhalers",
+   "label": "Inhalers required?",
+   "type": "radio",
+   "options": [
+    "Yes",
+    "No"
+   ]
+  },
+  {
+   "section": "Breathing",
+   "name": "cpap",
+   "label": "CPAP required?",
+   "type": "radio",
+   "options": [
+    "Yes",
+    "No"
+   ]
+  },
+  {
+   "section": "Breathing",
+   "name": "breathingPlan",
+   "label": "Breathing support plan / wills and preferences",
+   "type": "generated"
+  },
+  {
+   "section": "Sleep",
+   "name": "sleepGoal",
+   "label": "Goal — Sleep",
+   "type": "generated"
+  },
+  {
+   "section": "Sleep",
+   "name": "sleepWell",
+   "label": "Do you sleep well?",
+   "type": "radio",
+   "options": [
+    "Yes",
+    "No",
+    "Sometimes"
+   ]
+  },
+  {
+   "section": "Sleep",
+   "name": "sleepBedtime",
+   "label": "Usual bedtime",
+   "type": "time"
+  },
+  {
+   "section": "Sleep",
+   "name": "sleepWakeInBed",
+   "label": "Usually wakes at (but stays in bed)",
+   "type": "time"
+  },
+  {
+   "section": "Sleep",
+   "name": "sleepGetUp",
+   "label": "Usually gets up to start the day at",
+   "type": "time"
+  },
+  {
+   "section": "Sleep",
+   "name": "sleepNightToilet",
+   "label": "Times woken during the night to use the toilet",
+   "type": "select",
+   "options": [
+    "None",
+    "Once",
+    "Twice",
+    "Three times",
+    "Four or more times"
+   ]
+  },
+  {
+   "section": "Sleep",
+   "name": "sleepNightToiletHow",
+   "label": "How they manage toileting at night",
+   "type": "select",
+   "options": [
+    "Independently to the toilet",
+    "Uses a commode",
+    "Uses a urinal / bedpan",
+    "Relies on continence wear",
+    "Needs help from family"
+   ]
+  },
+  {
+   "section": "Sleep",
+   "name": "sleepDaytime",
+   "label": "Rests or sleeps during the day",
+   "type": "select",
+   "options": [
+    "No",
+    "Short naps",
+    "Sleeps for long periods during the day"
+   ]
+  },
+  {
+   "section": "Sleep",
+   "name": "sleepTimesVary",
+   "label": "Do these times vary?",
+   "type": "radio",
+   "options": [
+    "Yes",
+    "No"
+   ]
+  },
+  {
+   "section": "Sleep",
+   "name": "sleepComment",
+   "label": "Comment (fills in from the routine above — add anything else, e.g. night-time disturbance)",
+   "type": "generated"
+  },
+  {
+   "section": "Sleep",
+   "name": "sleepSupports",
+   "label": "What supports you to have a better night's sleep?",
+   "type": "textarea"
+  },
+  {
+   "section": "Sleep",
+   "name": "sleepPlan",
+   "label": "Support plan / wills and preferences",
+   "type": "generated"
+  },
+  {
+   "section": "Emotional wellbeing",
+   "name": "emotionalGoal",
+   "label": "Goal — Emotional wellbeing (how service user feels at time of assessment)",
+   "type": "generated"
+  },
+  {
+   "section": "Emotional wellbeing",
+   "name": "familyNetwork",
+   "label": "Family support network",
+   "type": "textarea"
+  },
+  {
+   "section": "Emotional wellbeing",
+   "name": "occupation",
+   "label": "Previous occupation",
+   "type": "text"
+  },
+  {
+   "section": "Emotional wellbeing",
+   "name": "hobbies",
+   "label": "Recreational activities (hobbies and interests)",
+   "type": "textarea"
+  },
+  {
+   "section": "Emotional wellbeing",
+   "name": "spiritualSupport",
+   "label": "Spiritual support / personal belief",
+   "type": "textarea"
+  },
+  {
+   "section": "Emotional wellbeing",
+   "name": "emotionalPlan",
+   "label": "Support plan / wills and preferences",
+   "type": "generated"
+  },
+  {
+   "section": "Emotional wellbeing",
+   "name": "mentalHealthSupport",
+   "label": "Is the service user currently receiving or have previously received support for their mental health?",
+   "type": "radio",
+   "options": [
+    "Yes",
+    "No",
+    "Prefer not to say"
+   ]
+  },
+  {
+   "section": "Emotional wellbeing",
+   "name": "mentalHealthService",
+   "label": "If yes, type of service (if known)",
+   "type": "textarea"
+  },
+  {
+   "section": "Emotional wellbeing",
+   "name": "mentalHealthConcerns",
+   "label": "Are there any mental health needs or concerns staff should be aware of to provide safe and appropriate home support?",
+   "type": "textarea"
+  },
+  {
+   "section": "Emotional wellbeing",
+   "name": "mentalHealthDetails",
+   "label": "If yes, provide details. With the service user's consent, relevant information may be shared to provide safe and coordinated home support.",
+   "type": "textarea"
+  },
+  {
+   "section": "Emotional wellbeing",
+   "name": "otherAgency",
+   "label": "Did you previously / do you currently receive homecare from another agency?",
+   "type": "radio",
+   "options": [
+    "Yes",
+    "No"
+   ]
+  },
+  {
+   "section": "Emotional wellbeing",
+   "name": "otherAgencyDetails",
+   "label": "Give details",
+   "type": "textarea"
+  }
+ ],
+ "tasks": {
+  "communication": [
+   "Approach calmly and introduce self",
+   "Face the service user when speaking",
+   "Use clear, simple language",
+   "Allow time for the service user to respond",
+   "Check understanding without rushing",
+   "Ensure glasses are available and clean",
+   "Ensure hearing aids are available and working",
+   "Use the recorded communication aid",
+   "Use gestures, pictures or written prompts as recorded",
+   "Reduce background noise where possible"
+  ],
+  "breathing": [
+   "Support comfortable positioning",
+   "Observe breathing against the person’s usual baseline",
+   "Allow rest breaks during activity",
+   "Keep the immediate environment comfortable",
+   "Follow the documented oxygen instructions",
+   "Support use of prescribed inhalers as authorised",
+   "Support prescribed nebulisation as authorised",
+   "Support prescribed CPAP routine as documented",
+   "Follow the documented smoking-related safety arrangements"
+  ],
+  "sleep": [
+   "Support the preferred bedtime routine",
+   "Prepare a comfortable sleep environment",
+   "Ensure usual comfort items are within reach",
+   "Reduce avoidable noise and disturbance",
+   "Offer reassurance if the person wakes",
+   "Respect the person’s preferred sleep pattern",
+   "Record and report changes in sleep pattern"
+  ],
+  "emotional": [
+   "Offer companionship when welcomed",
+   "Make time for meaningful conversation",
+   "Support contact with family or friends as agreed",
+   "Respect the person’s choice to spend time alone",
+   "Offer preferred hobbies and activities",
+   "Support access to spiritual or faith-related support if requested",
+   "Respect cultural and personal preferences",
+   "Listen to concerns and provide reassurance",
+   "Report significant changes in mood or wellbeing"
+  ]
+ }
+}
