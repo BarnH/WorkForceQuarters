@@ -1619,7 +1619,7 @@ function buildGoalText(goal, variantIndex, name, gender, systemsPresent){
   return text;
 }
 
-function generatePlan(){
+function generatePlan(options = {}){
   const name = document.getElementById('userName').value.trim();
   const gender = document.getElementById('userGender').value;
   const entries = getConditionEntries();
@@ -1662,7 +1662,7 @@ function generatePlan(){
   });
 
   resultsPanel.style.display = 'block';
-  resultsPanel.scrollIntoView({ behavior:'smooth', block:'start' });
+  if(options.scroll !== false) resultsPanel.scrollIntoView({ behavior:'smooth', block:'start' });
 
   results.querySelectorAll('.copy-btn').forEach(btn=>{
     btn.addEventListener('click', ()=>{
@@ -1690,7 +1690,45 @@ function generatePlan(){
   });
 }
 
-document.getElementById('generateBtn').addEventListener('click', generatePlan);
+document.getElementById('generateBtn').addEventListener('click', ()=>{
+  generatePlan();
+  lastGeneratedGoalContext = goalContextKey();
+});
+
+// Keep the goals in step with the HSP-derived preferred name, pronouns and diagnosis mapping.
+// Auto-refresh does not scroll the page and does not run when a user edits goal text itself.
+let lastGeneratedGoalContext = '';
+function goalContextKey(){
+  return JSON.stringify({
+    name: document.getElementById('userName')?.value.trim() || '',
+    gender: document.getElementById('userGender')?.value || 'unspecified',
+    noCondition: Boolean(document.getElementById('noConditionCheckbox')?.checked),
+    conditions: getConditionEntries()
+  });
+}
+function refreshGoalsWhenContextChanges(force = false){
+  const next = goalContextKey();
+  if(!force && next === lastGeneratedGoalContext) return;
+  lastGeneratedGoalContext = next;
+  generatePlan({ scroll: false });
+}
+function isGoalContextControl(target){
+  return target && (
+    target.id === 'userName' ||
+    target.id === 'userGender' ||
+    target.id === 'noConditionCheckbox' ||
+    target.matches?.('.condition-name, .condition-system')
+  );
+}
+document.addEventListener('input', event=>{
+  if(isGoalContextControl(event.target)) refreshGoalsWhenContextChanges();
+});
+document.addEventListener('change', event=>{
+  if(isGoalContextControl(event.target)) refreshGoalsWhenContextChanges();
+});
+document.getElementById('conditionEntries').addEventListener('click', event=>{
+  if(event.target.closest('.remove-condition-btn')) setTimeout(()=>refreshGoalsWhenContextChanges(),0);
+});
 
 function buildGoalTextFromCard(card){
   const title = card.querySelector('h3').textContent;
@@ -1746,7 +1784,8 @@ window.__wfqGoalsSnapshot = function(){
 };
 window.__wfqRestoreGoals = function(items){
   if(!Array.isArray(items) || !items.length) return;
-  generatePlan();
+  generatePlan({ scroll: false });
+  lastGeneratedGoalContext = goalContextKey();
   items.forEach(item=>{
     const card=Array.from(document.querySelectorAll('#results .goal-card')).find(x=>x.getAttribute('data-goalid')===item.id);
     if(!card) return;
@@ -2222,7 +2261,9 @@ bioCarer(); bioPet(); bioKeybox(); genBio();
     const addCondition=document.getElementById('addConditionBtn');
     const noCondition=document.getElementById('noConditionCheckbox');
     if(noCondition){noCondition.checked=!!answers.__noCondition;noCondition.dispatchEvent(new Event('change',{bubbles:true}));}
-    if(conditionWrap&&addCondition&&!conditionWrap.dataset.hspPopulated){
+    if(conditionWrap&&addCondition){
+      // The HSP is the source of truth: rebuild this condition list on every HSP update.
+      // Previously it was populated only once, leaving the Goals module with stale diagnoses.
       conditionWrap.innerHTML='';
       conditionRows.forEach(entry=>{
         if(noCondition?.checked)return;
@@ -2238,7 +2279,6 @@ bioCarer(); bioPet(); bioKeybox(); genBio();
         }
       });
       if(!conditionRows.length&&!noCondition?.checked)addCondition.click();
-      conditionWrap.dataset.hspPopulated='true';
     }
 
     const measure=[];
@@ -2256,7 +2296,28 @@ bioCarer(); bioPet(); bioKeybox(); genBio();
   function collectState(){const controls=Array.from(document.querySelectorAll('input,textarea,select')).map((el,index)=>({index,id:el.id||'',name:el.name||'',type:el.type||'',value:el.value,checked:el.type==='checkbox'||el.type==='radio'?!!el.checked:undefined}));const outputs={};['b-out','a-out','am-out','ln-out','ev-out'].forEach(id=>{const el=document.getElementById(id);if(el)outputs[id]=el.innerText||el.textContent||'';});const goals=window.__wfqGoalsSnapshot?window.__wfqGoalsSnapshot():[];return {controls,outputs,goals};}
   function postState(){if(!initialised||locked||!window.parent||window.parent===window)return;window.parent.postMessage({channel:WFQ_CHANNEL,type:'WFQ_CLINICAL_DATA',payload:collectState()},window.location.origin);}
   function restoreState(saved){if(!saved||!Array.isArray(saved.controls))return;const controls=Array.from(document.querySelectorAll('input,textarea,select'));saved.controls.forEach(item=>{const el=controls[item.index];if(!el)return;if(el.type==='checkbox'||el.type==='radio')el.checked=!!item.checked;else if(item.value!==undefined)el.value=item.value;});if(saved.outputs)Object.entries(saved.outputs).forEach(([id,value])=>{const el=document.getElementById(id);if(el&&typeof value==='string')el.textContent=value;});if(Array.isArray(saved.goals)&&window.__wfqRestoreGoals)window.__wfqRestoreGoals(saved.goals);}
-  window.addEventListener('message',event=>{if(event.origin!==window.location.origin||event.source!==window.parent)return;const m=event.data;if(!m||m.channel!==WFQ_CHANNEL||m.type!=='WFQ_CLINICAL_INIT')return;populateFromHsp(m.payload||{});restoreState(m.payload?.saved||{});locked=!!m.payload?.locked;document.querySelectorAll('input,textarea,select').forEach(el=>el.disabled=locked);document.querySelectorAll('button').forEach(el=>{if(locked&&!el.classList.contains('btn-copy'))el.disabled=true;});initialised=true;postState();});
+  window.addEventListener('message',event=>{
+    if(event.origin!==window.location.origin||event.source!==window.parent)return;
+    const m=event.data;
+    if(!m||m.channel!==WFQ_CHANNEL||m.type!=='WFQ_CLINICAL_INIT')return;
+    const saved=m.payload?.saved||{};
+    // Restore manager-authored clinical content first, then apply the latest HSP-derived
+    // values so an older snapshot cannot overwrite newer diagnoses or preferences.
+    restoreState(saved);
+    populateFromHsp(m.payload||{});
+    const hasSavedGoals=Array.isArray(saved.goals)&&saved.goals.length>0;
+    if(hasSavedGoals){
+      // Preserve saved, manager-edited goal wording until the HSP context changes.
+      lastGeneratedGoalContext=goalContextKey();
+    }else{
+      refreshGoalsWhenContextChanges(true);
+    }
+    locked=!!m.payload?.locked;
+    document.querySelectorAll('input,textarea,select').forEach(el=>el.disabled=locked);
+    document.querySelectorAll('button').forEach(el=>{if(locked&&!el.classList.contains('btn-copy'))el.disabled=true;});
+    initialised=true;
+    postState();
+  });
   document.addEventListener('input',()=>setTimeout(postState,0));document.addEventListener('change',()=>setTimeout(postState,0));document.addEventListener('click',event=>{if(event.target.closest('button'))setTimeout(postState,0);});
   if(window.parent!==window)window.parent.postMessage({channel:WFQ_CHANNEL,type:'WFQ_READY'},window.location.origin);
 })();
