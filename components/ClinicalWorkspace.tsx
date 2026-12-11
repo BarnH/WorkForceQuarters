@@ -60,6 +60,8 @@ export default function ClinicalWorkspace({ organisationId, assessorName }: { or
       if (event.source !== hspFrame.current?.contentWindow) return;
       if (event.data?.channel !== HSP_CHANNEL || event.data?.type !== 'WFQ_DATA' || !event.data.payload) return;
       hspRef.current = event.data.payload as Data;
+      const returnedName = typeof event.data.payload.preferredName === 'string' ? event.data.payload.preferredName : event.data.payload.serviceUser;
+      if (typeof returnedName === 'string' && returnedName !== preferredName) setPreferredName(returnedName.slice(0, 80));
       markDirty();
     };
     window.addEventListener('message', onMessage);
