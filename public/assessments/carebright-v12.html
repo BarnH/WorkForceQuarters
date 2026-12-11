@@ -79,18 +79,18 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:12px}
   <p>Workforce / Management Assessment Form · Parts 1 and 2 · Person-Centred Wills and Preferences (v12)</p>
 </header>
 <main>
-<div class="notice"><strong>Confidential:</strong> Complete and handle this assessment in accordance with CareBright policies and applicable data-protection requirements. This standalone form does not transmit or centrally store information. Use only an approved, secure device and approved storage location for service-user information.</div>
+<div class="notice"><strong>Confidential:</strong> Complete and handle this assessment in accordance with CareBright policies and applicable data-protection requirements. In this interim workspace, use the preferred name only as the working label. The assessment remains in browser memory until an authorised manager explicitly saves it to the private organisation workspace. Use only an approved, secure device and approved storage location. Transfer the completed assessment into OneTouch.</div>
 <form id="assessment">
 <section class="panel">
 <h2>Assessment details</h2><div class="content grid">
-<div class="field"><label for="serviceUser">Service user full name / identifier</label><input id="serviceUser" name="serviceUser" type="text"></div>
+<div class="field"><label for="serviceUser">Preferred name (working label only)</label><input id="serviceUser" name="serviceUser" type="text" maxlength="80" autocomplete="off" placeholder="Preferred name only"><p class="help">Do not enter a full name, client number or other identifying details in this interim workspace.</p></div>
 <div class="field"><label for="assessmentDate">Date of assessment</label><input id="assessmentDate" name="assessmentDate" type="date"></div>
 <div class="field"><label for="assessor">Assessor / manager name</label><input id="assessor" name="assessor" type="text"></div>
 <div class="field"><label for="referral">Summary referral report received from</label><input id="referral" name="referral" type="text"></div>
 </div></section>
 
 <section class="panel"><h2>Service User Personalisation</h2><div class="content grid">
-<div class="field"><label for="preferredName">Name to use in the support plan</label><input id="preferredName" name="preferredName" type="text" placeholder="Preferred name"><p class="help">This name is used when generating personalised goals. If left blank, the service user's full name above will be used.</p></div>
+<input id="preferredName" name="preferredName" type="hidden">
 <div class="field"><label for="goalGender">Pronouns for personalised goal wording</label><select id="goalGender"><option value="unspecified">They / them (not specified)</option><option value="female">She / her</option><option value="male">He / him</option></select><p class="help">Select the wording the service user prefers. This affects generated text only.</p></div>
 </div></section>
 
@@ -1351,7 +1351,10 @@ generateManualHandlingSummary();generateProfileBedSummary();generateEnvironmenta
   }
 
   function restore(payload) {
-    const answers = payload.answers || {};
+    const answers = { ...(payload.answers || {}) };
+    // Do not reintroduce legacy full-name / identifier values into the interim workspace.
+    answers.serviceUser = typeof answers.preferredName === "string" ? answers.preferredName : "";
+    answers.mhClient = typeof answers.preferredName === "string" ? answers.preferredName : "";
     const generated = answers.__generatedText || {};
     const manual = answers.__manualText || {};
     for (const el of form.querySelectorAll('input[name],select[name],textarea[name]')) {
@@ -1438,6 +1441,13 @@ generateManualHandlingSummary();generateProfileBedSummary();generateEnvironmenta
     if (message.type === 'WFQ_LOCK') setLocked(Boolean(message.locked));
   });
 
+  const preferredNameField = document.getElementById('serviceUser');
+  const generatedNameField = document.getElementById('preferredName');
+  preferredNameField?.addEventListener('input', () => {
+    if (generatedNameField) generatedNameField.value = preferredNameField.value.slice(0, 80);
+    const movingHandlingName = form.querySelector('[name="mhClient"]');
+    if (movingHandlingName) movingHandlingName.value = preferredNameField.value.slice(0, 80);
+  });
   document.addEventListener('input', queueData);
   document.addEventListener('change', queueData);
 })();

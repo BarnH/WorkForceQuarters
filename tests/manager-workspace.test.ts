@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 const workspace = readFileSync(resolve(process.cwd(), 'components/ClinicalWorkspace.tsx'), 'utf8');
 const migration = readFileSync(resolve(process.cwd(), 'supabase/migrations/20261211210032_private_manager_assessment_storage.sql'), 'utf8');
 const layout = readFileSync(resolve(process.cwd(), 'app/(protected)/layout.tsx'), 'utf8');
+const assessment = readFileSync(resolve(process.cwd(), 'public/assessments/carebright-v12.html'), 'utf8');
 
 describe('manager-only assessment workspace', () => {
   it('stores assessment documents only in the private Storage bucket', () => {
@@ -21,8 +22,19 @@ describe('manager-only assessment workspace', () => {
     expect(migration).toContain("in ('admin','manager')");
   });
 
+  it('limits the interim assessment identifier to preferred name only', () => {
+    expect(assessment).toContain('Preferred name (working label only)');
+    expect(assessment).toContain('Do not enter a full name, client number or other identifying details');
+    expect(assessment).toContain("answers.serviceUser = typeof answers.preferredName === \"string\" ? answers.preferredName : \"\"");
+    expect(assessment).toContain("preferredNameField?.addEventListener('input'");
+    expect(assessment).not.toContain('Service user full name / identifier');
+  });
+
   it('makes the Clinical Suite the active workspace navigation', () => {
     expect(layout).toContain('/clinical-suite');
+    expect(layout).toContain('CARE MANAGEMENT');
+    expect(layout).toContain('Weekly Schedule &amp; KPI');
+    expect(layout).toContain('Organisation settings');
     expect(layout).not.toContain('> Service users</Link>');
   });
 });

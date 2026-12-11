@@ -169,3 +169,14 @@ button.danger-button { background:#a83b35; }
 .workspace-tabs button.active { background:var(--navy); }
 .workspace-editor iframe { display:block; }
 @media (max-width:820px) { .workspace-layout { grid-template-columns:1fr; } .saved-panel { position:static; } }
+
+
+/* Consolidated Clinical Suite modules */
+.clinical-module-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.7rem; margin:0 0 .85rem; }
+.clinical-module-card { display:grid; gap:.2rem; min-width:0; padding:.9rem 1rem; background:var(--surface); border:1px solid var(--line); border-radius:9px; color:var(--ink); text-decoration:none; }
+.clinical-module-card strong { font-size:.88rem; }
+.clinical-module-card span { color:var(--ink-soft); font-size:.76rem; line-height:1.45; }
+.clinical-module-card[href]:hover { border-color:#9bbcaf; background:#fbfdfc; }
+.clinical-module-card.unavailable { border-style:dashed; background:#f8fafb; color:#657780; }
+.workspace-privacy-note { margin:0 0 1rem; padding:.75rem .9rem; border:1px solid #e6d9ad; border-radius:8px; background:#fff9e9; color:#655322; font-size:.78rem; }
+@media (max-width:650px) { .clinical-module-grid { grid-template-columns:1fr; } }
