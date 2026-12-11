@@ -1905,7 +1905,7 @@ function genAssess() {
     date = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   }
 
-  let note = `Initial assessment completed for ${su}, with ${fam} in attendance. ${su} and their family expressed satisfaction with the proposed CareBright support plan. Service is scheduled to commence on ${date}. Manual Handling Assessment will be accomplished prior to commencement of service, with the HSP and Environmental Assessments to be finalised as soon as possible. HSW ${hsw} was introduced to ${su}, and the home visit task list has been updated accordingly.`;
+  let note = `Initial assessment completed for ${su}, with ${fam} in attendance. ${su} and their family expressed satisfaction with the proposed CareBright support plan. Service is scheduled to commence on ${date}. The linked Health Support Plan contains the clinical assessment, Manual Handling and Environmental Risk sections; confirm that all required sections are complete and approved before support commences. HSW ${hsw} was introduced to ${su}, and the home visit task list has been updated accordingly.`;
   note += conc ? ` Notable concerns: ${conc}` : ` No concerns noted at this time.`;
 
   const out = document.getElementById('a-out');
@@ -2250,10 +2250,6 @@ bioCarer(); bioPet(); bioKeybox(); genBio();
 
     const hspName=preferred||profile.full_name||'';
     setValue('a-su',hspName);
-    setValue('a-family',answers.familyNetwork||'');
-    setValue('a-hsw',payload.assessorName||'');
-    setValue('a-date',payload.assessmentDate||'');
-    setValue('a-concerns',answers.actionRequiredPlan||'');
     ['am-name','ln-name','ev-name'].forEach(id=>setValue(id,hspName));
     genBio();
   }
