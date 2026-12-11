@@ -624,6 +624,15 @@
           <textarea id="b-diagnosis" placeholder="e.g. Type 2 Diabetes, COPD, Osteoporosis" oninput="genBio()"></textarea></div>
         <div class="section-label">Clinical measures from Health Support Plan</div>
         <div class="fg" id="clinical-measures"><p id="clinical-measures-output">Scores and interpretations will be populated from the latest Health Support Plan. Do not enter duplicate scores here.</p></div>
+        <div class="section-label">Personal and social context — populated from HSP</div>
+        <div class="fg"><label>Family support network</label><textarea id="b-family" rows="2" oninput="genBio()"></textarea></div>
+        <div class="fg-row cols-2">
+          <div class="fg"><label>Previous occupation</label><textarea id="b-occupation" rows="2" oninput="genBio()"></textarea></div>
+          <div class="fg"><label>Hobbies and interests</label><textarea id="b-hobbies" rows="2" oninput="genBio()"></textarea></div>
+        </div>
+        <div class="fg"><label>Spiritual support / personal beliefs</label><textarea id="b-spiritual" rows="2" oninput="genBio()"></textarea></div>
+        <div class="fg"><label>Usual sleep routine and preferences</label><textarea id="b-sleep" rows="2" oninput="genBio()"></textarea></div>
+        <div class="fg"><label>Movement goal and handling preferences</label><textarea id="b-movement" rows="2" oninput="genBio()"></textarea></div>
 
         <div class="section-label">Environment & Access</div>
         <div class="fg-row cols-2">
@@ -1845,6 +1854,16 @@ function genBio() {
     segs.push(`${she} has recorded clinical assessment results in the current Health Support Plan: ${joinAnd(metrics)}. Risk interpretation and required actions remain as documented in the Health Support Plan.`);
   }
 
+  const context = [
+    ['Family and support network', document.getElementById('b-family').value.trim()],
+    ['Previous occupation', document.getElementById('b-occupation').value.trim()],
+    ['Hobbies and interests', document.getElementById('b-hobbies').value.trim()],
+    ['Spiritual support and personal beliefs', document.getElementById('b-spiritual').value.trim()],
+    ['Usual sleep routine', document.getElementById('b-sleep').value.trim()],
+    ['Movement goal and handling preferences', document.getElementById('b-movement').value.trim()]
+  ].filter(([, value]) => value);
+  if (context.length) segs.push('Personal and social context: ' + context.map(([label, value]) => label + ': ' + value).join('. ') + '.');
+
   if (pet === 'none') segs.push('No pet in the house.');
   else if (pet === 'has-pet' && petNm) segs.push(`There is a pet called ${petNm}. The pet is managed in a safe manner and has a friendly temperament.`);
   else if (pet === 'has-pet') segs.push('There is a pet in the home which is managed in a safe manner and has a friendly temperament.');
@@ -2131,9 +2150,100 @@ bioCarer(); bioPet(); bioKeybox(); genBio();
   const WFQ_CHANNEL='WFQ_CLINICAL_SUITE'; let initialised=false; let locked=false;
   function setValue(id,value){const el=document.getElementById(id);if(!el||value===undefined||value===null||value==='')return;if(el.tagName==='SELECT'){const match=Array.from(el.options).find(o=>o.value===String(value));if(match)el.value=match.value;}else el.value=String(value);}
   function ageFromDob(dob){if(!dob)return '';const d=new Date(dob+'T00:00:00');if(Number.isNaN(d.getTime()))return '';const now=new Date();let age=now.getFullYear()-d.getFullYear();if(now.getMonth()<d.getMonth()||(now.getMonth()===d.getMonth()&&now.getDate()<d.getDate()))age--;return age>=0?String(age):'';}
-  function deriveMobility(answers){const matches=Object.entries(answers||{}).filter(([k,v])=>/mobility|mobilis|transfer|ambulation|walkingAid/i.test(k)&&typeof v==='string'&&v.trim());const value=matches.map(([,v])=>v).join(' ').toLowerCase();if(/hoist/.test(value))return 'hoist';if(/steady/.test(value))return 'steady';if(/wheelchair/.test(value))return 'wheelchair';if(/walking frame|zimmer frame|walker/.test(value))return 'walking frame';if(/\bstick\b|cane/.test(value))return 'stick';return '';}
+  function deriveMobility(answers){const matches=Object.entries(answers||{}).filter(([k,v])=>/mobility|mobilis|transfer|ambulation|walkingAid|mhMovement|mhBed|mhSitStand|mhStairs|mhAid/i.test(k)&&typeof v==='string'&&v.trim());const value=matches.map(([,v])=>v).join(' ').toLowerCase();if(/hoist/.test(value))return 'hoist';if(/steady/.test(value))return 'steady';if(/wheelchair/.test(value))return 'wheelchair';if(/walking frame|zimmer frame|walker/.test(value))return 'walking frame';if(/\bstick\b|cane/.test(value))return 'stick';return '';}
   function deriveDiagnoses(answers){const parts=[];if(typeof answers?.medicalCondition==='string'&&answers.medicalCondition.trim())parts.push(answers.medicalCondition.trim());if(Array.isArray(answers?.__conditionEntries))answers.__conditionEntries.forEach(x=>{if(typeof x==='string'&&x.trim())parts.push(x.trim());else if(x&&typeof x==='object'){const name=x.condition||x.name||x.conditionName||x.label;if(typeof name==='string'&&name.trim())parts.push(name.trim());}});return [...new Set(parts)].join('; ');}
-  function populateFromHsp(payload){const profile=payload.profile||{};const answers=payload.hspAnswers||{};const scores=payload.clinicalScores||{};window.__wfqClinicalScores=scores;setValue('b-name',profile.preferred_name||profile.full_name);setValue('b-age',ageFromDob(profile.date_of_birth));const gender=String(profile.gender||'').toLowerCase();const marital=String(profile.marital_status||'').toLowerCase();if(marital.includes('widow'))setValue('b-status','widow');else if(marital.includes('widower'))setValue('b-status','widower');else if(gender==='female')setValue('b-status','woman');else if(gender==='male')setValue('b-status','man');else setValue('b-status','person');setValue('b-diagnosis',deriveDiagnoses(answers));setValue('b-mobility',deriveMobility(answers));setValue('userName',profile.preferred_name||profile.full_name);const pronouns=String(profile.pronouns||'').toLowerCase();setValue('userGender',gender==='female'||pronouns.includes('she')?'female':gender==='male'||pronouns.includes('he')?'male':'unspecified');const conditionRows=Array.isArray(answers.__conditionEntries)?answers.__conditionEntries:[];const conditionWrap=document.getElementById('conditionEntries');const addCondition=document.getElementById('addConditionBtn');if(conditionWrap&&addCondition&&!conditionWrap.dataset.hspPopulated){conditionWrap.innerHTML='';conditionRows.forEach(entry=>{addCondition.click();const row=conditionWrap.lastElementChild;if(!row)return;const name=row.querySelector('.condition-name');const system=row.querySelector('.condition-system');if(name)name.value=entry.name||entry.condition||'';if(system&&entry.system){const option=Array.from(system.options).find(o=>o.value===entry.system);if(option)system.value=entry.system;}});if(!conditionRows.length)addCondition.click();conditionWrap.dataset.hspPopulated='true';}const measure=[];if(scores.morse)measure.push('Morse Fall Scale: '+scores.morse);if(scores.barthel)measure.push('Barthel Index: '+scores.barthel);if(scores.waterlow)measure.push('Waterlow: '+scores.waterlow);const out=document.getElementById('clinical-measures-output');if(out)out.textContent=measure.length?measure.join(' · ')+'. Values are sourced from this Health Support Plan version.':'No completed clinical scores are recorded in this Health Support Plan version.';genBio();}
+  function populateFromHsp(payload){
+    const profile=payload.profile||{};
+    const answers=payload.hspAnswers||{};
+    const scores=payload.clinicalScores||{};
+    const preferred=answers.preferredName||profile.preferred_name||profile.full_name||'';
+    const gender=String(profile.gender||'').toLowerCase();
+    const pronouns=String(answers.goalGender||profile.pronouns||'').toLowerCase();
+    const marital=String(profile.marital_status||'').toLowerCase();
+    window.__wfqClinicalScores=scores;
+
+    setValue('b-name',preferred);
+    setValue('b-age',ageFromDob(profile.date_of_birth));
+    if(marital.includes('widow'))setValue('b-status','widow');
+    else if(marital.includes('widower'))setValue('b-status','widower');
+    else if(gender==='female'||pronouns==='female')setValue('b-status','woman');
+    else if(gender==='male'||pronouns==='male')setValue('b-status','man');
+    else setValue('b-status','person');
+
+    setValue('b-diagnosis',deriveDiagnoses(answers));
+    setValue('b-mobility',deriveMobility(answers));
+    setValue('b-family',answers.familyNetwork||'');
+    setValue('b-occupation',answers.occupation||'');
+    setValue('b-hobbies',answers.hobbies||'');
+    setValue('b-spiritual',answers.spiritualSupport||'');
+    setValue('b-sleep',[answers.sleepComment,answers.sleepSupports].filter(Boolean).join(' '));
+    setValue('b-movement',answers.mhMovementGoal||answers.mhBedActions||'');
+
+    const family=String(answers.familyNetwork||'').toLowerCase();
+    if(/\b(lives|living|resides) alone\b/.test(family))setValue('b-living','lives alone');
+    else if(/\b(lives|living|resides) with (a )?live-in carer\b/.test(family))setValue('b-living','lives with a live-in carer');
+    else if(/\b(lives|living|resides) with (family|spouse|wife|husband|daughter|son|relative)\b/.test(family))setValue('b-living','lives with family');
+    if(/live-in carer/i.test(family))setValue('b-carertype','live-in');
+    else if(/no regular carer|no carer/i.test(family))setValue('b-carertype','none');
+    else if(/main carer|family carer|informal carer/i.test(family))setValue('b-carertype','fa');
+
+    const property=String(answers.env04||'').toLowerCase();
+    if(property.includes('bungalow'))setValue('b-property','a bungalow');
+    else if(property.includes('two stor')||property.includes('two story'))setValue('b-property','a two story building');
+    else if(property.includes('semi'))setValue('b-property','a semi-detached building');
+    else if(property.includes('detached'))setValue('b-property','a detached building');
+
+    const pets=String(answers.env02||'').toLowerCase();
+    if(pets==='yes'){setValue('b-pet','has-pet');setValue('b-petname',answers.env02Type||'');}
+    else if(pets==='no')setValue('b-pet','none');
+    bioPet();
+
+    const entry=String(answers.env01Entry||'');
+    if(entry==='Service user answers the door')setValue('b-protocol','su-opens');
+    else if(entry==='Key safe')setValue('b-protocol','keybox');
+    if(entry==='Door left unlocked by arrangement')setValue('b-door','Door is left opened.');
+    if(/front door|back door|side door/i.test(entry))setValue('b-entrydoor',entry.toLowerCase());
+
+    setValue('userName',preferred);
+    setValue('userGender',gender==='female'||pronouns==='female'?'female':gender==='male'||pronouns==='male'?'male':'unspecified');
+
+    const conditionRows=Array.isArray(answers.__conditionEntries)?answers.__conditionEntries:[];
+    const conditionWrap=document.getElementById('conditionEntries');
+    const addCondition=document.getElementById('addConditionBtn');
+    if(conditionWrap&&addCondition&&!conditionWrap.dataset.hspPopulated){
+      conditionWrap.innerHTML='';
+      conditionRows.forEach(entry=>{
+        addCondition.click();
+        const row=conditionWrap.lastElementChild;
+        if(!row)return;
+        const name=row.querySelector('.condition-name');
+        const system=row.querySelector('.condition-system');
+        if(name)name.value=entry.name||entry.condition||entry.conditionName||'';
+        if(system&&entry.system){
+          const option=Array.from(system.options).find(o=>o.value===entry.system);
+          if(option)system.value=entry.system;
+        }
+      });
+      if(!conditionRows.length)addCondition.click();
+      conditionWrap.dataset.hspPopulated='true';
+    }
+
+    const measure=[];
+    if(scores.morse)measure.push('Morse Fall Scale: '+scores.morse);
+    if(scores.barthel)measure.push('Barthel Index: '+scores.barthel);
+    if(scores.waterlow)measure.push('Waterlow: '+scores.waterlow);
+    const out=document.getElementById('clinical-measures-output');
+    if(out)out.textContent=measure.length?measure.join(' · ')+'. Values are sourced from this Health Support Plan version.':'No completed clinical scores are recorded in this Health Support Plan version.';
+
+    const hspName=preferred||profile.full_name||'';
+    setValue('a-su',hspName);
+    setValue('a-family',answers.familyNetwork||'');
+    setValue('a-hsw',payload.assessorName||'');
+    setValue('a-date',payload.assessmentDate||'');
+    setValue('a-concerns',answers.actionRequiredPlan||'');
+    ['am-name','ln-name','ev-name'].forEach(id=>setValue(id,hspName));
+    genBio();
+  }
   function collectState(){const controls=Array.from(document.querySelectorAll('input,textarea,select')).map((el,index)=>({index,id:el.id||'',name:el.name||'',type:el.type||'',value:el.value,checked:el.type==='checkbox'||el.type==='radio'?!!el.checked:undefined}));const outputs={};['b-out','a-out','am-out','ln-out','ev-out'].forEach(id=>{const el=document.getElementById(id);if(el)outputs[id]=el.innerText||el.textContent||'';});const goals=window.__wfqGoalsSnapshot?window.__wfqGoalsSnapshot():[];return {controls,outputs,goals};}
   function postState(){if(!initialised||locked||!window.parent||window.parent===window)return;window.parent.postMessage({channel:WFQ_CHANNEL,type:'WFQ_CLINICAL_DATA',payload:collectState()},window.location.origin);}
   function restoreState(saved){if(!saved||!Array.isArray(saved.controls))return;const controls=Array.from(document.querySelectorAll('input,textarea,select'));saved.controls.forEach(item=>{const el=controls[item.index];if(!el)return;if(el.type==='checkbox'||el.type==='radio')el.checked=!!item.checked;else if(item.value!==undefined)el.value=item.value;});if(saved.outputs)Object.entries(saved.outputs).forEach(([id,value])=>{const el=document.getElementById(id);if(el&&typeof value==='string')el.textContent=value;});if(Array.isArray(saved.goals)&&window.__wfqRestoreGoals)window.__wfqRestoreGoals(saved.goals);}
