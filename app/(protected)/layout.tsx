@@ -14,22 +14,22 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   return (
     <>
       <header className="topbar">
-        <Link href="/dashboard" className="brand"><span className="brand-mark">WQ</span><span>WorkForceQuarters<small>{orgName}</small></span></Link>
+        <Link href="/dashboard" className="brand"><span className="brand-mark">WQ</span><span>CareBrightWorkForce<small>{orgName}</small></span></Link>
         <div className="topbar-user"><span>{me?.full_name ?? user?.email}<small>{me?.role?.replace('_', ' ') ?? 'Staff account'}</small></span><SignOut /></div>
       </header>
       {me ? (
         <div className="app-frame">
           <aside className="sidebar" aria-label="Main navigation">
             <p className="nav-heading">WORKSPACE</p>
-            <Link href="/dashboard" className="nav-link"><span>⌂</span> Main dashboard</Link>
+            <Link href="/dashboard" className="nav-link"><span>⌂</span> Home <small>Overview</small></Link>
             {canManage && <Link href="/clinical-suite" className="nav-link"><span>✚</span> Clinical Suite</Link>}
-            <p className="nav-heading nav-heading-spaced">RESOURCES</p>
-            <Link href="/clinical/policies" className="nav-link"><span>▤</span> Policies &amp; procedures</Link>
-            <span className="nav-link nav-disabled"><span>▦</span> Assessment calendar <small>Planned</small></span>
-            <span className="nav-link nav-disabled"><span>▤</span> Reports <small>Planned</small></span>
+            <p className="nav-heading nav-heading-spaced">CARE MANAGEMENT</p>
+            <span className="nav-link nav-disabled"><span>▦</span> Weekly Schedule &amp; KPI <small>Planned</small></span>
+            <span className="nav-link nav-disabled"><span>▤</span> Monthly Report <small>Planned</small></span>
+            <span className="nav-link nav-disabled"><span>♧</span> Staff management <small>Planned</small></span>
             <p className="nav-heading nav-heading-spaced">ADMINISTRATION</p>
             <span className="nav-link nav-disabled"><span>⚙</span> Organisation settings <small>Planned</small></span>
-            <div className="sidebar-footer"><strong>{orgName}</strong><span>Management planning workspace</span></div>
+            <div className="sidebar-footer"><strong>{orgName}</strong><span>Browser-based management workspace</span></div>
           </aside>
           <div className="main-content">{children}</div>
         </div>
