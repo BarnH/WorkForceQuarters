@@ -2220,9 +2220,12 @@ bioCarer(); bioPet(); bioKeybox(); genBio();
     const conditionRows=Array.isArray(answers.__conditionEntries)?answers.__conditionEntries:[];
     const conditionWrap=document.getElementById('conditionEntries');
     const addCondition=document.getElementById('addConditionBtn');
+    const noCondition=document.getElementById('noConditionCheckbox');
+    if(noCondition){noCondition.checked=!!answers.__noCondition;noCondition.dispatchEvent(new Event('change',{bubbles:true}));}
     if(conditionWrap&&addCondition&&!conditionWrap.dataset.hspPopulated){
       conditionWrap.innerHTML='';
       conditionRows.forEach(entry=>{
+        if(noCondition?.checked)return;
         addCondition.click();
         const row=conditionWrap.lastElementChild;
         if(!row)return;
@@ -2234,7 +2237,7 @@ bioCarer(); bioPet(); bioKeybox(); genBio();
           if(option)system.value=entry.system;
         }
       });
-      if(!conditionRows.length)addCondition.click();
+      if(!conditionRows.length&&!noCondition?.checked)addCondition.click();
       conditionWrap.dataset.hspPopulated='true';
     }
 
