@@ -1441,6 +1441,13 @@ generateManualHandlingSummary();generateProfileBedSummary();generateEnvironmenta
     if (message.type === 'WFQ_LOCK') setLocked(Boolean(message.locked));
   });
 
+  const preferredNameField = document.getElementById('serviceUser');
+  const generatedNameField = document.getElementById('preferredName');
+  preferredNameField?.addEventListener('input', () => {
+    if (generatedNameField) generatedNameField.value = preferredNameField.value.slice(0, 80);
+    const movingHandlingName = form.querySelector('[name="mhClient"]');
+    if (movingHandlingName) movingHandlingName.value = preferredNameField.value.slice(0, 80);
+  });
   document.addEventListener('input', queueData);
   document.addEventListener('change', queueData);
 })();
