@@ -59,6 +59,16 @@ describe('manager-only assessment workspace', () => {
     expect(assessment).toContain('data.__waterlowSelections = waterlowSelections.slice()');
   });
 
+  it('does not assign unapproved Waterlow risk categories or use the draft score as a care threshold', () => {
+    expect(assessment).toContain('not yet clinically validated');
+    expect(assessment).toContain('approval pending');
+    expect(assessment).toContain('No risk category is assigned by this calculator');
+    expect(assessment).toContain('risk category not assigned');
+    expect(assessment).not.toContain('Very high risk (20+)');
+    expect(assessment).not.toContain('High risk (15–19)');
+    expect(assessment).not.toContain('At risk (10–14)');
+    expect(assessment).not.toContain('Waterlow score is ');
+  });
   it('preserves Barthel, Morse and Waterlow selections when reopening a saved assessment', () => {
     expect(assessment).toContain('data.__barthelSelections');
     expect(assessment).toContain('data.__morseSelections');
