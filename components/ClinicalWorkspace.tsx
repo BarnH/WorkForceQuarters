@@ -29,13 +29,14 @@ export default function ClinicalWorkspace({ organisationId, assessorName }: { or
     setMessage('Unsaved working assessment');
   }, []);
 
-  const sendHspInit = useCallback(() => {
+  const sendHspInit = useCallback((nameOverride?: string) => {
+    const workingName = nameOverride ?? preferredName;
     hspFrame.current?.contentWindow?.postMessage({
       channel: HSP_CHANNEL,
       type: 'WFQ_INIT',
       payload: {
-        answers: { ...hspRef.current, serviceUser: preferredName, preferredName, mhClient: preferredName },
-        profile: { preferred_name: preferredName },
+        answers: { ...hspRef.current, serviceUser: workingName, preferredName: workingName, mhClient: workingName },
+        profile: { preferred_name: workingName }, 
         assessmentDate: assessmentDateRef.current,
         assessorName,
         locked: false,
@@ -89,7 +90,7 @@ export default function ClinicalWorkspace({ organisationId, assessorName }: { or
     setError('');
     dirtyRef.current = false;
     setDirty(false);
-    window.setTimeout(sendHspInit, 100);
+    window.setTimeout(() => sendHspInit(''), 100);
   }
 
   async function requestAssessmentSnapshot(): Promise<Data> {
@@ -164,7 +165,7 @@ export default function ClinicalWorkspace({ organisationId, assessorName }: { or
       dirtyRef.current = false;
       setDirty(false);
       setMessage('Saved assessment opened. Changes are held in this session until saved again.');
-      window.setTimeout(sendHspInit, 150);
+      window.setTimeout(() => sendHspInit(parsed.preferredName), 150);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Unable to open saved assessment.');
     } finally { setBusy(false); }
@@ -202,7 +203,7 @@ export default function ClinicalWorkspace({ organisationId, assessorName }: { or
       </section>
       <p className="workspace-privacy-note">Use only on an approved, secure device. Enter a preferred name only; do not enter a full name, client number or other identifying details. Nothing is saved until an authorised manager selects Save for later. Saved working files are stored in the organisation-restricted private assessment folder.</p>
       <section className="form-panel workspace-toolbar">
-        <div className="field"><label htmlFor="preferred-name">Preferred name only</label><input id="preferred-name" type="text" maxLength={80} autoComplete="off" value={preferredName} onChange={e => { setPreferredName(e.target.value); markDirty(); window.setTimeout(sendHspInit, 0); }} placeholder="Enter preferred name" /></div>
+        <div className="field"><label htmlFor="preferred-name">Preferred name only</label><input id="preferred-name" type="text" maxLength={80} autoComplete="off" value={preferredName} onChange={e => { const nextName = e.target.value; setPreferredName(nextName); markDirty(); window.setTimeout(() => sendHspInit(nextName), 0); }} placeholder="Enter preferred name" /></div>
         <div className="workspace-actions">
           <button type="button" onClick={saveForLater} disabled={busy || !preferredName.trim()}>Save for later</button>
           <button type="button" className="danger-button" onClick={deleteCurrent} disabled={busy}>{savedPathRef.current ? 'Delete saved file' : 'Discard assessment'}</button>
@@ -217,7 +218,7 @@ export default function ClinicalWorkspace({ organisationId, assessorName }: { or
           {loadingList ? <p className="muted">Loading saved files…</p> : savedFiles.length ? <ul className="saved-list">{savedFiles.map(file => <li key={file.name}><button type="button" className="saved-file" onClick={() => openSaved(file)} disabled={busy}><strong>{file.metadata?.preferredName || file.name.replace('.json', '').slice(0, 8)}</strong><small>{file.updated_at ? new Date(file.updated_at).toLocaleString('en-IE') : 'Saved assessment'}</small></button></li>)}</ul> : <p className="muted">No saved assessments yet.</p>}
         </aside>
         <div className="workspace-editor">
-          <iframe ref={hspFrame} title="CareBright Service User Support Plan Assessment Parts 1 and 2, Wills and Preferences, Manual Handling and Environmental Risk Assessments" src="/assessments/carebright-v12.html" onLoad={sendHspInit} style={{ display: 'block', width: '100%', minHeight: 1250, height: 'calc(100vh - 360px)', border: '1px solid #cbd5df', borderRadius: 10, background: '#fff' }} />
+          <iframe ref={hspFrame} title="CareBright Service User Support Plan Assessment Parts 1 and 2, Wills and Preferences, Manual Handling and Environmental Risk Assessments" src="/assessments/carebright-v12.html" onLoad={() => sendHspInit()} style={{ display: 'block', width: '100%', minHeight: 1250, height: 'calc(100vh - 360px)', border: '1px solid #cbd5df', borderRadius: 10, background: '#fff' }} />
         </div>
       </section>
     </main>
