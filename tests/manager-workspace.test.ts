@@ -107,6 +107,21 @@ describe('manager-only assessment workspace', () => {
     expect(assessment).toContain("['morseScore','morseRisk'].forEach(notifyAssessmentField)");
   });
 
+  it('does not assign unverified Barthel dependency categories or show zero for unanswered activities', () => {
+    expect(assessment).toContain("document.getElementById('barthelTotal').textContent=answered?t:'—'");
+    expect(assessment).toContain("Barthel Index total: '+t+'/100.");
+    expect(assessment).not.toContain('Mild dependence (91–99)');
+    expect(assessment).not.toContain('Moderate dependence (61–90)');
+    expect(assessment).not.toContain('Severe dependence (21–60)');
+    expect(assessment).not.toContain('Total dependence (0–20)');
+  });
+
+  it('does not duplicate an edited generated narrative when reopening a saved assessment', () => {
+    expect(assessment).toContain('const generatedStillPresent = Boolean(gen && el.value.includes(gen))');
+    expect(assessment).toContain('generated[el.name] = generatedStillPresent ? gen : \'\'');
+    expect(assessment).toContain('manual[el.name] = generatedStillPresent ? el.value.replace(gen, \'\').trim() : el.value');
+  });
+
   it('guards the Manual Handling Wills and Preferences generator against a self-trigger loop', () => {
     expect(assessment).toContain("name.startsWith('mh')&&name!=='mhWillsPreferences'");
   });
