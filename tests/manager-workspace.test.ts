@@ -42,7 +42,7 @@ describe('manager-only assessment workspace', () => {
     expect(workspace).not.toContain('care-plan-suite.html');
     expect(workspace).not.toContain('Policies &amp; Procedures');
     expect(workspace).toContain('serviceUser: preferredName, preferredName, mhClient: preferredName');
-    expect(workspace).toContain('setPreferredName(returnedName.slice(0, 80))');
+    expect(workspace).toContain('setPreferredName(current => current === returnedName.slice(0, 80) ? current : returnedName.slice(0, 80))');
   });
 
   it('initialises the assessment with the current preferred name rather than stale React state', () => {
