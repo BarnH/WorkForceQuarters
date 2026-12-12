@@ -45,6 +45,13 @@ describe('manager-only assessment workspace', () => {
     expect(workspace).toContain('setPreferredName(returnedName.slice(0, 80))');
   });
 
+  it('initialises the assessment with the current preferred name rather than stale React state', () => {
+    expect(workspace).toContain('const workingName = nameOverride ?? preferredName');
+    expect(workspace).toContain('sendHspInit(nextName)');
+    expect(workspace).toContain('sendHspInit(parsed.preferredName)');
+    expect(workspace).toContain("sendHspInit('')");
+  });
+
   it('collects the latest iframe answers before saving', () => {
     expect(workspace).toContain('requestAssessmentSnapshot()');
     expect(workspace).toContain("type: 'WFQ_REQUEST_DATA'");
