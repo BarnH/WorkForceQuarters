@@ -918,9 +918,9 @@ function pcCtx(){
  const conds=getConditionEntries().map(e=>e.name);const mc=readAssessmentValue('medicalCondition');
  const all=(conds.join(' ')+' '+mc).toLowerCase();const has=re=>re.test(all);const they=p.subj==='they';
  return {N,Ns:N+"'s",...p,Poss:p.poss[0].toUpperCase()+p.poss.slice(1),conds,mc,v:(s,pl)=>they?pl:s,
-  dementia:has(/dementia|alzheimer|cognitive impair/),cardiac:has(/heart|cardiac|hypertens|blood pressure|angina|atrial|vascular|circulat/),
-  diabetes:has(/diabet/),resp:has(/copd|asthma|respirat|pulmon|bronch|emphysema|tubercul/),
-  mobility:has(/mobility|fall|scolios|arthrit|parkinson|stroke|fractur|osteopor|joint|spinal|frail/)};
+  // Diagnoses are retained as recorded facts, but are not used to infer symptoms, risks or interventions.
+  // Those narrative elements must come from the corresponding assessment findings and agreed actions.
+  dementia:false,cardiac:false,diabetes:false,resp:false,mobility:false};
 }
 function pcCondList(c){return c.conds.length?joinNames(c.conds.map(pcLc)):pcLc(c.mc.replace(/\.$/,''));}
 function pcCite(c,keys){const k=keys.map(x=>x==='DEM?'?(c.dementia?'DEM':''):x).filter(x=>x&&PC_POL[x]);return k.length?'('+k.map(x=>PC_POL[x]).join('; ')+'.)':'';}
