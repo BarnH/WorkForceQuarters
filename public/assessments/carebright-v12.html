@@ -1460,6 +1460,7 @@ generateManualHandlingSummary();generateProfileBedSummary();generateEnvironmenta
     if (message.channel !== channel) return;
     if (message.type === 'WFQ_INIT') restore(message.payload || {});
     if (message.type === 'WFQ_LOCK') setLocked(Boolean(message.locked));
+    if (message.type === 'WFQ_REQUEST_DATA') postData();
   });
 
   const preferredNameField = document.getElementById('serviceUser');
