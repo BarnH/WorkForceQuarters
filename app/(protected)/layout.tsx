@@ -9,7 +9,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     ? await sb.from('staff_profiles').select('full_name, role, organisations(name)').eq('user_id', user.id).eq('active', true).maybeSingle()
     : { data: null };
   const orgName = (me as any)?.organisations?.name ?? 'WorkForceQuarters';
-  const canManage = me && ['admin', 'manager'].includes(me.role);
+  const canManage = Boolean(me && ['admin', 'manager'].includes(me.role));
 
   return (
     <>
@@ -21,15 +21,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         <div className="app-frame">
           <aside className="sidebar" aria-label="Main navigation">
             <p className="nav-heading">WORKSPACE</p>
-            <Link href="/dashboard" className="nav-link"><span>⌂</span> Home <small>Overview</small></Link>
-            {canManage && <Link href="/clinical-suite" className="nav-link"><span>✚</span> Clinical Suite</Link>}
-            <p className="nav-heading nav-heading-spaced">CARE MANAGEMENT</p>
-            <span className="nav-link nav-disabled"><span>▦</span> Weekly Schedule &amp; KPI <small>Planned</small></span>
-            <span className="nav-link nav-disabled"><span>▤</span> Monthly Report <small>Planned</small></span>
-            <span className="nav-link nav-disabled"><span>♧</span> Staff management <small>Planned</small></span>
-            <p className="nav-heading nav-heading-spaced">ADMINISTRATION</p>
-            <span className="nav-link nav-disabled"><span>⚙</span> Organisation settings <small>Planned</small></span>
-            <div className="sidebar-footer"><strong>{orgName}</strong><span>Browser-based management workspace</span></div>
+            <Link href="/dashboard" className="nav-link"><span>⌂</span> Home</Link>
+            {canManage && <Link href="/clinical-suite" className="nav-link"><span>✚</span> Assessment</Link>}
+            <div className="sidebar-footer"><strong>{orgName}</strong><span>CareBright assessment workspace</span></div>
           </aside>
           <div className="main-content">{children}</div>
         </div>
