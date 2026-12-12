@@ -1186,7 +1186,7 @@ const barthelData=[
  {name:'Stairs',opts:[['Unable',0],['Needs help / supervision',5],['Independent',10]]}
 ];
 let barthelValues=barthelData.map(()=>null);
-function renderBarthel(){const root=document.getElementById('barthelChoices');if(!root)return;root.innerHTML='';barthelData.forEach((cat,i)=>{const box=document.createElement('div');box.className='field';const label=document.createElement('label');label.textContent=cat.name;box.appendChild(label);cat.opts.forEach((o,j)=>{const l=document.createElement('label');l.className='logic-option';const r=document.createElement('input');r.type='radio';r.name='bh_'+i;r.value=o[1];r.addEventListener('change',()=>{barthelValues[i]=o[1];updateBarthel();});l.append(r,document.createTextNode(o[0]+' ('+o[1]+')'));box.appendChild(l);});root.appendChild(box);});updateBarthel();}function updateBarthel(){const answered=barthelValues.every(v=>v!==null);const t=barthelValues.reduce((a,b)=>a+(b||0),0);document.getElementById('barthelTotal').textContent=t;let level=answered?(t===100?'Independent (100)':t>=91?'Mild dependence (91–99)':t>=61?'Moderate dependence (61–90)':t>=21?'Severe dependence (21–60)':'Total dependence (0–20)'):'Complete all 10 activities for a total score';document.getElementById('barthelRisk').textContent=level;document.getElementById('barthelEquivalent').textContent=answered?'Equivalent 0–20 score: '+(t/5).toFixed(0)+' / 20':'Partial score only — not for final interpretation';}
+function renderBarthel(){const root=document.getElementById('barthelChoices');if(!root)return;root.innerHTML='';barthelData.forEach((cat,i)=>{const box=document.createElement('div');box.className='field';const label=document.createElement('label');label.textContent=cat.name;box.appendChild(label);cat.opts.forEach((o,j)=>{const l=document.createElement('label');l.className='logic-option';const r=document.createElement('input');r.type='radio';r.name='bh_'+i;r.value=o[1];r.addEventListener('change',()=>{barthelValues[i]=o[1];updateBarthel();});l.append(r,document.createTextNode(o[0]+' ('+o[1]+')'));box.appendChild(l);});root.appendChild(box);});updateBarthel();}function updateBarthel(){const answered=barthelValues.every(v=>v!==null);const t=barthelValues.reduce((a,b)=>a+(b||0),0);document.getElementById('barthelTotal').textContent=answered?t:'—';document.getElementById('barthelRisk').textContent=answered?'Assessment complete. Barthel Index total: '+t+'/100.':'Incomplete — complete all 10 activities before applying the total.';document.getElementById('barthelEquivalent').textContent=answered?'Total calculated from all 10 recorded activities.':'No final total is available; unanswered activities are not zero-point responses.';}
 function resetBarthel(){barthelValues=barthelData.map(()=>null);['barthelTotal','nutritionBarthel','bathingBarthel','dressingBarthel','bowelBarthel','toiletBarthel'].forEach(name=>{const el=document.querySelector('[name="'+name+'"]');if(el)el.value='';notifyAssessmentField(name);});renderBarthel();}
 function applyBarthel(){if(!barthelValues.every(v=>v!==null)){alert('Please score all 10 Barthel activities before applying the total.');return;}const t=barthelValues.reduce((a,b)=>a+b,0);document.querySelector('[name="barthelTotal"]').value='Barthel Index: '+t+'/100 ('+(t/5).toFixed(0)+'/20 equivalent). '+document.getElementById('barthelRisk').textContent;document.querySelector('[name="nutritionBarthel"]').value=barthelValues[0];document.querySelector('[name="bathingBarthel"]').value=barthelValues[1];document.querySelector('[name="dressingBarthel"]').value=barthelValues[3];document.querySelector('[name="bowelBarthel"]').value=barthelValues[4]+' (bowels), '+barthelValues[5]+' (bladder)';document.querySelector('[name="toiletBarthel"]').value=barthelValues[6];['barthelTotal','nutritionBarthel','bathingBarthel','dressingBarthel','bowelBarthel','toiletBarthel'].forEach(notifyAssessmentField);}
 
@@ -1324,10 +1324,11 @@ generateManualHandlingSummary();generateProfileBedSummary();generateEnvironmenta
     for (const el of form.querySelectorAll('textarea[name]')) {
       if (el.dataset.generatedText === undefined) continue;
       const gen = el.dataset.generatedText || '';
-      generated[el.name] = gen;
-      manual[el.name] = gen && el.value.includes(gen)
-        ? el.value.replace(gen, '').trim()
-        : el.value;
+      const generatedStillPresent = Boolean(gen && el.value.includes(gen));
+      // If a manager edits generated wording, save the edited textarea as manual text only.
+      // Do not restore the old generated copy on top of the manager's edited version.
+      generated[el.name] = generatedStillPresent ? gen : '';
+      manual[el.name] = generatedStillPresent ? el.value.replace(gen, '').trim() : el.value;
     }
     data.__generatedText = generated;
     data.__manualText = manual;
