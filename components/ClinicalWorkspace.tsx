@@ -69,6 +69,7 @@ export default function ClinicalWorkspace({ organisationId, assessorName }: { or
       if (event.source !== hspFrame.current?.contentWindow) return;
       if (event.data?.channel !== HSP_CHANNEL || event.data?.type !== 'WFQ_DATA' || !event.data.payload) return;
       hspRef.current = event.data.payload as Data;
+      if (typeof event.data.payload.assessmentDate === 'string' && event.data.payload.assessmentDate) assessmentDateRef.current = event.data.payload.assessmentDate;
       const returnedName = typeof event.data.payload.preferredName === 'string' ? event.data.payload.preferredName : event.data.payload.serviceUser;
       if (typeof returnedName === 'string') setPreferredName(current => current === returnedName.slice(0, 80) ? current : returnedName.slice(0, 80));
       markDirty();
@@ -140,7 +141,7 @@ export default function ClinicalWorkspace({ organisationId, assessorName }: { or
         preferredName: savedPreferredName,
         assessorName,
         savedAt: new Date().toISOString(),
-        assessmentDate: assessmentDateRef.current,
+        assessmentDate: latestAnswers.assessmentDate || assessmentDateRef.current,
         hspAnswers: hspRef.current,
       };
       const { error: uploadError } = await supabaseBrowser().storage.from(BUCKET)
@@ -170,7 +171,7 @@ export default function ClinicalWorkspace({ organisationId, assessorName }: { or
       const parsed = JSON.parse(await data.text());
       if (parsed.schemaVersion !== 1 || typeof parsed.preferredName !== 'string') throw new Error('This saved assessment has an unsupported format.');
       hspRef.current = parsed.hspAnswers ?? {};
-      assessmentDateRef.current = parsed.assessmentDate || parsed.savedAt?.slice(0, 10) || new Date().toISOString().slice(0, 10);
+      assessmentDateRef.current = parsed.hspAnswers?.assessmentDate || parsed.assessmentDate || parsed.savedAt?.slice(0, 10) || new Date().toISOString().slice(0, 10);
       savedPathRef.current = path;
       setPreferredName(parsed.preferredName);
       setActiveFile(file.name);
