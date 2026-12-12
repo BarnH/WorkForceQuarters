@@ -51,6 +51,28 @@ describe('manager-only assessment workspace', () => {
     expect(workspace).toContain('Permanently delete this saved assessment file');
   });
 
+  it('does not preselect or calculate a Waterlow score from unanswered items', () => {
+    expect(assessment).toContain('let waterlowValues=waterlowData.map(()=>null)');
+    expect(assessment).toContain('waterlowSelections[i]===j');
+    expect(assessment).toContain('Incomplete — '+ "'+completed+' / '+waterlowData.length+' items answered'");
+    expect(assessment).toContain('Please complete all '+ "'+waterlowData.length+' Waterlow items before applying the score.'");
+    expect(assessment).toContain('data.__waterlowSelections = waterlowSelections.slice()');
+  });
+
+  it('preserves Barthel, Morse and Waterlow selections when reopening a saved assessment', () => {
+    expect(assessment).toContain('data.__barthelSelections');
+    expect(assessment).toContain('data.__morseSelections');
+    expect(assessment).toContain("restoreSelections('wl', answers.__waterlowSelections, waterlowValues, updateWaterlow)");
+    expect(assessment).toContain("restoreSelections('bh', answers.__barthelSelections, barthelValues, updateBarthel)");
+    expect(assessment).toContain("restoreSelections('morse', answers.__morseSelections, morseValues, updateMorse)");
+  });
+
+  it('sends calculated score fields to the manager workspace and clears them on reset', () => {
+    expect(assessment).toContain("notifyAssessmentField('waterlowScore')");
+    expect(assessment).toContain("['barthelTotal','nutritionBarthel','bathingBarthel','dressingBarthel','bowelBarthel','toiletBarthel'].forEach(notifyAssessmentField)");
+    expect(assessment).toContain("['morseScore','morseRisk'].forEach(notifyAssessmentField)");
+  });
+
   it('guards the Manual Handling Wills and Preferences generator against a self-trigger loop', () => {
     expect(assessment).toContain("name.startsWith('mh')&&name!=='mhWillsPreferences'");
   });
