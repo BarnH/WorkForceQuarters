@@ -1167,11 +1167,12 @@ const waterlowData=[
  {name:'Special risk — tissue malnutrition / neurological deficit',opts:[['None identified',0],['Diabetes / MS / CVA / motor or sensory deficit / paraplegia',4],['Terminal cachexia / major surgery or trauma',5],['Multiple risk factors',6]]},
  {name:'Medication / surgery risk',opts:[['None identified',0],['Cytotoxic / high-dose steroids / long-term anti-inflammatory',4],['Major orthopaedic / spinal surgery or surgery >2 hours',5]]}
 ];
-let waterlowValues=waterlowData.map(()=>0);
-function renderWaterlow(){const root=document.getElementById('waterlowChoices');if(!root)return;root.innerHTML='';waterlowData.forEach((cat,i)=>{const box=document.createElement('div');box.className='field';const label=document.createElement('label');label.textContent=cat.name;box.appendChild(label);cat.opts.forEach((o,j)=>{const l=document.createElement('label');l.className='logic-option';const r=document.createElement('input');r.type='radio';r.name='wl_'+i;r.value=o[1];r.checked=j===0;r.addEventListener('change',()=>{waterlowValues[i]=o[1];updateWaterlow();});l.append(r,document.createTextNode(o[0]+' ('+o[1]+')'));box.appendChild(l);});root.appendChild(box);});updateWaterlow();}
-function updateWaterlow(){const t=waterlowValues.reduce((a,b)=>a+b,0);document.getElementById('waterlowTotal').textContent=t;let level,advice;if(t>=20){level='Very high risk (20+)';advice='Urgent comprehensive prevention plan and prompt clinical review. Consider pressure-redistributing equipment, an individualised repositioning plan, heel offloading, skin inspection and nutrition/hydration review.';}else if(t>=15){level='High risk (15–19)';advice='Develop and implement an individualised pressure-injury prevention plan; consider pressure-redistributing equipment, repositioning, heel offloading and skin monitoring.';}else if(t>=10){level='At risk (10–14)';advice='Implement appropriate preventive measures based on clinical assessment, including mobility, skin care, continence, nutrition and equipment needs.';}else{level='Below threshold (<10)';advice='Continue routine prevention and reassess if condition, mobility, skin integrity or other risk factors change.';}document.getElementById('waterlowRisk').textContent=level;document.getElementById('waterlowAdvice').textContent=advice;if(typeof generateActionRequiredPlan==='function')generateActionRequiredPlan();}
-function resetWaterlow(){waterlowValues=waterlowData.map(()=>0);renderWaterlow();}
-function applyWaterlow(){const t=waterlowValues.reduce((a,b)=>a+b,0);document.querySelector('[name="waterlowAssessment"]').value='Waterlow score: '+t+'. '+document.getElementById('waterlowRisk').textContent;document.querySelector('[name="waterlowScore"]').value=t;}
+let waterlowValues=waterlowData.map(()=>null);
+let waterlowSelections=waterlowData.map(()=>null);
+function renderWaterlow(){const root=document.getElementById('waterlowChoices');if(!root)return;root.innerHTML='';waterlowData.forEach((cat,i)=>{const box=document.createElement('div');box.className='field';const label=document.createElement('label');label.textContent=cat.name;box.appendChild(label);cat.opts.forEach((o,j)=>{const l=document.createElement('label');l.className='logic-option';const r=document.createElement('input');r.type='radio';r.name='wl_'+i;r.value=o[1];r.checked=waterlowSelections[i]===j;r.addEventListener('change',()=>{waterlowSelections[i]=j;waterlowValues[i]=o[1];updateWaterlow();});l.append(r,document.createTextNode(o[0]+' ('+o[1]+')'));box.appendChild(l);});root.appendChild(box);});updateWaterlow();}
+function updateWaterlow(){const completed=waterlowValues.filter(v=>v!==null).length,complete=completed===waterlowData.length,t=waterlowValues.reduce((a,b)=>a+(b===null?0:b),0);document.getElementById('waterlowTotal').textContent=complete?t:'—';let level,advice;if(!complete){level='Incomplete — '+completed+' / '+waterlowData.length+' items answered';advice='No final Waterlow score or risk interpretation is available. Complete every item; an unanswered item is not a zero-point response.';}else if(t>=20){level='Very high risk (20+)';advice='Urgent comprehensive prevention plan and prompt clinical review. Consider pressure-redistributing equipment, an individualised repositioning plan, heel offloading, skin inspection and nutrition/hydration review.';}else if(t>=15){level='High risk (15–19)';advice='Develop and implement an individualised pressure-injury prevention plan; consider pressure-redistributing equipment, repositioning, heel offloading and skin monitoring.';}else if(t>=10){level='At risk (10–14)';advice='Implement appropriate preventive measures based on clinical assessment, including mobility, skin care, continence, nutrition and equipment needs.';}else{level='Below threshold (<10)';advice='Continue routine prevention and reassess if condition, mobility, skin integrity or other risk factors change.';}document.getElementById('waterlowRisk').textContent=level;document.getElementById('waterlowAdvice').textContent=advice;if(typeof generateActionRequiredPlan==='function')generateActionRequiredPlan();}
+function resetWaterlow(){waterlowValues=waterlowData.map(()=>null);waterlowSelections=waterlowData.map(()=>null);document.querySelector('[name="waterlowAssessment"]').value='';document.querySelector('[name="waterlowScore"]').value='';renderWaterlow();}
+function applyWaterlow(){if(!waterlowValues.every(v=>v!==null)){alert('Please complete all '+waterlowData.length+' Waterlow items before applying the score.');return;}const t=waterlowValues.reduce((a,b)=>a+b,0);document.querySelector('[name="waterlowAssessment"]').value='Waterlow score: '+t+'. '+document.getElementById('waterlowRisk').textContent;document.querySelector('[name="waterlowScore"]').value=t;generateActionRequiredPlan();}
 // BARTHEL INDEX: 10 domains, 0–100 scale.
 const barthelData=[
  {name:'Feeding',opts:[['Unable / dependent',0],['Needs help (e.g. cutting, spreading)',5],['Independent',10]]},
@@ -1310,6 +1311,9 @@ generateManualHandlingSummary();generateProfileBedSummary();generateEnvironmenta
     data.__nutritionGroups = nutritionGroups;
     data.goalGender = document.getElementById('goalGender')?.value || 'unspecified';
     data.__noCondition = Boolean(document.getElementById('noConditionCheckbox')?.checked);
+    data.__waterlowSelections = waterlowSelections.slice();
+    data.__barthelSelections = barthelValues.map((value, index) => value === null ? null : index);
+    data.__morseSelections = morseValues.map((value, index) => value === null ? null : index);
     data.__conditionEntries = typeof window.getConditionEntries === 'function' ? window.getConditionEntries() : [];
     data.__medicationRows = Array.from(form.querySelectorAll('#medTable tbody tr')).map(row =>
       Array.from(row.querySelectorAll('input')).map(input => input.value)
@@ -1391,6 +1395,20 @@ generateManualHandlingSummary();generateProfileBedSummary();generateEnvironmenta
         }
       });
       if (noCondition) noCondition.dispatchEvent(new Event('change', { bubbles: true }));
+    const restoreSelections = (kind, selections, values, update) => {
+      const rows = kind === 'wl' ? waterlowData : kind === 'bh' ? barthelData : morseData;
+      rows.forEach((row, index) => {
+        const selected = Array.isArray(selections) ? selections[index] : null;
+        if (!Number.isInteger(selected) || selected < 0 || selected >= row.opts.length) { values[index] = null; return; }
+        values[index] = row.opts[selected][1];
+        const radio = form.querySelectorAll('[name="' + kind + '_' + index + '"]')[selected];
+        if (radio) radio.checked = true;
+      });
+      update();
+    };
+    restoreSelections('wl', answers.__waterlowSelections, waterlowValues, updateWaterlow);
+    restoreSelections('bh', answers.__barthelSelections, barthelValues, updateBarthel);
+    restoreSelections('morse', answers.__morseSelections, morseValues, updateMorse);
     }
     const medicationBody = form.querySelector('#medTable tbody');
     if (medicationBody) {
