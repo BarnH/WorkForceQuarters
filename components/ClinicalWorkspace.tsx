@@ -189,7 +189,7 @@ export default function ClinicalWorkspace({ organisationId, assessorName }: { or
       hspRef.current = {};
       setPreferredName('');
       setMessage('Saved assessment permanently deleted.');
-      window.setTimeout(sendHspInit, 100);
+      window.setTimeout(() => sendHspInit(''), 100);
       await refreshSaved();
     }
     setBusy(false);
