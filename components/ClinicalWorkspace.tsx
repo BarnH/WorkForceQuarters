@@ -92,11 +92,34 @@ export default function ClinicalWorkspace({ organisationId, assessorName }: { or
     window.setTimeout(sendHspInit, 100);
   }
 
+  async function requestAssessmentSnapshot(): Promise<Data> {
+    const frameWindow = hspFrame.current?.contentWindow;
+    if (!frameWindow) throw new Error('The assessment form is not ready. Please wait and try again.');
+    return new Promise((resolve, reject) => {
+      const finish = (error?: Error, payload?: Data) => {
+        window.clearTimeout(timeout);
+        window.removeEventListener('message', receive);
+        if (error) reject(error);
+        else resolve(payload ?? {});
+      };
+      const receive = (event: MessageEvent) => {
+        if (event.origin !== window.location.origin || event.source !== frameWindow) return;
+        if (event.data?.channel !== HSP_CHANNEL || event.data?.type !== 'WFQ_DATA' || !event.data.payload) return;
+        finish(undefined, event.data.payload as Data);
+      };
+      const timeout = window.setTimeout(() => finish(new Error('The latest assessment answers could not be collected. Please try saving again.')), 3000);
+      window.addEventListener('message', receive);
+      frameWindow.postMessage({ channel: HSP_CHANNEL, type: 'WFQ_REQUEST_DATA' }, window.location.origin);
+    });
+  }
+
   async function saveForLater() {
     if (!preferredName.trim()) { setError('Enter the preferred name before saving this assessment.'); return; }
     setBusy(true);
     setError('');
     try {
+      const latestAnswers = await requestAssessmentSnapshot();
+      hspRef.current = latestAnswers;
       const fileName = savedPathRef.current?.split('/').pop() ?? (crypto.randomUUID() + '.json');
       const path = organisationId + '/' + fileName;
       const document = {
