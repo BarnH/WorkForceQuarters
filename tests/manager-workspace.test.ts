@@ -64,6 +64,8 @@ describe('manager-only assessment workspace', () => {
     expect(workspace).toContain('requestAssessmentSnapshot()');
     expect(workspace).toContain("type: 'WFQ_REQUEST_DATA'");
     expect(workspace).toContain('latestAnswers = await requestAssessmentSnapshot()');
+    expect(workspace).toContain('const savedPreferredName = typeof latestAnswers.preferredName');
+    expect(workspace).toContain('preferredName: savedPreferredName');
     expect(assessment).toContain("message.type === 'WFQ_REQUEST_DATA'");
   });
 
