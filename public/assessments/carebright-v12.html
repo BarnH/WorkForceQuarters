@@ -1398,22 +1398,23 @@ generateManualHandlingSummary();generateProfileBedSummary();generateEnvironmenta
         }
       });
       if (noCondition) noCondition.dispatchEvent(new Event('change', { bubbles: true }));
+    }
     const restoreSelections = (kind, selections, values, update) => {
       const rows = kind === 'wl' ? waterlowData : kind === 'bh' ? barthelData : morseData;
       rows.forEach((row, index) => {
         let selected = Array.isArray(selections) ? selections[index] : null;
         if (!Number.isInteger(selected) && kind !== 'wl' && answers[kind + '_' + index] !== undefined) selected = row.opts.findIndex(option => String(option[1]) === String(answers[kind + '_' + index]));
+        const radios = form.querySelectorAll('[name="' + kind + '_' + index + '"]');
+        radios.forEach(radio => { radio.checked = false; });
         if (!Number.isInteger(selected) || selected < 0 || selected >= row.opts.length) { values[index] = null; return; }
         values[index] = row.opts[selected][1];
-        const radio = form.querySelectorAll('[name="' + kind + '_' + index + '"]')[selected];
-        if (radio) radio.checked = true;
+        if (radios[selected]) radios[selected].checked = true;
       });
       update();
     };
     restoreSelections('wl', answers.__waterlowSelections, waterlowValues, updateWaterlow);
     restoreSelections('bh', answers.__barthelSelections, barthelValues, updateBarthel);
     restoreSelections('morse', answers.__morseSelections, morseValues, updateMorse);
-    }
     const medicationBody = form.querySelector('#medTable tbody');
     if (medicationBody) {
       const rows = Array.isArray(answers.__medicationRows) && answers.__medicationRows.length
