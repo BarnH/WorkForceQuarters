@@ -107,6 +107,11 @@ describe('manager-only assessment workspace', () => {
     expect(assessment).toContain("['morseScore','morseRisk'].forEach(notifyAssessmentField)");
   });
 
+  it('does not infer clinical needs or interventions from diagnosis keywords alone', () => {
+    expect(assessment).toContain('dementia:false,cardiac:false,diabetes:false,resp:false,mobility:false');
+    expect(assessment).toContain('Diagnoses are retained as recorded facts, but are not used to infer symptoms, risks or interventions');
+  });
+
   it('does not assign unverified Barthel dependency categories or show zero for unanswered activities', () => {
     expect(assessment).toContain("document.getElementById('barthelTotal').textContent=answered?t:'—'");
     expect(assessment).toContain("Barthel Index total: '+t+'/100.");
