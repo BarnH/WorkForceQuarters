@@ -123,17 +123,21 @@ export default function ClinicalWorkspace({ organisationId, assessorName }: { or
   }
 
   async function saveForLater() {
-    if (!preferredName.trim()) { setError('Enter the preferred name before saving this assessment.'); return; }
     setBusy(true);
     setError('');
     try {
       const latestAnswers = await requestAssessmentSnapshot();
       hspRef.current = latestAnswers;
+      const savedPreferredName = typeof latestAnswers.preferredName === 'string'
+        ? latestAnswers.preferredName.trim()
+        : typeof latestAnswers.serviceUser === 'string' ? latestAnswers.serviceUser.trim() : preferredName.trim();
+      if (!savedPreferredName) throw new Error('Enter the preferred name before saving this assessment.');
+      setPreferredName(savedPreferredName);
       const fileName = savedPathRef.current?.split('/').pop() ?? (crypto.randomUUID() + '.json');
       const path = organisationId + '/' + fileName;
       const document = {
         schemaVersion: 1,
-        preferredName: preferredName.trim(),
+        preferredName: savedPreferredName,
         assessorName,
         savedAt: new Date().toISOString(),
         assessmentDate: assessmentDateRef.current,
@@ -213,7 +217,7 @@ export default function ClinicalWorkspace({ organisationId, assessorName }: { or
       <section className="form-panel workspace-toolbar">
         <div className="field"><label htmlFor="preferred-name">Preferred name only</label><input id="preferred-name" type="text" maxLength={80} autoComplete="off" value={preferredName} onChange={e => { const nextName = e.target.value; setPreferredName(nextName); markDirty(); sendPreferredName(nextName); }} placeholder="Enter preferred name" /></div>
         <div className="workspace-actions">
-          <button type="button" onClick={saveForLater} disabled={busy || !preferredName.trim()}>Save for later</button>
+          <button type="button" onClick={saveForLater} disabled={busy}>Save for later</button>
           <button type="button" className="danger-button" onClick={deleteCurrent} disabled={busy}>{savedPathRef.current ? 'Delete saved file' : 'Discard assessment'}</button>
         </div>
         <p className="muted" role="status">{busy ? 'Working…' : message || (dirty ? 'Unsaved changes' : 'Nothing is stored until you select Save for later.')}</p>
