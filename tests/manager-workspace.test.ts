@@ -41,7 +41,7 @@ describe('manager-only assessment workspace', () => {
     expect(dashboard).not.toContain('Monthly Report');
     expect(workspace).not.toContain('care-plan-suite.html');
     expect(workspace).not.toContain('Policies &amp; Procedures');
-    expect(workspace).toContain('serviceUser: preferredName, preferredName, mhClient: preferredName');
+    expect(workspace).toContain('serviceUser: workingName, preferredName: workingName, mhClient: workingName');
     expect(workspace).toContain('setPreferredName(current => current === returnedName.slice(0, 80) ? current : returnedName.slice(0, 80))');
   });
 
