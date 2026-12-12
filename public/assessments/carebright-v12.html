@@ -1461,6 +1461,10 @@ generateManualHandlingSummary();generateProfileBedSummary();generateEnvironmenta
     if (message.type === 'WFQ_INIT') restore(message.payload || {});
     if (message.type === 'WFQ_LOCK') setLocked(Boolean(message.locked));
     if (message.type === 'WFQ_REQUEST_DATA') postData();
+    if (message.type === 'WFQ_SET_PREFERRED_NAME') {
+      const field = document.getElementById('serviceUser');
+      if (field) { field.value = String(message.preferredName || '').slice(0, 80); field.dispatchEvent(new Event('input', { bubbles: true })); }
+    }
   });
 
   const preferredNameField = document.getElementById('serviceUser');
