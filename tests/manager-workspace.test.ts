@@ -47,9 +47,17 @@ describe('manager-only assessment workspace', () => {
 
   it('initialises the assessment with the current preferred name rather than stale React state', () => {
     expect(workspace).toContain('const workingName = nameOverride ?? preferredName');
-    expect(workspace).toContain('sendHspInit(nextName)');
+    expect(workspace).toContain('sendPreferredName(nextName)');
+    expect(workspace).toContain("type: 'WFQ_SET_PREFERRED_NAME'");
     expect(workspace).toContain('sendHspInit(parsed.preferredName)');
     expect(workspace).toContain("sendHspInit('')");
+  });
+
+  it('updates the working name without reinitialising and overwriting the assessment form', () => {
+    expect(workspace).toContain('function sendPreferredName(name: string)');
+    expect(workspace).toContain("type: 'WFQ_SET_PREFERRED_NAME'");
+    expect(assessment).toContain("message.type === 'WFQ_SET_PREFERRED_NAME'");
+    expect(assessment).toContain("field.dispatchEvent(new Event('input', { bubbles: true }))");
   });
 
   it('collects the latest iframe answers before saving', () => {
