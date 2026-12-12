@@ -45,6 +45,13 @@ describe('manager-only assessment workspace', () => {
     expect(workspace).toContain('setPreferredName(returnedName.slice(0, 80))');
   });
 
+  it('collects the latest iframe answers before saving', () => {
+    expect(workspace).toContain('requestAssessmentSnapshot()');
+    expect(workspace).toContain("type: 'WFQ_REQUEST_DATA'");
+    expect(workspace).toContain('latestAnswers = await requestAssessmentSnapshot()');
+    expect(assessment).toContain("message.type === 'WFQ_REQUEST_DATA'");
+  });
+
   it('retains explicit save, reopen and delete controls', () => {
     expect(workspace).toContain('Save for later');
     expect(workspace).toContain('openSaved');
